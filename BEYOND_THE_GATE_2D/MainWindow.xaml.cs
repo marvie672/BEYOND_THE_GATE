@@ -1,0 +1,320 @@
+using System.IO;
+using System.Net.Http;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using System.Diagnostics;
+using System.Reflection;
+using System.Text.Json;
+using System.Windows.Input;
+
+namespace BeyondTheGate;
+
+public partial class MainWindow : Window
+{
+    private readonly ProgressStore _store = new();
+    private int _cardIndex;
+    private bool _answered;
+    private const string WorldDataUrl = "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries-110m.geojson";
+    private readonly List<(string Name, string Code, Geometry Geometry)> _countries = [];
+    private readonly List<Point> _mapTiles = [];
+    private GeometryGroup _landGeometry = new() { FillRule = FillRule.Nonzero };
+    private bool _mapReady;
+    private readonly List<(string Id, string Title, string Description)> _topics =
+    [
+        ("present-simple","Present Simple","Habits, routines and general facts."),
+        ("past-simple","Past Simple","Completed actions and past events."),
+        ("articles","Articles: a / an / the","Choosing articles accurately."),
+        ("subject-verb","Subject–verb agreement","Matching the subject and verb."),
+        ("present-perfect","Present Perfect","Experiences and unfinished time."),
+        ("passive","Passive Voice","Focusing on actions and results.")
+    ];
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        _store.Load();
+        GrammarList.ItemsSource = _topics.Select(t => new GrammarRow {
+            Id=t.Id, Title=t.Title, Description=t.Description,
+            ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Completed ✓" : "Complete topic"
+        }).ToList();
+        Loaded += async (_, _) => await LoadWorldMapAsync();
+        RefreshStats();
+        ShowCard();
+    }
+
+    private async Task LoadWorldMapAsync()
+    {
+        try
+        {
+            MapStatus.Text = "LOADING GEOGRAPHIC DATA…";
+            var dataDir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeyondTheGate", "MapData");
+            Directory.CreateDirectory(dataDir);
+            var geoPath = System.IO.Path.Combine(dataDir, "countries-110m.geojson");
+            if (!File.Exists(geoPath) || new FileInfo(geoPath).Length < 100_000)
+            {
+                using var http = new HttpClient();
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("BeyondTheGate/0.2");
+                var bytes = await http.GetByteArrayAsync(WorldDataUrl);
+                await File.WriteAllBytesAsync(geoPath, bytes);
+            }
+            ParseWorldData(await File.ReadAllTextAsync(geoPath));
+            DrawMap();
+            _mapReady = true;
+            MapStatus.Text = $"{_countries.Count} COUNTRIES & TERRITORIES · SELECT A COUNTRY";
+        }
+        catch (Exception ex)
+        {
+            MapStatus.Text = "MAP DATA UNAVAILABLE · CHECK INTERNET CONNECTION";
+            DrawFallbackMap();
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+    }
+
+    private void ParseWorldData(string json)
+    {
+        _countries.Clear();
+        _landGeometry = new GeometryGroup { FillRule = FillRule.Nonzero };
+        using var doc = JsonDocument.Parse(json);
+        foreach (var feature in doc.RootElement.GetProperty("features").EnumerateArray())
+        {
+            var props = feature.GetProperty("properties");
+            var name = props.TryGetProperty("name", out var n) ? n.GetString() ?? "Unknown" : "Unknown";
+            var code = props.TryGetProperty("ISO3166-1-Alpha-3", out var c) ? c.GetString() ?? "" : "";
+            var geom = feature.GetProperty("geometry");
+            var type = geom.GetProperty("type").GetString();
+            var coords = geom.GetProperty("coordinates");
+            var group = new GeometryGroup { FillRule = FillRule.EvenOdd };
+            if (type == "Polygon") AddPolygonRings(group, coords);
+            else if (type == "MultiPolygon") foreach (var polygon in coords.EnumerateArray()) AddPolygonRings(group, polygon);
+            if (group.Children.Count > 0)
+            {
+                group.Freeze();
+                _countries.Add((name, code, group));
+                _landGeometry.Children.Add(group);
+            }
+        }
+        _landGeometry.Freeze();
+    }
+
+    private static void AddPolygonRings(GeometryGroup group, JsonElement rings)
+    {
+        foreach (var ring in rings.EnumerateArray())
+        {
+            var points = ring.EnumerateArray().Select(c => Project(c[0].GetDouble(), c[1].GetDouble())).ToList();
+            if (points.Count < 4) continue;
+            var figure = new PathFigure { StartPoint = points[0], IsClosed = true, IsFilled = true };
+            for (int i = 1; i < points.Count; i++) figure.Segments.Add(new LineSegment(points[i], true));
+            group.Children.Add(new PathGeometry([figure]));
+        }
+    }
+
+    private static Point Project(double lon, double lat)
+    {
+        const double width = 900, height = 440;
+        lat = Math.Clamp(lat, -85, 85);
+        var x = (lon + 180.0) / 360.0 * width;
+        var rad = lat * Math.PI / 180.0;
+        var mercator = Math.Log(Math.Tan(Math.PI / 4.0 + rad / 2.0));
+        var max = Math.Log(Math.Tan(Math.PI / 4.0 + 85.0 * Math.PI / 360.0));
+        var y = (max - mercator) / (2 * max) * height;
+        return new Point(x, y);
+    }
+
+    private void DrawMap()
+    {
+        WorldCanvas.Children.Clear();
+        _mapTiles.Clear();
+        WorldCanvas.Children.Add(new Rectangle { Width=900, Height=440, Fill=new SolidColorBrush(Color.FromRgb(10,20,32)) });
+        foreach (var country in _countries)
+        {
+            var shape = new System.Windows.Shapes.Path
+            {
+                Data = country.Geometry,
+                Fill = new SolidColorBrush(Color.FromRgb(25,49,61)),
+                Stroke = new SolidColorBrush(Color.FromRgb(65,103,123)),
+                StrokeThickness = .75,
+                Tag = country.Name,
+                ToolTip = $"{country.Name} · {country.Code}"
+            };
+            shape.MouseLeftButtonDown += Country_Click;
+            WorldCanvas.Children.Add(shape);
+        }
+        for (int y = 8; y < 435; y += 7)
+        for (int x = 3; x < 898; x += 7)
+        {
+            var point = new Point(x + 2, y + 2);
+            if (_landGeometry.FillContains(point)) _mapTiles.Add(new Point(x, y));
+        }
+        var revealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
+        for (int i = 0; i < _mapTiles.Count; i++)
+        {
+            var pt = _mapTiles[i];
+            var rect = new Rectangle
+            {
+                Width = 4.1, Height = 4.1, RadiusX = .7, RadiusY = .7,
+                Fill = i < revealed ? new SolidColorBrush(Color.FromRgb(105,174,255)) : new SolidColorBrush(Color.FromRgb(55,91,105)),
+                Opacity = i < revealed ? .98 : .72,
+                IsHitTestVisible = false
+            };
+            Canvas.SetLeft(rect, pt.X); Canvas.SetTop(rect, pt.Y); WorldCanvas.Children.Add(rect);
+        }
+        for (int x=0;x<=900;x+=45) WorldCanvas.Children.Add(new Line { X1=x,Y1=0,X2=x,Y2=440,Stroke=new SolidColorBrush(Color.FromArgb(13,180,200,220)),StrokeThickness=1,IsHitTestVisible=false });
+        for (int y=0;y<=440;y+=44) WorldCanvas.Children.Add(new Line { X1=0,Y1=y,X2=900,Y2=y,Stroke=new SolidColorBrush(Color.FromArgb(13,180,200,220)),StrokeThickness=1,IsHitTestVisible=false });
+        MapPercent.Text = $"{(_mapTiles.Count==0?0:100.0*revealed/_mapTiles.Count):0.00}%";
+    }
+
+    private void Country_Click(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
+        var country = _countries.FirstOrDefault(c => c.Name == name);
+        var tileCount = _mapTiles.Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
+        var globalRevealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
+        var countryRevealed = _mapTiles.Take(globalRevealed).Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
+        MapStatus.Text = $"{name.ToUpperInvariant()}  ·  {countryRevealed:N0} / {tileCount:N0} CELLS REVEALED";
+        e.Handled = true;
+    }
+
+    private void DrawFallbackMap()
+    {
+        WorldCanvas.Children.Clear();
+        WorldCanvas.Children.Add(new Rectangle { Width=900, Height=440, Fill=new SolidColorBrush(Color.FromRgb(10,20,32)) });
+        MapPercent.Text = "—";
+    }
+
+    private void RefreshStats()
+    {
+        var d=_store.Data;
+        XpText.Text=$"{d.Xp} XP"; LevelText.Text=$"LEVEL {1+d.Xp/100}";
+        XpBar.Value=d.Xp%100;
+        WordsStat.Text=d.Words.Count.ToString(); TilesStat.Text=d.Tiles.ToString();
+        GrammarStat.Text=d.CompletedGrammar.Count.ToString();
+        StreakText.Text=$"{d.Words.Count} WORDS · {d.Tiles} TILES";
+        NextGoal.Text=$"{10-(d.Tiles%10)} more learning actions to your next map milestone.";
+        AchievementText.Text=$"Words in library: {d.Words.Count}\nMap tiles opened: {d.Tiles}\nGrammar topics completed: {d.CompletedGrammar.Count}\nExperience: {d.Xp} XP";
+        if (_mapReady) DrawMap();
+    }
+
+    private void ShowPage(UIElement page,string title,string subtitle)
+    {
+        foreach(var p in new UIElement[]{MapPage,StudyPage,GrammarPage,PracticePage,AchievementsPage}) p.Visibility=Visibility.Collapsed;
+        page.Visibility=Visibility.Visible; HeaderTitle.Text=title; HeaderSubtitle.Text=subtitle;
+    }
+    private void Map_Click(object s,RoutedEventArgs e)=>ShowPage(MapPage,"Your world of English","Every word learned opens a little more of the world.");
+    private void Vocabulary_Click(object s,RoutedEventArgs e)=>ShowPage(StudyPage,"Vocabulary","Learn, recall and revisit useful IELTS vocabulary.");
+    private void Grammar_Click(object s,RoutedEventArgs e)=>ShowPage(GrammarPage,"Grammar path","Complete focused topics and expand your map.");
+    private void Practice_Click(object s,RoutedEventArgs e)=>ShowPage(PracticePage,"IELTS practice","Build all four skills step by step.");
+    private void Achievements_Click(object s,RoutedEventArgs e)=>ShowPage(AchievementsPage,"Achievements","Your learning milestones, measured over time.");
+
+
+    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            HeaderSubtitle.Text = "Checking GitHub for updates…";
+            using var http = new HttpClient();
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("BeyondTheGate-Updater/1.0");
+            var json = await http.GetStringAsync("https://api.github.com/repos/marvie672/BEYOND_THE_GATE/releases/latest");
+            using var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+            var tag = root.GetProperty("tag_name").GetString() ?? "v0.0.0";
+            var versionText = tag.TrimStart('v','V');
+            if (!Version.TryParse(versionText, out var latest)) throw new InvalidDataException("Invalid version tag in GitHub Release: " + tag);
+            var current = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1,0,0);
+            if (latest <= current)
+            {
+                HeaderSubtitle.Text = "You are using the latest version.";
+                MessageBox.Show($"BEYOND THE GATE is up to date.\nInstalled: {current}", "Updates", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            string? packageUrl = null, hashUrl = null;
+            foreach (var asset in root.GetProperty("assets").EnumerateArray())
+            {
+                var name = asset.GetProperty("name").GetString() ?? "";
+                if (name.Equals("BeyondTheGate-win-x64.zip", StringComparison.OrdinalIgnoreCase)) packageUrl = asset.GetProperty("browser_download_url").GetString();
+                if (name.Equals("BeyondTheGate-win-x64.sha256", StringComparison.OrdinalIgnoreCase)) hashUrl = asset.GetProperty("browser_download_url").GetString();
+            }
+            if (packageUrl is null || hashUrl is null) throw new InvalidDataException("The release does not contain the Windows package and SHA-256 file.");
+            var notes = root.TryGetProperty("body", out var body) ? body.GetString() : "";
+            if (MessageBox.Show($"New version available: {latest}\nInstalled version: {current}\n\n{notes}\n\nInstall the update now?", "BEYOND THE GATE update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
+            var updater = System.IO.Path.Combine(AppContext.BaseDirectory, "BeyondTheGate.Updater.exe");
+            if (!System.IO.File.Exists(updater)) throw new FileNotFoundException("Updater executable was not found. Reinstall the application using the latest installer package.", updater);
+            var psi = new ProcessStartInfo(updater) { UseShellExecute = false, CreateNoWindow = true };
+            psi.ArgumentList.Add("--install-dir"); psi.ArgumentList.Add(AppContext.BaseDirectory.TrimEnd(System.IO.Path.DirectorySeparatorChar));
+            psi.ArgumentList.Add("--package-url"); psi.ArgumentList.Add(packageUrl);
+            psi.ArgumentList.Add("--hash-url"); psi.ArgumentList.Add(hashUrl);
+            psi.ArgumentList.Add("--process-id"); psi.ArgumentList.Add(Environment.ProcessId.ToString());
+            Process.Start(psi);
+            Application.Current.Shutdown();
+        }
+        catch (Exception ex)
+        {
+            HeaderSubtitle.Text = "Update check failed.";
+            MessageBox.Show("Could not check or install updates.\n\n" + ex.Message, "Update error", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    private void ShowCard()
+    {
+        if(_store.Data.Words.Count==0) return;
+        _cardIndex=Math.Clamp(_cardIndex,0,_store.Data.Words.Count-1);
+        var c=_store.Data.Words[_cardIndex];
+        StudyWord.Text=c.Word; StudyExample.Text=c.Example;
+        StudyPrompt.Text="Type the Russian meaning of this word.";
+        StudyAnswer.Text=""; StudyFeedback.Text=""; _answered=false;
+    }
+    private void CheckAnswer_Click(object s,RoutedEventArgs e)
+    {
+        if(_answered) { StudyFeedback.Text="Already checked. Move to the next card."; return; }
+        var c=_store.Data.Words[_cardIndex];
+        var answer=StudyAnswer.Text.Trim();
+        if(answer.Length==0) { StudyFeedback.Text="Write the meaning first."; return; }
+        // Flexible exact substring match; no AI grading in this offline prototype.
+        bool correct=c.Meaning.Split(';').Any(part=>answer.Contains(part.Trim(),StringComparison.OrdinalIgnoreCase) || part.Trim().Contains(answer,StringComparison.OrdinalIgnoreCase) && answer.Length>3);
+        if(correct)
+        {
+            c.CorrectReviews++; c.LastReviewed=DateTime.UtcNow;
+            _store.Data.Xp+=5; _store.Data.Tiles+=1;
+            StudyFeedback.Text=$"Correct! +5 XP · +1 map tile\n{c.Word} — {c.Meaning}";
+        }
+        else
+        {
+            StudyFeedback.Text=$"Not quite. Meaning: {c.Meaning}\nExample: {c.Example}";
+        }
+        _answered=true; _store.Save(); RefreshStats();
+    }
+    private void NextCard_Click(object s,RoutedEventArgs e)
+    {
+        if(_store.Data.Words.Count==0)return;
+        _cardIndex=(_cardIndex+1)%_store.Data.Words.Count; ShowCard();
+    }
+    private void AddWord_Click(object s,RoutedEventArgs e)
+    {
+        string w=NewWord.Text.Trim(), m=NewMeaning.Text.Trim(), ex=NewExample.Text.Trim();
+        if(w.Length<2||m.Length<2) { MessageBox.Show("Enter an English word and its meaning."); return; }
+        if(_store.Data.Words.Any(x=>x.Word.Equals(w,StringComparison.OrdinalIgnoreCase))) { MessageBox.Show("This word is already in your library."); return; }
+        _store.Data.Words.Add(new WordCard{Word=w,Meaning=m,Example=ex});
+        NewWord.Clear();NewMeaning.Clear();NewExample.Clear();
+        _store.Save();_cardIndex=_store.Data.Words.Count-1;ShowCard();RefreshStats();
+        MessageBox.Show("Word added to your personal library.");
+    }
+    private void GrammarComplete_Click(object s,RoutedEventArgs e)
+    {
+        if(s is not Button b || b.Tag is not string id)return;
+        if(_store.Data.CompletedGrammar.Contains(id)) { MessageBox.Show("This topic is already completed."); return; }
+        var topic=_topics.First(t=>t.Id==id);
+        var result=MessageBox.Show($"{topic.Title}\n\nRead the explanation and practise this topic independently. Mark it complete when you can use it confidently.\n\nComplete this topic and claim +20 XP and +5 map tiles?","Grammar milestone",MessageBoxButton.YesNo,MessageBoxImage.Information);
+        if(result!=MessageBoxResult.Yes)return;
+        _store.Data.CompletedGrammar.Add(id);_store.Data.Xp+=20;_store.Data.Tiles+=5;_store.Save();
+        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Completed ✓":"Complete topic"}).ToList();
+        RefreshStats();
+    }
+}
+public sealed class GrammarRow
+{
+    public string Id {get;set;}="";
+    public string Title {get;set;}="";
+    public string Description {get;set;}="";
+    public string ButtonText {get;set;}="";
+}

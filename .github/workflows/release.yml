@@ -1,0 +1,46 @@
+name: Build and publish Windows release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Publish application
+        shell: pwsh
+        run: dotnet publish BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/publish
+
+      - name: Publish updater
+        shell: pwsh
+        run: dotnet publish BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/updater
+
+      - name: Assemble package and checksum
+        shell: pwsh
+        run: |
+          Copy-Item artifacts/updater/BeyondTheGate.Updater.exe artifacts/publish/BeyondTheGate.Updater.exe
+          Compress-Archive -Path artifacts/publish/* -DestinationPath artifacts/BeyondTheGate-win-x64.zip
+          $hash = (Get-FileHash artifacts/BeyondTheGate-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path artifacts/BeyondTheGate-win-x64.sha256 -Value $hash -NoNewline
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/BeyondTheGate-win-x64.zip
+            artifacts/BeyondTheGate-win-x64.sha256

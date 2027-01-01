@@ -1,45 +1,23 @@
 # BEYOND THE GATE
 
-A Windows desktop application for IELTS preparation, vocabulary and grammar practice, and visual learning progress.
+Windows WPF IELTS learning application and its self-updater.
 
-## Technology
-- C# / WPF
-- .NET 9
-- Windows x64
+## Projects
+- `BEYOND_THE_GATE_2D/` — WPF desktop app (.NET 9)
+- `BEYOND_THE_GATE_2D_Updater/` — separate Windows x64 updater
+- `.github/workflows/release.yml` — GitHub Actions release pipeline
 
-## Project structure
-```
-src/
-  BEYOND_THE_GATE/       Main desktop application
-  BEYOND_THE_GATE.Updater/  Separate update installer
-.github/workflows/       Build and release automation
-```
+## First setup
+The updater checks the latest GitHub Release at `marvie672/BEYOND_THE_GATE`.
+Create a version tag (`v1.0.0`) after committing this source. GitHub Actions builds a self-contained app package and SHA-256 file and attaches both to the Release.
 
-## Updating
-The application will use GitHub Releases as its update channel.
-
-- The app checks the latest release metadata.
-- Release assets contain a self-contained Windows x64 package and a SHA-256 checksum.
-- A separate updater installs the package after the main app exits.
-- User progress is stored separately under %LOCALAPPDATA% and is not overwritten.
-- The updater keeps a rollback copy until the new version starts successfully.
-
-## Development
-Requires the .NET 9 SDK and Windows with the WPF workload/runtime support.
-
-Build the solution:
-
+## Local build
+On Windows with .NET 9 SDK:
 ```powershell
-dotnet build
+dotnet build .\BEYOND_THE_GATE_2D\BEYOND_THE_GATE.csproj
+dotnet publish .\BEYOND_THE_GATE_2D\BEYOND_THE_GATE.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\artifacts\publish
+dotnet publish .\BEYOND_THE_GATE_2D_Updater\BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\artifacts\updater
+Copy-Item .\artifacts\updater\BeyondTheGate.Updater.exe .\artifacts\publish\
 ```
 
-Run the desktop app:
-
-```powershell
-dotnet run --project src/BEYOND_THE_GATE/BEYOND_THE_GATE.csproj
-```
-
-## Release process
-Create and push a version tag such as `v1.0.0`. GitHub Actions will build the Windows x64 packages and publish a GitHub Release.
-
-> The updater and release workflow are being introduced in the initial development stage. Until the first release is published, the app has no update package to download.
+The app's progress data remains under `%LOCALAPPDATA%\BeyondTheGate` and is not part of the update package.
