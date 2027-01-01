@@ -72,7 +72,7 @@ Keep requests asynchronous, cancellable, time-bounded and context-bounded. API k
 
 - Reading: optional AI explanation grounded in the exact paragraph and phrase already shown by the app.
 - Writing: keep feedback criterion-based, quote short phrases from the learner's response and distinguish errors from style suggestions.
-- Speaking: review transcripts, explain vocabulary and grammar improvements, and clearly state that text-only review cannot assess pronunciation.
+- Speaking: review transcripts for task relevance, idea development, organisation, vocabulary and grammar. Do not infer fluency, pace, pauses, hesitation, pronunciation, intonation or delivery from text; clearly state these audio features require an audio-based assessment.
 - Listening: help review the supplied transcript and answer evidence; do not claim to analyse audio unless an audio-capable model is actually connected.
 
 ### Priority 4 — Privacy and local model
