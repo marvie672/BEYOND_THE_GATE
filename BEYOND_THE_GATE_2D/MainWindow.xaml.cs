@@ -200,6 +200,24 @@ public partial class MainWindow : Window
     {
         foreach(var p in new UIElement[]{MapPage,StudyPage,GrammarPage,PracticePage,AchievementsPage}) p.Visibility=Visibility.Collapsed;
         page.Visibility=Visibility.Visible; HeaderTitle.Text=title; HeaderSubtitle.Text=subtitle;
+        var navButtons = new[] { MapNav, VocabularyNav, GrammarNav, PracticeNav, AchievementsNav };
+        foreach (var button in navButtons)
+        {
+            button.Background = Brushes.Transparent;
+            button.Foreground = new SolidColorBrush(Color.FromRgb(154,171,192));
+            button.BorderBrush = Brushes.Transparent;
+        }
+        Button? active = page == MapPage ? MapNav :
+            page == StudyPage ? VocabularyNav :
+            page == GrammarPage ? GrammarNav :
+            page == PracticePage ? PracticeNav :
+            page == AchievementsPage ? AchievementsNav : null;
+        if (active is not null)
+        {
+            active.Background = new SolidColorBrush(Color.FromRgb(25,45,66));
+            active.Foreground = new SolidColorBrush(Color.FromRgb(225,239,255));
+            active.BorderBrush = new SolidColorBrush(Color.FromRgb(48,83,119));
+        }
     }
     private void Map_Click(object s,RoutedEventArgs e)=>ShowPage(MapPage,"Your world of English","Every word learned opens a little more of the world.");
     private void Vocabulary_Click(object s,RoutedEventArgs e)=>ShowPage(StudyPage,"Vocabulary","Learn, recall and revisit useful IELTS vocabulary.");
