@@ -319,7 +319,7 @@ public partial class MainWindow : Window
     {
         foreach(var p in new UIElement[]{MapPage,StudyPage,GrammarPage,PracticePage,AchievementsPage,AiTutorPage}) p.Visibility=Visibility.Collapsed;
         page.Visibility=Visibility.Visible; HeaderTitle.Text=title; HeaderSubtitle.Text=subtitle;
-        var navButtons = new[] { MapNav, VocabularyNav, GrammarNav, PracticeNav, AchievementsNav };
+        var navButtons = new[] { MapNav, VocabularyNav, GrammarNav, PracticeNav, AchievementsNav, AiTutorNav };
         foreach (var button in navButtons)
         {
             button.Background = Brushes.Transparent;
@@ -492,18 +492,38 @@ public partial class MainWindow : Window
     }
     private void GrammarComplete_Click(object s,RoutedEventArgs e)
     {
-        if(s is not Button b || b.Tag is not string id)return;
+        if (s is not Button b || b.Tag is not string id) return;
 
-        var topic=_topics.First(t=>t.Id==id);
-        var quiz = new GrammarQuizWindow(topic.Id, topic.Title) { Owner = this };
-        quiz.ShowDialog();
-        if (!quiz.Passed) return;
-        bool firstCompletion = _store.Data.CompletedGrammar.Add(id);
-        if (firstCompletion) { _store.Data.Xp += 20; _store.Data.Tiles += 5; }
-        _store.Save();
-        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Review / retake":"Start assessment"}).ToList();
-        RefreshStats();
-        if (!firstCompletion) MessageBox.Show("Review completed. Repeating a topic does not award extra XP or map progress.", "Grammar review", MessageBoxButton.OK, MessageBoxImage.Information);
+        var topic = _topics.First(t => t.Id == id);
+        var quiz = new GrammarQuizView(topic.Id, topic.Title);
+        quiz.Completed += passed =>
+        {
+            GrammarQuizHost.Visibility = Visibility.Collapsed;
+            GrammarQuizHost.Content = null;
+            GrammarList.Visibility = Visibility.Visible;
+            if (!passed) return;
+
+            bool firstCompletion = _store.Data.CompletedGrammar.Add(id);
+            if (firstCompletion)
+            {
+                _store.Data.Xp += 20;
+                _store.Data.Tiles += 5;
+            }
+            _store.Save();
+            GrammarList.ItemsSource = _topics.Select(t => new GrammarRow
+            {
+                Id = t.Id,
+                Title = t.Title,
+                Description = t.Description,
+                ButtonText = _store.Data.CompletedGrammar.Contains(t.Id) ? "Review / retake" : "Start assessment"
+            }).ToList();
+            RefreshStats();
+            if (!firstCompletion)
+                MapStatus.Text = "Review complete · no extra XP awarded for repeating a topic.";
+        };
+        GrammarList.Visibility = Visibility.Collapsed;
+        GrammarQuizHost.Content = quiz;
+        GrammarQuizHost.Visibility = Visibility.Visible;
     }
 }
 public sealed class GrammarRow
