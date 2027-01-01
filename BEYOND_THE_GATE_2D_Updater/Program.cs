@@ -10,6 +10,39 @@ static string Arg(string[] args, string name)
     return args[i + 1];
 }
 
+static void CopyTree(string sourceDir, string destinationDir, bool overwrite)
+{
+    Directory.CreateDirectory(destinationDir);
+    foreach (var source in Directory.GetFiles(sourceDir, "*", SearchOption.AllDirectories))
+    {
+        var relative = Path.GetRelativePath(sourceDir, source);
+        var destination = Path.Combine(destinationDir, relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+        File.Copy(source, destination, overwrite);
+    }
+}
+
+static void CopyWithRetry(string source, string destination, bool overwrite, Action<string> log)
+{
+    Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+    Exception? last = null;
+    for (var attempt = 1; attempt <= 8; attempt++)
+    {
+        try
+        {
+            File.Copy(source, destination, overwrite);
+            return;
+        }
+        catch (IOException ex)
+        {
+            last = ex;
+            log($"Copy attempt {attempt}/8 failed for '{destination}': {ex.Message}");
+            Thread.Sleep(750);
+        }
+    }
+    throw new IOException($"Could not replace file '{destination}' after 8 attempts. Close any program using this file and try again.", last);
+}
+
 var logPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeyondTheGate", "update.log");
 void Log(string message) { Directory.CreateDirectory(Path.GetDirectoryName(logPath)!); File.AppendAllText(logPath, $"[{DateTime.Now:O}] {message}{Environment.NewLine}"); }
 try
@@ -53,29 +86,33 @@ try
         throw new InvalidDataException("The update archive does not contain the updater.");
 
     var backup = installDir + ".backup-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
-    Log("Creating installation backup.");
-    Directory.Move(installDir, backup);
+    Log($"Creating file-level backup at '{backup}'.");
+    CopyTree(installDir, backup, overwrite: false);
     try
     {
-        Directory.CreateDirectory(installDir);
         foreach (var source in Directory.GetFiles(stage, "*", SearchOption.AllDirectories))
         {
             var relative = Path.GetRelativePath(stage, source);
             var destination = Path.GetFullPath(Path.Combine(installDir, relative));
             if (!destination.StartsWith(installDir + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("Unsafe archive path detected.");
-            Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-            File.Copy(source, destination, overwrite: false);
+            CopyWithRetry(source, destination, overwrite: true, Log);
         }
         var exe = Path.Combine(installDir, "BeyondTheGate.exe");
         Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = installDir });
-        Log($"Update installed successfully. Backup: {backup}");
+        Log($"Update installed successfully. File-level backup: {backup}");
         MessageBox.Show("BEYOND THE GATE was updated successfully and has been restarted.", "Update complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
     catch
     {
-        if (Directory.Exists(installDir)) Directory.Delete(installDir, recursive: true);
-        Directory.Move(backup, installDir);
+        Log("Installation failed. Restoring files from backup.");
+        foreach (var source in Directory.GetFiles(backup, "*", SearchOption.AllDirectories))
+        {
+            var relative = Path.GetRelativePath(backup, source);
+            var destination = Path.Combine(installDir, relative);
+            CopyWithRetry(source, destination, overwrite: true, Log);
+        }
+        Log("Previous installation restored from file-level backup.");
         throw;
     }
 }
