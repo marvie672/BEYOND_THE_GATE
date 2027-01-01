@@ -92,6 +92,22 @@ public sealed class VocabularyCatalogTests
     }
 
     [TestMethod]
+    public void Load_ReadsAllBundledThematicPacksWithoutDuplicateWords()
+    {
+        var catalog = new VocabularyCatalog();
+        var result = catalog.Load();
+
+        Assert.IsTrue(result.Count >= 140, $"Expected the bundled vocabulary packs to contain at least 140 entries, got {result.Count}.");
+        Assert.IsTrue(result.Any(word => word.Category == "Academic Core"));
+        Assert.IsTrue(result.Any(word => word.Category == "Education"));
+        Assert.IsTrue(result.Any(word => word.Category == "Environment"));
+        Assert.IsTrue(result.Any(word => word.Category == "Technology"));
+        Assert.AreEqual(result.Count, result.Select(word => VocabularyCatalog.Key(word.Word))
+            .Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.AreEqual(0, catalog.Warnings.Count);
+    }
+
+    [TestMethod]
     public void GetCategories_ReturnsDistinctSortedCategories()
     {
         var entries = new[]
