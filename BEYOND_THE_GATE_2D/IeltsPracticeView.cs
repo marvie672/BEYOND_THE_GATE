@@ -1,5 +1,6 @@
 using System.IO;
 using System.Speech.Synthesis;
+using System.Speech.Recognition;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -33,6 +34,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private readonly TextBlock _prepTimerText = new();
     private readonly TextBlock _recordTimerText = new();
     private readonly TextBox _speakingNotes = new();
+    private readonly TextBox _speakingTranscript = new();
     private readonly ComboBox _voicePicker = new();
     private readonly DispatcherTimer _writingTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly DispatcherTimer _prepTimer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -342,6 +344,28 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         var save = ActionButton("Save speaking notes", "#285E59");
         save.Click += (_, _) => { _store.Data.IeltsDrafts["SpeakingNotes"] = _speakingNotes.Text; _store.Save(); _speakingStatus.Text = "Speaking notes saved locally."; };
         stack.Children.Add(save);
+
+        stack.Children.Add(Eyebrow("LOCAL SPEECH-TO-TEXT"));
+        _speakingTranscript.AcceptsReturn = true;
+        _speakingTranscript.IsReadOnly = true;
+        _speakingTranscript.TextWrapping = TextWrapping.Wrap;
+        _speakingTranscript.MinHeight = 120;
+        _speakingTranscript.Margin = new Thickness(0, 8, 0, 8);
+        _speakingTranscript.Padding = new Thickness(12);
+        _speakingTranscript.Background = Brush("#0B1421");
+        _speakingTranscript.Foreground = Brush("#EFF5FC");
+        _speakingTranscript.BorderBrush = Brush("#314862");
+        stack.Children.Add(_speakingTranscript);
+
+        var transcriptActions = new WrapPanel();
+        var transcribe = ActionButton("Transcribe last recording", "#315E5C");
+        transcribe.Click += async (_, _) => await TranscribeLastRecordingAsync();
+        var feedback = ActionButton("Request AI speaking feedback", "#347FC4");
+        feedback.Click += (_, _) => RequestSpeakingFeedback();
+        transcriptActions.Children.Add(transcribe);
+        transcriptActions.Children.Add(feedback);
+        stack.Children.Add(transcriptActions);
+        stack.Children.Add(Body("Transcription is processed locally when an English Windows speech recognizer is installed. The transcript may contain recognition errors. Pronunciation cannot be judged from text alone.", 10, "#8298B2"));
         card.Child = stack;
         root.Children.Add(card);
         root.Children.Add(Body("Audio recordings remain on this device in the BEYOND THE GATE application data folder. You can play them back for self-review.", 10, "#8298B2"));
@@ -639,6 +663,8 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             _writingText.Text = writing;
         if (_store.Data.IeltsDrafts.TryGetValue("SpeakingNotes", out var speaking))
             _speakingNotes.Text = speaking;
+        if (_store.Data.IeltsDrafts.TryGetValue("SpeakingTranscript", out var transcript))
+            _speakingTranscript.Text = transcript;
     }
 
     private void SaveWritingDraft(object sender, RoutedEventArgs e)
@@ -665,6 +691,65 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         SaveAttempt("Writing", "Task 2 essay feedback request", 0, 0, 0);
         var prompt = "Please review this IELTS Academic Writing Task 2 practice essay. Do not assign an official IELTS band score. Give a clear learning-focused review under the four public assessment areas: Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Identify the three most important improvements, quote short phrases from my essay, explain why they need work, and show improved examples without rewriting the entire essay. End with one focused practice task.\n\nTask: " +
             "Some people believe that cities should invest more in public parks and green spaces than in new roads. To what extent do you agree or disagree?\n\nMy essay:\n" + _writingText.Text;
+        AiFeedbackRequested?.Invoke(prompt);
+    }
+
+    private async Task TranscribeLastRecordingAsync()
+    {
+        var path = _lastRecordingPath;
+        if (string.IsNullOrWhiteSpace(path) && _store.Data.IeltsDrafts.TryGetValue("LastSpeakingRecording", out var saved))
+            path = saved;
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+        {
+            _speakingStatus.Text = "Record an answer before requesting transcription.";
+            return;
+        }
+
+        _speakingStatus.Text = "Transcribing locally with Windows speech recognition…";
+        try
+        {
+            var transcript = await Task.Run(() => TranscribeWaveFile(path));
+            _speakingTranscript.Text = transcript;
+            _store.Data.IeltsDrafts["SpeakingTranscript"] = transcript;
+            _store.Save();
+            _speakingStatus.Text = string.IsNullOrWhiteSpace(transcript)
+                ? "No speech was recognised. Check that an English Windows recognizer is installed and the recording is audible."
+                : "Local transcript saved. Review it before requesting AI feedback.";
+        }
+        catch (Exception ex)
+        {
+            _speakingStatus.Text = "Local transcription is unavailable: " + ex.Message;
+        }
+    }
+
+    private static string TranscribeWaveFile(string path)
+    {
+        var englishRecognizer = SpeechRecognitionEngine.InstalledRecognizers()
+            .Where(item => item.Culture.Name.StartsWith("en", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(item => item.Culture.Name.Equals("en-US", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+            .FirstOrDefault();
+        if (englishRecognizer is null)
+            throw new InvalidOperationException("No English speech recognition engine is installed for this Windows account.");
+
+        using var engine = new SpeechRecognitionEngine(englishRecognizer);
+        engine.LoadGrammar(new DictationGrammar());
+        engine.SetInputToWaveFile(path);
+        var result = engine.Recognize(TimeSpan.FromMinutes(3));
+        return result?.Text?.Trim() ?? "";
+    }
+
+    private void RequestSpeakingFeedback()
+    {
+        var transcript = _speakingTranscript.Text.Trim();
+        if (transcript.Length < 15)
+        {
+            _speakingStatus.Text = "Transcribe a recording or enter a longer transcript before requesting feedback.";
+            return;
+        }
+
+        _store.Data.IeltsDrafts["SpeakingTranscript"] = transcript;
+        _store.Save();
+        var prompt = "Review this IELTS Speaking Part 2 practice transcript as a language-learning coach. Do not assign an official IELTS band score. Evaluate the answer's relevance to the cue card, organisation, fluency indicators visible in the wording, vocabulary range, and grammatical accuracy. Identify specific examples from the transcript and suggest more natural alternatives. Explain that pronunciation cannot be reliably assessed from a text transcript. Give one short follow-up speaking task.\n\nCue card: Describe a place in your city where people can relax.\n\nTranscript:\n" + transcript;
         AiFeedbackRequested?.Invoke(prompt);
     }
 
