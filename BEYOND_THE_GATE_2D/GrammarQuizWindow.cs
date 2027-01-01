@@ -66,8 +66,8 @@ public sealed class GrammarQuizWindow : Window
         next.Click += (_, _) =>
         {
             if (_index < _questions.Length - 1) { _index++; ShowQuestion(); return; }
-            Passed = _score >= 3;
-            MessageBox.Show(this, $"Result: {_score}/{_questions.Length}\n" + (Passed ? "Assessment passed. +20 XP and +5 map tiles." : "You need at least 3 correct answers. Review the topic and try again."), "Assessment result", MessageBoxButton.OK, Passed ? MessageBoxImage.Information : MessageBoxImage.Warning);
+            Passed = _score >= 2;
+            MessageBox.Show(this, $"Result: {_score}/{_questions.Length}\n" + (Passed ? "Assessment passed. +20 XP and +5 map tiles." : "You need at least 2 correct answers. Review the topic and try again."), "Assessment result", MessageBoxButton.OK, Passed ? MessageBoxImage.Information : MessageBoxImage.Warning);
             DialogResult = Passed;
         };
         _answers.Children.Add(next);
