@@ -179,12 +179,12 @@
          <StackPanel><TextBlock Text="THE WORLD, IN PROGRESS" Style="{StaticResource Eyebrow}"/><TextBlock Text="Every discovery leaves a mark." FontSize="13" Foreground="#AFC0D3" Margin="0,5,0,0"/><TextBlock x:Name="MapStatus" Text="Preparing geographic data…" FontSize="9" Foreground="#80A7CE" Margin="0,6,0,0"/></StackPanel>
          <StackPanel HorizontalAlignment="Right"><TextBlock x:Name="MapPercent" Text="0.00%" FontSize="27" FontWeight="SemiBold" HorizontalAlignment="Right"/><TextBlock Text="DISCOVERED" FontSize="8" Foreground="#8194AB" HorizontalAlignment="Right"/></StackPanel>
         </Grid>
-        <Border Grid.Row="1" Background="#07111D" BorderBrush="#1E3148" BorderThickness="1" CornerRadius="13" ClipToBounds="True">
+        <Border x:Name="WorldViewport" Grid.Row="1" Background="#07111D" BorderBrush="#1E3148" BorderThickness="1" CornerRadius="13" ClipToBounds="True" MouseWheel="WorldMap_MouseWheel" MouseRightButtonDown="WorldMap_RightButtonDown" MouseRightButtonUp="WorldMap_RightButtonUp" MouseMove="WorldMap_MouseMove">
          <Grid>
           <Rectangle Fill="#091522"/><Rectangle Fill="{StaticResource DiagonalPattern}" Opacity=".28"/>
           <Rectangle Opacity=".19"><Rectangle.Fill><RadialGradientBrush><GradientStop Color="#345E82" Offset="0"/><GradientStop Color="#07111D" Offset="1"/></RadialGradientBrush></Rectangle.Fill></Rectangle>
           <Viewbox Stretch="Uniform"><Canvas x:Name="WorldCanvas" Width="900" Height="440" Background="Transparent"/></Viewbox>
-          <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="#0D1A29" BorderBrush="#2B415B" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="12"><TextBlock Text="GLOBAL ATLAS   ·   SELECT A COUNTRY" FontSize="8" Foreground="#B8C9DC" FontWeight="Bold"/></Border>
+          <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="#0D1A29" BorderBrush="#2B415B" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="12"><TextBlock Text="SELECT COUNTRY  ·  SCROLL TO ZOOM  ·  RIGHT-DRAG TO PAN" FontSize="8" Foreground="#B8C9DC" FontWeight="Bold"/></Border>
          </Grid>
         </Border>
        </Grid>
