@@ -51,4 +51,4 @@ jobs:
           path: |
             artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip
             artifacts/BeyondTheGate-0.9.9-preview-win-x64.sha256
-          retention-days: 14
+          retention-days: 7
