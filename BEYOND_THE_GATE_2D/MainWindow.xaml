@@ -1,136 +1,219 @@
 <Window x:Class="BeyondTheGate.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="BEYOND THE GATE" Width="1600" Height="1000" MinWidth="1280" MinHeight="820"
- WindowStartupLocation="CenterScreen" Background="#070B12" Foreground="#F4F7FC"
+ Title="BEYOND THE GATE" Width="1600" Height="1000" MinWidth="1180" MinHeight="760"
+ WindowStartupLocation="CenterScreen" Background="#080D16" Foreground="#F3F6FC"
  FontFamily="Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
  <Window.Resources>
-  <SolidColorBrush x:Key="Bg" Color="#070B12"/>
-  <SolidColorBrush x:Key="Panel" Color="#111A27"/>
-  <SolidColorBrush x:Key="PanelAlt" Color="#172538"/>
-  <SolidColorBrush x:Key="Line" Color="#293B52"/>
-  <SolidColorBrush x:Key="Muted" Color="#91A2B8"/>
-  <SolidColorBrush x:Key="Accent" Color="#8CC5FF"/>
+  <SolidColorBrush x:Key="Bg" Color="#080D16"/>
+  <SolidColorBrush x:Key="Panel" Color="#111B2A"/>
+  <SolidColorBrush x:Key="Panel2" Color="#152338"/>
+  <SolidColorBrush x:Key="Line" Color="#263A53"/>
+  <SolidColorBrush x:Key="Muted" Color="#91A2B9"/>
+  <SolidColorBrush x:Key="Accent" Color="#8FC7FF"/>
   <Style TargetType="Button">
-   <Setter Property="Background" Value="#1B2B3E"/><Setter Property="Foreground" Value="#EAF3FF"/>
-   <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="18,13"/>
-   <Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/>
-   <Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value>
-    <ControlTemplate TargetType="Button"><Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="11" Padding="{TemplateBinding Padding}">
-     <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
-    </Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#29415C"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="bd" Property="Opacity" Value=".72"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="bd" Property="Opacity" Value=".4"/></Trigger></ControlTemplate.Triggers></ControlTemplate>
-   </Setter.Value></Setter>
+   <Setter Property="Background" Value="#1B2C43"/>
+   <Setter Property="Foreground" Value="#EDF5FF"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="17,12"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="11" Padding="{TemplateBinding Padding}" BorderBrush="#314965" BorderThickness="1">
+       <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#294566"/><Setter TargetName="Surface" Property="BorderBrush" Value="#527AA6"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".72"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".4"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
   </Style>
   <Style x:Key="Nav" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#9AABC0"/>
-   <Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Padding" Value="14,13"/>
-   <Setter Property="Margin" Value="0,3"/><Setter Property="FontSize" Value="13"/><Setter Property="MinHeight" Value="44"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="#91A2B9"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="HorizontalContentAlignment" Value="Left"/>
+   <Setter Property="Padding" Value="15,13"/>
+   <Setter Property="Margin" Value="0,3"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="MinHeight" Value="48"/>
   </Style>
   <Style x:Key="Field" TargetType="TextBox">
-   <Setter Property="Background" Value="#0B1420"/><Setter Property="Foreground" Value="#F0F5FC"/>
-   <Setter Property="BorderBrush" Value="#2B3D52"/><Setter Property="BorderThickness" Value="1"/>
-   <Setter Property="Padding" Value="13,10"/><Setter Property="FontSize" Value="13"/>
-   <Setter Property="CaretBrush" Value="#80B7FF"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Background" Value="#0B1421"/>
+   <Setter Property="Foreground" Value="#F3F7FD"/>
+   <Setter Property="BorderBrush" Value="#2C405A"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="15,12"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="CaretBrush" Value="#8FC7FF"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style x:Key="Eyebrow" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#8FC7FF"/>
+   <Setter Property="FontSize" Value="10"/>
+   <Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+  <Style x:Key="Card" TargetType="Border">
+   <Setter Property="Background" Value="#111B2A"/>
+   <Setter Property="BorderBrush" Value="#263A53"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="CornerRadius" Value="17"/>
+   <Setter Property="Padding" Value="20"/>
+  </Style>
+  <Style x:Key="SectionTitle" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="30"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Foreground" Value="#F3F6FC"/>
   </Style>
  </Window.Resources>
  <Grid>
-  <Grid.ColumnDefinitions><ColumnDefinition Width="272"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-  <Border Background="#0A111B" BorderBrush="#1D2A39" BorderThickness="0,0,1,0">
-   <Grid Margin="24,28,20,22">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="258"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Background="#0B1320" BorderBrush="#1E2C40" BorderThickness="0,0,1,0">
+   <Grid Margin="21,25,19,21">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <StackPanel>
-     <TextBlock Text="BEYOND" FontSize="29" FontWeight="Bold"/>
-     <TextBlock Text="THE GATE  /  IELTS TRAINING" FontSize="10" Foreground="#8CC5FF" FontWeight="Bold" Margin="2,4,0,0"/>
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Width="36" Height="36" CornerRadius="11" Background="#1B3857" BorderBrush="#3A628B" BorderThickness="1">
+       <TextBlock Text="B" FontSize="22" FontWeight="Bold" Foreground="#B8DDFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="9,0,0,0">
+       <TextBlock Text="BEYOND THE GATE" FontSize="15" FontWeight="Bold" Foreground="#F5F8FD"/>
+       <TextBlock Text="PERSONAL ENGLISH JOURNEY" FontSize="8" Foreground="#7FA9D0" FontWeight="Bold" Margin="0,3,0,0"/>
+      </StackPanel>
+     </Grid>
     </StackPanel>
-    <Border Grid.Row="1" Background="#142236" BorderBrush="#263B54" BorderThickness="1" CornerRadius="16" Padding="17" Margin="0,30,0,28">
+    <Border Grid.Row="1" Background="#14243A" BorderBrush="#2C4664" BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,27,0,27">
      <StackPanel>
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="YOUR LEARNING JOURNEY" FontSize="9" Foreground="#8298B1" FontWeight="Bold" VerticalAlignment="Center"/><TextBlock x:Name="LevelText" Grid.Column="1" Text="LEVEL 01" Foreground="#8FC0FF" FontSize="10" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0"/></Grid>
-      <TextBlock x:Name="XpText" Text="0 XP" FontSize="30" FontWeight="SemiBold" Margin="0,9,0,9"/>
-      <ProgressBar x:Name="XpBar" Height="5" Maximum="100" Value="0" Background="#26384C" Foreground="#79B5FF"/>
-      <TextBlock Text="Every session moves you forward." FontSize="10" Foreground="#8193A8" Margin="0,9,0,0"/>
+      <Grid><TextBlock Text="YOUR JOURNEY" Style="{StaticResource Eyebrow}"/><TextBlock x:Name="LevelText" Grid.Column="1" Text="LEVEL 01" Foreground="#B9DCFF" FontSize="10" FontWeight="Bold" HorizontalAlignment="Right"/></Grid>
+      <TextBlock x:Name="XpText" Text="0 XP" FontSize="29" FontWeight="SemiBold" Margin="0,11,0,10"/>
+      <ProgressBar x:Name="XpBar" Height="6" Maximum="100" Value="0" Background="#263C56" Foreground="#83BEFF"/>
+      <Grid Margin="0,9,0,0"><TextBlock Text="LEVEL PROGRESS" FontSize="8" Foreground="#8298B2"/><TextBlock Text="100 XP / LEVEL" FontSize="8" Foreground="#8298B2" HorizontalAlignment="Right"/></Grid>
      </StackPanel>
     </Border>
     <StackPanel Grid.Row="2">
-     <TextBlock Text="YOUR WORKSPACE" FontSize="9" Foreground="#60758D" FontWeight="Bold" Margin="4,0,0,9"/>
-     <Button x:Name="MapNav" Style="{StaticResource Nav}" Content="◈    World overview" Click="Map_Click"/>
-     <Button x:Name="VocabularyNav" Style="{StaticResource Nav}" Content="▤    Vocabulary studio" Click="Vocabulary_Click"/>
-     <Button x:Name="GrammarNav" Style="{StaticResource Nav}" Content="⌘    Grammar path" Click="Grammar_Click"/>
-     <Button x:Name="PracticeNav" Style="{StaticResource Nav}" Content="◫    IELTS training" Click="Practice_Click"/>
+     <TextBlock Text="LEARNING SPACE" Style="{StaticResource Eyebrow}" Foreground="#647D9B" Margin="5,0,0,10"/>
+     <Button x:Name="MapNav" Style="{StaticResource Nav}" Content="◈    Overview" Click="Map_Click"/>
+     <Button x:Name="VocabularyNav" Style="{StaticResource Nav}" Content="▤    Vocabulary" Click="Vocabulary_Click"/>
+     <Button x:Name="GrammarNav" Style="{StaticResource Nav}" Content="⌘    Grammar" Click="Grammar_Click"/>
+     <Button x:Name="PracticeNav" Style="{StaticResource Nav}" Content="◫    IELTS practice" Click="Practice_Click"/>
      <Button x:Name="AchievementsNav" Style="{StaticResource Nav}" Content="✧    Achievements" Click="Achievements_Click"/>
-     <Border Height="1" Background="#1E2B3A" Margin="4,20,4,17"/>
-     <TextBlock Text="SYSTEM" FontSize="9" Foreground="#60758D" FontWeight="Bold" Margin="4,0,0,8"/>
+     <Border Height="1" Background="#223249" Margin="5,20,5,16"/>
+     <TextBlock Text="PREFERENCES" Style="{StaticResource Eyebrow}" Foreground="#647D9B" Margin="5,0,0,8"/>
      <Button Style="{StaticResource Nav}" Content="↻    Check for updates" Click="CheckUpdates_Click"/>
     </StackPanel>
-    <Border Grid.Row="3" Background="#101C2A" BorderBrush="#213247" BorderThickness="1" CornerRadius="14" Padding="15">
-     <StackPanel><TextBlock Text="BEYOND THE GATE" Foreground="#8FC0FF" FontSize="9" FontWeight="Bold"/><TextBlock Text="A wider world starts with one word." Foreground="#A1B0C2" FontSize="11" Margin="0,5,0,0"/></StackPanel>
+    <Border Grid.Row="3" Background="#101D2D" BorderBrush="#263B53" BorderThickness="1" CornerRadius="14" Padding="14">
+     <StackPanel><TextBlock Text="THE WORLD IS YOURS TO DISCOVER." FontSize="9" FontWeight="Bold" Foreground="#9CCFFF" TextWrapping="Wrap"/><TextBlock Text="One session. One step forward." FontSize="10" Foreground="#8A9BB1" Margin="0,6,0,0"/></StackPanel>
     </Border>
    </Grid>
   </Border>
-  <Grid Grid.Column="1" Margin="46,38,46,40">
+  <Grid Grid.Column="1" Margin="38,29,38,32">
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-   <Grid Margin="0,0,0,30">
-    <StackPanel><TextBlock x:Name="HeaderTitle" Text="Your world is waiting." FontSize="36" FontWeight="SemiBold" Foreground="#F4F7FC"/><TextBlock x:Name="HeaderSubtitle" Text="Build your English. Reveal the planet, one learning moment at a time." Foreground="#8A9BB0" FontSize="14" Margin="1,9,0,0"/></StackPanel>
-    <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#111D2A" BorderBrush="#26384D" BorderThickness="1" CornerRadius="9" Padding="14,10"><TextBlock x:Name="StreakText" Text="0 WORDS  /  0 TILES" FontSize="10" Foreground="#C0CDDC" FontWeight="SemiBold"/></Border>
+   <Grid Margin="0,0,0,24">
+    <StackPanel><TextBlock x:Name="HeaderTitle" Text="Your world is waiting." FontSize="32" FontWeight="SemiBold"/><TextBlock x:Name="HeaderSubtitle" Text="Build your English. Reveal the planet, one learning moment at a time." Foreground="#91A2B8" FontSize="13" Margin="1,7,0,0"/></StackPanel>
+    <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#111D2B" BorderBrush="#2A3D55" BorderThickness="1" CornerRadius="12" Padding="15,11"><StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Fill="#73D9B2" VerticalAlignment="Center" Margin="0,0,9,0"/><TextBlock x:Name="StreakText" Text="0 WORDS  ·  0 TILES" FontSize="10" Foreground="#C5D2E1" FontWeight="SemiBold"/></StackPanel></Border>
    </Grid>
    <Grid Grid.Row="1">
     <Grid x:Name="MapPage">
      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-     <UniformGrid Columns="3" Margin="0,0,0,17">
-      <Border Background="#101925" BorderBrush="#203044" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,7,0"><StackPanel><TextBlock Text="VOCABULARY" FontSize="9" Foreground="#8295AB" FontWeight="Bold"/><TextBlock x:Name="WordsStat" Text="0" FontSize="29" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock Text="words collected" FontSize="10" Foreground="#74879D"/></StackPanel></Border>
-      <Border Background="#101925" BorderBrush="#203044" BorderThickness="1" CornerRadius="16" Padding="20" Margin="4,0"><StackPanel><TextBlock Text="WORLD REVEALED" FontSize="9" Foreground="#8295AB" FontWeight="Bold"/><TextBlock x:Name="TilesStat" Text="0" FontSize="29" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock Text="land cells discovered" FontSize="10" Foreground="#74879D"/></StackPanel></Border>
-      <Border Background="#101925" BorderBrush="#203044" BorderThickness="1" CornerRadius="16" Padding="20" Margin="7,0,0,0"><StackPanel><TextBlock Text="GRAMMAR" FontSize="9" Foreground="#8295AB" FontWeight="Bold"/><TextBlock x:Name="GrammarStat" Text="0" FontSize="29" FontWeight="SemiBold" Margin="0,6,0,0"/><TextBlock Text="topics mastered" FontSize="10" Foreground="#74879D"/></StackPanel></Border>
-     </UniformGrid>
-     <Border Grid.Row="1" Background="#0D1722" BorderBrush="#24364B" BorderThickness="1" CornerRadius="20" Padding="23">
-      <Grid>
-       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-       <DockPanel LastChildFill="False" Margin="2,0,2,15">
-        <StackPanel><TextBlock Text="THE LIVING ATLAS  /  EXPLORE" FontSize="10" Foreground="#8ABEFF" FontWeight="Bold"/><TextBlock Text="A world that grows with every learning session." FontSize="13" Foreground="#A0AEC0" Margin="0,6,0,0"/><TextBlock x:Name="MapStatus" Text="Preparing geographic data…" FontSize="9" Foreground="#7598BD" Margin="0,7,0,0"/></StackPanel>
-        <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right"><TextBlock x:Name="MapPercent" Text="0.00%" FontSize="28" FontWeight="SemiBold" HorizontalAlignment="Right"/><TextBlock Text="PLANET DISCOVERED" FontSize="8" Foreground="#7C8FA6"/></StackPanel>
-       </DockPanel>
-       <Border Grid.Row="1" Background="#08121E" BorderBrush="#1E3043" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
-        <Grid>
-         <Rectangle Fill="#0A1723"/>
-         <Rectangle Opacity=".12"><Rectangle.Fill><RadialGradientBrush><GradientStop Color="#345B76" Offset="0"/><GradientStop Color="#07111B" Offset="1"/></RadialGradientBrush></Rectangle.Fill></Rectangle>
-         <Viewbox Stretch="Uniform"><Canvas x:Name="WorldCanvas" Width="900" Height="440" Background="Transparent"/></Viewbox>
-         <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="#0B1622" BorderBrush="#26394D" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="13"><TextBlock Text="WORLD ATLAS   /   SELECT A COUNTRY" FontSize="8" Foreground="#A9BCD0" FontWeight="Bold"/></Border>
-        </Grid>
-       </Border>
-      </Grid>
-     </Border>
-     <Grid Grid.Row="2" Margin="0,15,0,0">
-      <Border Background="#142236" BorderBrush="#2B405A" BorderThickness="1" CornerRadius="15" Padding="19">
-       <DockPanel LastChildFill="False"><StackPanel><TextBlock Text="NEXT MILESTONE" FontSize="9" Foreground="#8ABEFF" FontWeight="Bold"/><TextBlock x:Name="NextGoal" Text="Complete a vocabulary review to reveal your first tile." FontSize="12" Margin="0,6,0,0"/></StackPanel><Button DockPanel.Dock="Right" Content="Open vocabulary  →" Click="Vocabulary_Click" Background="#397FE0" Padding="17,12" VerticalAlignment="Center"/></DockPanel>
+     <Grid Margin="0,0,0,17">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Card}" Margin="0,0,7,0" Padding="17">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="VOCABULARY" Style="{StaticResource Eyebrow}" Foreground="#8BA3BE"/><TextBlock x:Name="WordsStat" Text="0" FontSize="30" FontWeight="SemiBold" Margin="0,5,0,0"/><TextBlock Text="words in your library" FontSize="10" Foreground="#8497AE"/></StackPanel><Border Grid.Column="1" Width="38" Height="38" CornerRadius="12" Background="#1B3551" VerticalAlignment="Center"><TextBlock Text="Aa" FontSize="15" FontWeight="Bold" Foreground="#A9D4FF" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></Grid>
+      </Border>
+      <Border Grid.Column="1" Style="{StaticResource Card}" Margin="4,0" Padding="17">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="WORLD REVEALED" Style="{StaticResource Eyebrow}" Foreground="#8BA3BE"/><TextBlock x:Name="TilesStat" Text="0" FontSize="30" FontWeight="SemiBold" Margin="0,5,0,0"/><TextBlock Text="land cells discovered" FontSize="10" Foreground="#8497AE"/></StackPanel><Border Grid.Column="1" Width="38" Height="38" CornerRadius="12" Background="#1A3B3C" VerticalAlignment="Center"><TextBlock Text="◎" FontSize="21" Foreground="#8FE0D2" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></Grid>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource Card}" Margin="7,0,0,0" Padding="17">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="GRAMMAR" Style="{StaticResource Eyebrow}" Foreground="#8BA3BE"/><TextBlock x:Name="GrammarStat" Text="0" FontSize="30" FontWeight="SemiBold" Margin="0,5,0,0"/><TextBlock Text="topics mastered" FontSize="10" Foreground="#8497AE"/></StackPanel><Border Grid.Column="1" Width="38" Height="38" CornerRadius="12" Background="#352B4B" VerticalAlignment="Center"><TextBlock Text="⌘" FontSize="19" Foreground="#C9B4FF" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></Grid>
       </Border>
      </Grid>
+     <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="250"/></Grid.ColumnDefinitions>
+      <Border Background="#0D1724" BorderBrush="#263B54" BorderThickness="1" CornerRadius="19" Padding="18" Margin="0,0,12,0">
+       <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Grid Margin="2,0,2,14">
+         <StackPanel><TextBlock Text="THE LIVING ATLAS" Style="{StaticResource Eyebrow}"/><TextBlock Text="Your knowledge, mapped across the world." FontSize="13" Foreground="#AFC0D3" Margin="0,5,0,0"/><TextBlock x:Name="MapStatus" Text="Preparing geographic data…" FontSize="9" Foreground="#80A7CE" Margin="0,6,0,0"/></StackPanel>
+         <StackPanel HorizontalAlignment="Right"><TextBlock x:Name="MapPercent" Text="0.00%" FontSize="27" FontWeight="SemiBold" HorizontalAlignment="Right"/><TextBlock Text="DISCOVERED" FontSize="8" Foreground="#8194AB" HorizontalAlignment="Right"/></StackPanel>
+        </Grid>
+        <Border Grid.Row="1" Background="#07111D" BorderBrush="#1E3148" BorderThickness="1" CornerRadius="13" ClipToBounds="True">
+         <Grid>
+          <Rectangle Fill="#091522"/>
+          <Rectangle Opacity=".19"><Rectangle.Fill><RadialGradientBrush><GradientStop Color="#345E82" Offset="0"/><GradientStop Color="#07111D" Offset="1"/></RadialGradientBrush></Rectangle.Fill></Rectangle>
+          <Viewbox Stretch="Uniform"><Canvas x:Name="WorldCanvas" Width="900" Height="440" Background="Transparent"/></Viewbox>
+          <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="#0D1A29" BorderBrush="#2B415B" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="12"><TextBlock Text="GLOBAL ATLAS   ·   SELECT A COUNTRY" FontSize="8" Foreground="#B8C9DC" FontWeight="Bold"/></Border>
+         </Grid>
+        </Border>
+       </Grid>
+      </Border>
+      <StackPanel Grid.Column="1">
+       <Border Style="{StaticResource Card}" Padding="18" Margin="0,0,0,11">
+        <StackPanel><TextBlock Text="YOUR NEXT STEP" Style="{StaticResource Eyebrow}"/><TextBlock Text="Keep the momentum." FontSize="18" FontWeight="SemiBold" Margin="0,11,0,6"/><TextBlock Text="A short vocabulary review can move your journey forward." FontSize="11" Foreground="#91A2B8" TextWrapping="Wrap" LineHeight="17"/><Button Content="Open vocabulary  →" Click="Vocabulary_Click" Background="#2866A6" HorizontalAlignment="Stretch" Margin="0,16,0,0"/></StackPanel>
+       </Border>
+       <Border Style="{StaticResource Card}" Padding="18" Margin="0,0,0,11">
+        <StackPanel><TextBlock Text="MILESTONE" Style="{StaticResource Eyebrow}" Foreground="#9CCFFF"/><TextBlock x:Name="NextGoal" Text="Complete a vocabulary review to reveal your first tile." FontSize="12" Foreground="#D1DCE9" TextWrapping="Wrap" Margin="0,9,0,0" LineHeight="18"/><Border Height="4" Background="#263B54" CornerRadius="2" Margin="0,14,0,0"><Border Width="35" Background="#82BFFF" CornerRadius="2" HorizontalAlignment="Left"/></Border></StackPanel>
+       </Border>
+       <Border Background="#13253A" BorderBrush="#2C4969" BorderThickness="1" CornerRadius="16" Padding="18">
+        <StackPanel><TextBlock Text="THE BIG PICTURE" Style="{StaticResource Eyebrow}"/><TextBlock Text="Learn with purpose." FontSize="16" FontWeight="SemiBold" Margin="0,9,0,5"/><TextBlock Text="Words build fluency. Grammar builds precision. Every small session counts." FontSize="10" Foreground="#A2B4C9" TextWrapping="Wrap" LineHeight="16"/></StackPanel>
+       </Border>
+      </StackPanel>
+     </Grid>
+     <Border Grid.Row="2" Background="#14263B" BorderBrush="#2C4663" BorderThickness="1" CornerRadius="14" Padding="15" Margin="0,13,0,0"><DockPanel LastChildFill="False"><StackPanel><TextBlock Text="A WIDER WORLD STARTS HERE" Style="{StaticResource Eyebrow}"/><TextBlock Text="Stay consistent. Let every learning moment reveal a little more." FontSize="11" Foreground="#B8C7D8" Margin="0,5,0,0"/></StackPanel><TextBlock DockPanel.Dock="Right" Text="BEYOND  /  THE GATE" FontSize="9" Foreground="#8098B3" VerticalAlignment="Center"/></DockPanel></Border>
     </Grid>
     <Grid x:Name="StudyPage" Visibility="Collapsed">
-     <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-     <Border Background="#101925" BorderBrush="#24364B" BorderThickness="1" CornerRadius="17" Padding="35" Margin="0,0,0,15">
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width=".9*"/></Grid.ColumnDefinitions>
-       <StackPanel VerticalAlignment="Center" Margin="8,0,30,0">
-        <TextBlock Text="VOCABULARY STUDIO  /  ACTIVE RECALL" Foreground="#8ABEFF" FontSize="10" FontWeight="Bold"/>
-        <TextBlock x:Name="StudyPrompt" Text="What does this word mean?" FontSize="15" Foreground="#AAB8C9" Margin="0,34,0,0"/>
-        <TextBlock x:Name="StudyWord" Text="accommodation" FontSize="48" FontWeight="SemiBold" Margin="0,8,0,13" TextWrapping="Wrap"/>
-        <TextBlock x:Name="StudyExample" Text="I am looking for affordable accommodation." Foreground="#8999AD" FontSize="14" TextWrapping="Wrap"/>
-        <TextBox x:Name="StudyAnswer" Style="{StaticResource Field}" Margin="0,30,0,13" Height="52" FontSize="15"/>
-        <TextBlock x:Name="StudyFeedback" Foreground="#8CE0BA" TextWrapping="Wrap" Margin="0,0,0,15"/>
-        <WrapPanel><Button Content="Check answer" Click="CheckAnswer_Click" Background="#397FE0" Margin="0,0,10,0"/><Button Content="Next word  →" Click="NextCard_Click"/></WrapPanel>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width=".88*"/></Grid.ColumnDefinitions>
+     <Border Background="#111B2A" BorderBrush="#293D56" BorderThickness="1" CornerRadius="20" Padding="34" Margin="0,0,12,0">
+      <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <StackPanel><TextBlock Text="VOCABULARY STUDIO  /  ACTIVE RECALL" Style="{StaticResource Eyebrow}"/><TextBlock Text="Make the word yours." FontSize="27" FontWeight="SemiBold" Margin="0,10,0,0"/><TextBlock Text="Recall the meaning before revealing it." FontSize="12" Foreground="#91A2B8" Margin="0,6,0,0"/></StackPanel>
+       <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,15">
+        <TextBlock x:Name="StudyPrompt" Text="What does this word mean?" FontSize="13" Foreground="#9DB0C6" Margin="0,0,0,14"/>
+        <TextBlock x:Name="StudyWord" Text="accommodation" FontSize="46" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock x:Name="StudyExample" Text="I am looking for affordable accommodation." Foreground="#91A2B8" FontSize="14" TextWrapping="Wrap" Margin="0,12,0,0"/>
+        <TextBox x:Name="StudyAnswer" Style="{StaticResource Field}" Margin="0,26,0,12" Height="54" FontSize="15"/>
+        <TextBlock x:Name="StudyFeedback" Foreground="#8CE0BA" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <WrapPanel><Button Content="Check answer" Click="CheckAnswer_Click" Background="#286FB7" Margin="0,0,9,0"/><Button Content="Next word  →" Click="NextCard_Click"/></WrapPanel>
        </StackPanel>
-       <Border Grid.Column="1" Background="#0B1420" BorderBrush="#22364B" BorderThickness="1" CornerRadius="13" Padding="23" VerticalAlignment="Center">
-        <StackPanel><TextBlock Text="YOUR PERSONAL WORD BANK" FontSize="9" Foreground="#8ABEFF" FontWeight="Bold"/><TextBlock Text="Make every word count." FontSize="22" FontWeight="SemiBold" Margin="0,13,0,7"/><TextBlock Text="Add useful vocabulary from your IELTS preparation. Review it actively, not just by rereading definitions." FontSize="12" Foreground="#91A2B6" TextWrapping="Wrap" LineHeight="20"/><Border Height="1" Background="#243449" Margin="0,22,0,18"/><TextBlock Text="ENGLISH WORD" FontSize="9" Foreground="#8195AC" FontWeight="Bold" Margin="0,0,0,6"/><TextBox x:Name="NewWord" Style="{StaticResource Field}" Margin="0,0,0,11" Height="42"/><TextBlock Text="MEANING" FontSize="9" Foreground="#8195AC" FontWeight="Bold" Margin="0,0,0,6"/><TextBox x:Name="NewMeaning" Style="{StaticResource Field}" Margin="0,0,0,11" Height="42"/><TextBlock Text="EXAMPLE SENTENCE" FontSize="9" Foreground="#8195AC" FontWeight="Bold" Margin="0,0,0,6"/><TextBox x:Name="NewExample" Style="{StaticResource Field}" Margin="0,0,0,13" Height="42"/><Button Content="+  Add to word bank" Click="AddWord_Click" Background="#203F61" HorizontalAlignment="Stretch"/></StackPanel>
-       </Border>
+       <Border Grid.Row="2" Background="#17283D" CornerRadius="12" Padding="14"><TextBlock Text="ACTIVE RECALL  ·  SPACED REPETITION  ·  LONG-TERM MEMORY" FontSize="9" FontWeight="Bold" Foreground="#A9C6E5"/></Border>
       </Grid>
      </Border>
-     <Border Grid.Row="1" Background="#142236" BorderBrush="#263B53" BorderThickness="1" CornerRadius="15" Padding="17"><TextBlock Text="RECALL IT. USE IT. MAKE IT YOURS." Foreground="#AFC6DF" FontSize="10" FontWeight="Bold"/></Border>
+     <StackPanel Grid.Column="1">
+      <Border Style="{StaticResource Card}" Padding="24" Margin="0,0,0,12">
+       <StackPanel><TextBlock Text="YOUR PERSONAL WORD BANK" Style="{StaticResource Eyebrow}"/><TextBlock Text="Collect useful language." FontSize="23" FontWeight="SemiBold" Margin="0,10,0,7"/><TextBlock Text="Save vocabulary from your reading, listening and everyday English. Add a clear meaning and a natural example." FontSize="12" Foreground="#91A2B8" TextWrapping="Wrap" LineHeight="19"/><Border Height="1" Background="#263A53" Margin="0,20,0,17"/><TextBlock Text="ENGLISH WORD" Style="{StaticResource Eyebrow}" Foreground="#8299B4" Margin="0,0,0,7"/><TextBox x:Name="NewWord" Style="{StaticResource Field}" Margin="0,0,0,12" Height="44"/><TextBlock Text="MEANING" Style="{StaticResource Eyebrow}" Foreground="#8299B4" Margin="0,0,0,7"/><TextBox x:Name="NewMeaning" Style="{StaticResource Field}" Margin="0,0,0,12" Height="44"/><TextBlock Text="EXAMPLE SENTENCE" Style="{StaticResource Eyebrow}" Foreground="#8299B4" Margin="0,0,0,7"/><TextBox x:Name="NewExample" Style="{StaticResource Field}" Margin="0,0,0,15" Height="44"/><Button Content="+   Add to word bank" Click="AddWord_Click" Background="#2866A6" HorizontalAlignment="Stretch"/></StackPanel>
+      </Border>
+      <Border Background="#14263B" BorderBrush="#2C4663" BorderThickness="1" CornerRadius="16" Padding="19"><StackPanel><TextBlock Text="A BETTER WAY TO REMEMBER" Style="{StaticResource Eyebrow}"/><TextBlock Text="Review. Retrieve. Repeat." FontSize="17" FontWeight="SemiBold" Margin="0,9,0,5"/><TextBlock Text="Words return at increasing intervals as your recall becomes stronger." FontSize="11" Foreground="#A5B7CB" TextWrapping="Wrap" LineHeight="17"/></StackPanel></Border>
+     </StackPanel>
     </Grid>
-    <Grid x:Name="GrammarPage" Visibility="Collapsed"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,0"><TextBlock Text="GRAMMAR PATH" FontSize="10" Foreground="#8ABEFF" FontWeight="Bold"/><TextBlock Text="Build accuracy, one concept at a time." FontSize="30" FontWeight="SemiBold" Margin="0,9,0,8"/><TextBlock Text="A focused path from grammar foundations to confident IELTS writing and speaking." Foreground="#899BB0" FontSize="13" Margin="0,0,0,30"/><ItemsControl x:Name="GrammarList"><ItemsControl.ItemTemplate><DataTemplate><Border Background="#111D2A" BorderBrush="#2A3D52" BorderThickness="1" CornerRadius="17" Padding="25,23" Margin="0,0,0,11"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="{Binding Description}" Foreground="#91A2B6" FontSize="11" Margin="0,6,0,0"/></StackPanel><Button Grid.Column="1" Content="{Binding ButtonText}" Tag="{Binding Id}" Click="GrammarComplete_Click" VerticalAlignment="Center" Width="154" MinWidth="154" Padding="12,12"/></Grid></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></ScrollViewer></Grid>
-    <Grid x:Name="PracticePage" Visibility="Collapsed"><StackPanel><TextBlock Text="IELTS TRAINING" FontSize="10" Foreground="#8ABEFF" FontWeight="Bold"/><TextBlock Text="Four skills. One clear direction." FontSize="30" FontWeight="SemiBold" Margin="0,9,0,7"/><TextBlock Text="A focused training space for the four parts of the IELTS exam." Foreground="#91A2B6" FontSize="13" Margin="0,0,0,24"/><UniformGrid Columns="2">
-     <Border Background="#101925" BorderBrush="#24364B" BorderThickness="1" CornerRadius="17" Padding="29" Margin="0,0,8,8"><StackPanel><TextBlock Text="01  /  READING" Foreground="#8ABEFF" FontSize="9" FontWeight="Bold"/><TextBlock Text="Read with purpose." FontSize="21" FontWeight="SemiBold" Margin="0,12,0,7"/><TextBlock Text="Passages, question types and evidence-based answers." Foreground="#91A2B6" FontSize="12" TextWrapping="Wrap"/></StackPanel></Border>
-     <Border Background="#101925" BorderBrush="#24364B" BorderThickness="1" CornerRadius="17" Padding="29" Margin="8,0,0,8"><StackPanel><TextBlock Text="02  /  LISTENING" Foreground="#8ABEFF" FontSize="9" FontWeight="Bold"/><TextBlock Text="Train your ear." FontSize="21" FontWeight="SemiBold" Margin="0,12,0,7"/><TextBlock Text="Audio comprehension, details and note-taking." Foreground="#91A2B6" FontSize="12" TextWrapping="Wrap"/></StackPanel></Border>
-     <Border Background="#101925" BorderBrush="#24364B" BorderThickness="1" CornerRadius="17" Padding="29" Margin="0,8,8,0"><StackPanel><TextBlock Text="03  /  WRITING" Foreground="#8ABEFF" FontSize="9" FontWeight="Bold"/><TextBlock Text="Build your argument." FontSize="21" FontWeight="SemiBold" Margin="0,12,0,7"/><TextBlock Text="Task 1, Task 2 and structured writing practice." Foreground="#91A2B6" FontSize="12" TextWrapping="Wrap"/></StackPanel></Border>
-     <Border Background="#101925" BorderBrush="#24364B" BorderThickness="1" CornerRadius="17" Padding="29" Margin="8,8,0,0"><StackPanel><TextBlock Text="04  /  SPEAKING" Foreground="#8ABEFF" FontSize="9" FontWeight="Bold"/><TextBlock Text="Speak with confidence." FontSize="21" FontWeight="SemiBold" Margin="0,12,0,7"/><TextBlock Text="Part 1, Part 2 and Part 3 speaking practice." Foreground="#91A2B6" FontSize="12" TextWrapping="Wrap"/></StackPanel></Border>
-     </UniformGrid><Border Background="#142236" BorderBrush="#263B53" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,20,0,0"><TextBlock Text="The full IELTS skill modules are planned for upcoming versions. Your progress and vocabulary remain saved locally." Foreground="#A8BBD0" FontSize="11" TextWrapping="Wrap"/></Border></StackPanel></Grid>
-    <Grid x:Name="AchievementsPage" Visibility="Collapsed"><StackPanel><TextBlock Text="YOUR MILESTONES" FontSize="10" Foreground="#8ABEFF" FontWeight="Bold"/><TextBlock Text="Progress you can see." FontSize="30" FontWeight="SemiBold" Margin="0,9,0,7"/><TextBlock Text="Every completed session is part of the bigger picture." Foreground="#91A2B6" FontSize="13" Margin="0,0,0,22"/><Border Background="#101925" BorderBrush="#24364B" BorderThickness="1" CornerRadius="14" Padding="26"><TextBlock x:Name="AchievementText" FontSize="14" Foreground="#C1CDDA" TextWrapping="Wrap" LineHeight="28"/></Border></StackPanel></Grid>
+    <Grid x:Name="GrammarPage" Visibility="Collapsed">
+     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,0">
+      <Border Background="#14263B" BorderBrush="#2B4665" BorderThickness="1" CornerRadius="18" Padding="24" Margin="0,0,0,18"><Grid><StackPanel><TextBlock Text="GRAMMAR PATH  /  YOUR FOUNDATION" Style="{StaticResource Eyebrow}"/><TextBlock Text="Build accuracy. Speak with clarity." FontSize="28" FontWeight="SemiBold" Margin="0,10,0,7"/><TextBlock Text="Master the structures that make your English precise and natural." FontSize="12" Foreground="#A6B8CD"/></StackPanel><Border Width="68" Height="68" CornerRadius="20" Background="#27395A" HorizontalAlignment="Right" VerticalAlignment="Center"><TextBlock Text="⌘" FontSize="34" Foreground="#C4B8FF" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></Grid></Border>
+      <ItemsControl x:Name="GrammarList"><ItemsControl.ItemTemplate><DataTemplate><Border Background="#111B2A" BorderBrush="#293D56" BorderThickness="1" CornerRadius="15" Padding="21,18" Margin="0,0,0,10"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="{Binding Description}" Foreground="#91A2B8" FontSize="11" Margin="0,6,0,0"/></StackPanel><Button Grid.Column="1" Content="{Binding ButtonText}" Tag="{Binding Id}" Click="GrammarComplete_Click" VerticalAlignment="Center" Width="160" Padding="13,12" Background="#1C3551"/></Grid></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+     </StackPanel></ScrollViewer>
+    </Grid>
+    <Grid x:Name="PracticePage" Visibility="Collapsed">
+     <StackPanel>
+      <Border Background="#14263B" BorderBrush="#2B4665" BorderThickness="1" CornerRadius="18" Padding="25" Margin="0,0,0,18"><StackPanel><TextBlock Text="IELTS  /  FOUR SKILLS" Style="{StaticResource Eyebrow}"/><TextBlock Text="Prepare for the real world." FontSize="29" FontWeight="SemiBold" Margin="0,10,0,7"/><TextBlock Text="A clear training space for every part of the exam." FontSize="12" Foreground="#A6B8CD"/></StackPanel></Border>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+       <Border Style="{StaticResource Card}" Margin="0,0,8,8" Padding="24"><StackPanel><TextBlock Text="01  /  READING" Style="{StaticResource Eyebrow}"/><TextBlock Text="Read between the lines." FontSize="20" FontWeight="SemiBold" Margin="0,12,0,7"/><TextBlock Text="Understand passages, identify evidence and recognise question patterns." FontSize="11" Foreground="#91A2B8" TextWrapping="Wrap" LineHeight="17"/><TextBlock Text="READ  ·  ANALYSE  ·  PROVE" FontSize="8" Foreground="#7FA9D0" FontWeight="Bold" Margin="0,18,0,0"/></StackPanel></Border>
+       <Border Grid.Column="1" Style="{StaticResource Card}" Margin="8,0,0,8" Padding="24"><StackPanel><TextBlock Text="02  /  LISTENING" Style="{StaticResource Eyebrow}"/><TextBlock Text="Train your ear." FontSize="20" FontWeight="SemiBold" Margin="0,12,0,7"/><TextBlock Text="Build focus, catch details and follow meaning across different speakers." FontSize="11" Foreground="#91A2B8" TextWrapping="Wrap" LineHeight="17"/><TextBlock Text="LISTEN  ·  NOTICE  ·  UNDERSTAND" FontSize="8" Foreground="#7FA9D0" FontWeight="Bold" Margin="0,18,0,0"/></StackPanel></Border>
+       <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,8,8,0" Padding="24"><StackPanel><TextBlock Text="03  /  WRITING" Style="{StaticResource Eyebrow}"/><TextBlock Text="Make your ideas clear." FontSize="20" FontWeight="SemiBold" Margin="0,12,0,7"/><TextBlock Text="Develop coherent arguments, organise paragraphs and express ideas accurately." FontSize="11" Foreground="#91A2B8" TextWrapping="Wrap" LineHeight="17"/><TextBlock Text="PLAN  ·  DEVELOP  ·  REFINE" FontSize="8" Foreground="#7FA9D0" FontWeight="Bold" Margin="0,18,0,0"/></StackPanel></Border>
+       <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="8,8,0,0" Padding="24"><StackPanel><TextBlock Text="04  /  SPEAKING" Style="{StaticResource Eyebrow}"/><TextBlock Text="Speak with confidence." FontSize="20" FontWeight="SemiBold" Margin="0,12,0,7"/><TextBlock Text="Practise fluency, extend answers and communicate naturally across all parts." FontSize="11" Foreground="#91A2B8" TextWrapping="Wrap" LineHeight="17"/><TextBlock Text="RESPOND  ·  EXPAND  ·  CONNECT" FontSize="8" Foreground="#7FA9D0" FontWeight="Bold" Margin="0,18,0,0"/></StackPanel></Border>
+      </Grid>
+      <Border Background="#14263B" BorderBrush="#2C4663" BorderThickness="1" CornerRadius="14" Padding="16" Margin="0,12,0,0"><TextBlock Text="The full IELTS skill modules are planned for upcoming versions. Your vocabulary and learning progress remain saved locally." Foreground="#A8BBD0" FontSize="11" TextWrapping="Wrap"/></Border>
+     </StackPanel>
+    </Grid>
+    <Grid x:Name="AchievementsPage" Visibility="Collapsed">
+     <StackPanel>
+      <Border Background="#14263B" BorderBrush="#2B4665" BorderThickness="1" CornerRadius="18" Padding="25" Margin="0,0,0,18"><StackPanel><TextBlock Text="YOUR MILESTONES  /  PROGRESS" Style="{StaticResource Eyebrow}"/><TextBlock Text="Every step leaves a mark." FontSize="29" FontWeight="SemiBold" Margin="0,10,0,7"/><TextBlock Text="A record of the work you have put into your English." FontSize="12" Foreground="#A6B8CD"/></StackPanel></Border>
+      <Border Style="{StaticResource Card}" Padding="28"><TextBlock x:Name="AchievementText" FontSize="14" Foreground="#D0DBE8" TextWrapping="Wrap" LineHeight="32"/></Border>
+     </StackPanel>
+    </Grid>
    </Grid>
   </Grid>
  </Grid>
