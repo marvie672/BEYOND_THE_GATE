@@ -387,7 +387,8 @@ public partial class MainWindow : Window
         quiz.ShowDialog();
         if (!quiz.Passed) return;
         bool firstCompletion = _store.Data.CompletedGrammar.Add(id);
-        if (firstCompletion) { _store.Data.Xp += 20; _store.Data.Tiles += 5; }\n        _store.Save();
+        if (firstCompletion) { _store.Data.Xp += 20; _store.Data.Tiles += 5; }
+        _store.Save();
         GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Review / retake":"Start assessment"}).ToList();
         RefreshStats();
         if (!firstCompletion) MessageBox.Show("Review completed. Repeating a topic does not award extra XP or map progress.", "Grammar review", MessageBoxButton.OK, MessageBoxImage.Information);
