@@ -81,15 +81,8 @@ public partial class MainWindow : Window
 
         try
         {
-            var fullPath = System.IO.Path.GetFullPath(markerPath);
-            var expectedRoot = System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "BeyondTheGateUpdate"))
-                + System.IO.Path.DirectorySeparatorChar;
-            if (!fullPath.StartsWith(expectedRoot, StringComparison.OrdinalIgnoreCase))
-                return;
-
-            var temporaryMarker = fullPath + ".tmp";
-            File.WriteAllText(temporaryMarker, DateTime.UtcNow.ToString("O"));
-            File.Move(temporaryMarker, fullPath, overwrite: false);
+            if (!StartupHealthSignal.TryWriteMarker(markerPath))
+                Debug.WriteLine("Updater startup health marker was rejected or could not be written.");
         }
         catch (Exception ex)
         {
