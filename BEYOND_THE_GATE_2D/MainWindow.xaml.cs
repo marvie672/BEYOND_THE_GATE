@@ -257,7 +257,7 @@ public partial class MainWindow : Window
     private void Achievements_Click(object s,RoutedEventArgs e)=>ShowPage(AchievementsPage,"Achievements","Your learning milestones, measured over time.");
 
 
-    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    private void AiTutor_Click(object sender, RoutedEventArgs e)\n    {\n        var tutor = new AiTutorWindow { Owner = this };\n        tutor.ShowDialog();\n    }\n\n    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
     {
         try
         {
