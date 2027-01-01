@@ -50,4 +50,5 @@ public sealed class ProgressData
     public HashSet<string> DiscoveredCountries { get; set; } = [];
     public Dictionary<string, SkillProgressData> SkillProgress { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public List<IeltsAttempt> IeltsAttempts { get; set; } = [];
+    public Dictionary<string, string> IeltsDrafts { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }
