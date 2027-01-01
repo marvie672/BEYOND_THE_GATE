@@ -39,6 +39,10 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private readonly TextBlock _speakingStatus = new();
     private readonly TextBlock _prepTimerText = new();
     private readonly TextBlock _recordTimerText = new();
+    private readonly ComboBox _speakingPartSelector = new();
+    private readonly TextBlock _speakingPromptText = new();
+    private readonly TextBlock _speakingGuidanceText = new();
+    private readonly Button _preparationButton = new();
     private readonly TextBox _speakingNotes = new();
     private readonly TextBox _speakingTranscript = new();
     private readonly ComboBox _voicePicker = new();
@@ -52,6 +56,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private TimeSpan _writingRemaining = TimeSpan.FromMinutes(40);
     private int _prepSeconds = 60;
     private int _recordSeconds = 120;
+    private int _speakingRecordLimitSeconds = 120;
     private int _listeningPlays;
     private bool _readingSubmitted;
     private bool _listeningSubmitted;
@@ -415,19 +420,48 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         var root = new StackPanel { Margin = new Thickness(14) };
         var card = PanelCard();
         var stack = new StackPanel { Margin = new Thickness(22) };
-        stack.Children.Add(Eyebrow("IELTS SPEAKING · PART 2"));
-        stack.Children.Add(Heading("Long turn practice", 27));
-        stack.Children.Add(Body("Describe a place in your city where people can relax.", 19, "#E4EDF8"));
-        stack.Children.Add(Body("You should say: where it is; what people can do there; when you first visited it; and explain why it is important to local residents.", 13, "#A9BCD1"));
+        stack.Children.Add(Eyebrow("IELTS SPEAKING · THREE PARTS"));
+        stack.Children.Add(Heading("Practise a complete speaking response", 27));
+
+        _speakingPartSelector.Items.Add("Part 1 · Interview");
+        _speakingPartSelector.Items.Add("Part 2 · Long turn");
+        _speakingPartSelector.Items.Add("Part 3 · Discussion");
+        _speakingPartSelector.SelectedIndex = 1;
+        _speakingPartSelector.Foreground = Brush("#F0F5FC");
+        _speakingPartSelector.Background = Brush("#0B1421");
+        _speakingPartSelector.BorderBrush = Brush("#314862");
+        _speakingPartSelector.Padding = new Thickness(10, 8, 10, 8);
+        _speakingPartSelector.Margin = new Thickness(0, 3, 0, 14);
+        stack.Children.Add(_speakingPartSelector);
+
+        _speakingPromptText.Foreground = Brush("#E4EDF8");
+        _speakingPromptText.FontSize = 19;
+        _speakingPromptText.TextWrapping = TextWrapping.Wrap;
+        _speakingPromptText.Margin = new Thickness(0, 0, 0, 9);
+        stack.Children.Add(_speakingPromptText);
+        _speakingGuidanceText.Foreground = Brush("#A9BCD1");
+        _speakingGuidanceText.FontSize = 13;
+        _speakingGuidanceText.TextWrapping = TextWrapping.Wrap;
+        _speakingGuidanceText.Margin = new Thickness(0, 0, 0, 12);
+        stack.Children.Add(_speakingGuidanceText);
+
         var timerRow = new WrapPanel { Margin = new Thickness(0, 14, 0, 10) };
         _prepTimerText.Text = "Preparation time: 01:00";
         _prepTimerText.Foreground = Brush("#A9CEFF");
         _prepTimerText.VerticalAlignment = VerticalAlignment.Center;
         timerRow.Children.Add(_prepTimerText);
-        var prep = ActionButton("Start 1-minute preparation", "#315E5C");
-        prep.Margin = new Thickness(12, 0, 8, 0);
-        prep.Click += (_, _) => { _prepSeconds = 60; _prepTimerText.Text = "Preparation time: 01:00"; _prepTimer.Start(); };
-        timerRow.Children.Add(prep);
+        _preparationButton.Content = "Start 1-minute preparation";
+        _preparationButton.Background = Brush("#315E5C");
+        _preparationButton.Foreground = Brushes.White;
+        _preparationButton.Padding = new Thickness(13, 9, 13, 9);
+        _preparationButton.Margin = new Thickness(12, 0, 8, 0);
+        _preparationButton.Click += (_, _) =>
+        {
+            _prepSeconds = 60;
+            _prepTimerText.Text = "Preparation time: 01:00";
+            _prepTimer.Start();
+        };
+        timerRow.Children.Add(_preparationButton);
         _recordTimerText.Text = "Recording limit: 02:00";
         _recordTimerText.Foreground = Brush("#A9CEFF");
         _recordTimerText.VerticalAlignment = VerticalAlignment.Center;
@@ -488,10 +522,48 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         transcriptActions.Children.Add(feedback);
         stack.Children.Add(transcriptActions);
         stack.Children.Add(Body("Transcription is processed locally when an English Windows speech recognizer is installed. The transcript may contain recognition errors. Pronunciation cannot be judged from text alone.", 10, "#8298B2"));
+        _speakingPartSelector.SelectionChanged += SpeakingPartSelector_Changed;
+        UpdateSpeakingTaskUi();
         card.Child = stack;
         root.Children.Add(card);
         root.Children.Add(Body("Audio recordings remain on this device in the BEYOND THE GATE application data folder. You can play them back for self-review.", 10, "#8298B2"));
         return new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = root };
+    }
+
+    private void SpeakingPartSelector_Changed(object sender, SelectionChangedEventArgs e) => UpdateSpeakingTaskUi();
+
+    private void UpdateSpeakingTaskUi()
+    {
+        if (_speakingPartSelector.SelectedIndex < 0) return;
+        _prepTimer.Stop();
+        var part = _speakingPartSelector.SelectedIndex;
+        if (part == 0)
+        {
+            _speakingPromptText.Text = "Let's talk about your studies. What subject are you studying? Why did you choose it? What do you find most challenging?";
+            _speakingGuidanceText.Text = "Answer each question naturally in a few sentences. Give a reason or a short example where possible.";
+            _speakingRecordLimitSeconds = 90;
+            _preparationButton.Visibility = Visibility.Collapsed;
+            _prepTimerText.Text = "No preparation time · Interview";
+        }
+        else if (part == 1)
+        {
+            _speakingPromptText.Text = "Describe a place in your city where people can relax.";
+            _speakingGuidanceText.Text = "You should say: where it is; what people can do there; when you first visited it; and explain why it is important to local residents. You have one minute to prepare and up to two minutes to speak.";
+            _speakingRecordLimitSeconds = 120;
+            _preparationButton.Visibility = Visibility.Visible;
+            _prepTimerText.Text = "Preparation time: 01:00";
+        }
+        else
+        {
+            _speakingPromptText.Text = "Some people believe city governments should invest more in public parks than in roads. Do you agree? How can public spaces influence a community? Should cities limit private cars in city centres?";
+            _speakingGuidanceText.Text = "Develop your opinions, explain the reasons behind them and support your ideas with relevant examples. Try to compare different perspectives.";
+            _speakingRecordLimitSeconds = 180;
+            _preparationButton.Visibility = Visibility.Collapsed;
+            _prepTimerText.Text = "No preparation time · Discussion";
+        }
+
+        _recordTimer.Stop();
+        _recordTimerText.Text = $"Recording limit: {_speakingRecordLimitSeconds / 60:00}:{_speakingRecordLimitSeconds % 60:00}";
     }
 
     private Border PanelCard() => new()
@@ -873,7 +945,8 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
 
         _store.Data.IeltsDrafts["SpeakingTranscript"] = transcript;
         _store.Save();
-        var prompt = "Review this IELTS Speaking Part 2 practice transcript as a language-learning coach. Do not assign an official IELTS band score. Evaluate the answer's relevance to the cue card, organisation, fluency indicators visible in the wording, vocabulary range, and grammatical accuracy. Identify specific examples from the transcript and suggest more natural alternatives. Explain that pronunciation cannot be reliably assessed from a text transcript. Give one short follow-up speaking task.\n\nCue card: Describe a place in your city where people can relax.\n\nTranscript:\n" + transcript;
+        var currentTask = _speakingPromptText.Text;
+        var prompt = $"Review this IELTS Speaking {_speakingPartSelector.SelectedItem} response as a language-learning coach. Do not assign an official IELTS band score. Evaluate relevance, organisation, fluency indicators visible in the wording, vocabulary range, and grammatical accuracy. Identify specific examples from the transcript and suggest more natural alternatives. Explain that pronunciation cannot be reliably assessed from a text transcript. Give one short follow-up speaking task.\n\nPrompt:\n{currentTask}\n\nTranscript:\n" + transcript;
         AiFeedbackRequested?.Invoke(prompt);
     }
 
@@ -918,16 +991,16 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
                             : "Recording stopped: " + error.Message;
                         if (error is null)
                         {
-                            var duration = Math.Clamp(120 - _recordSeconds, 0, 120);
-                            SaveAttempt("Speaking", "Part 2 recording", 0, 0, duration);
+                            var duration = Math.Clamp(_speakingRecordLimitSeconds - _recordSeconds, 0, _speakingRecordLimitSeconds);
+                            SaveAttempt("Speaking", _speakingPartSelector.SelectedItem?.ToString() ?? "Speaking response", 0, 0, duration);
                         }
                         else _store.Save();
                     }));
                 }
                 catch (InvalidOperationException) { }
             };
-            _recordSeconds = 120;
-            _recordTimerText.Text = "Recording limit: 02:00";
+            _recordSeconds = _speakingRecordLimitSeconds;
+            _recordTimerText.Text = $"Recording limit: {_recordSeconds / 60:00}:{_recordSeconds % 60:00}";
             _store.Data.IeltsDrafts["LastSpeakingRecording"] = _lastRecordingPath;
             _store.Save();
             _waveIn.StartRecording();
