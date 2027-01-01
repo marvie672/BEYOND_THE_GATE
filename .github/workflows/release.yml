@@ -31,7 +31,7 @@ jobs:
         if: github.event_name == 'push'
         shell: pwsh
         run: |
-          git fetch --no-tags origin main
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
           if ($LASTEXITCODE -ne 0) { throw "Could not fetch main to validate the release tag." }
           git merge-base --is-ancestor $env:GITHUB_SHA origin/main
           if ($LASTEXITCODE -ne 0) {
