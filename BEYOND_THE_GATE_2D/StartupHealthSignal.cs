@@ -18,10 +18,21 @@ public static class StartupHealthSignal
         var temporaryMarker = fullPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
+            if (File.Exists(fullPath))
+                return false;
+
             Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
             File.WriteAllText(temporaryMarker, DateTime.UtcNow.ToString("O"));
-            File.Move(temporaryMarker, fullPath, overwrite: false);
-            return true;
+            try
+            {
+                File.Move(temporaryMarker, fullPath, overwrite: false);
+                return true;
+            }
+            catch (IOException) when (File.Exists(fullPath))
+            {
+                // Another startup signal already created the marker.
+                return false;
+            }
         }
         finally
         {
