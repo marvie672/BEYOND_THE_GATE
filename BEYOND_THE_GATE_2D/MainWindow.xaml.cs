@@ -19,6 +19,13 @@ public partial class MainWindow : Window
     private const string WorldDataUrl = "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries-110m.geojson";
     private readonly List<(string Name, string Code, Geometry Geometry)> _countries = [];
     private readonly List<Point> _mapTiles = [];
+    private readonly Dictionary<string, (int Start, int Count)> _countryTileRanges = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _renderedCountries = new(StringComparer.OrdinalIgnoreCase);
+    private ScaleTransform _mapScale = new(1, 1);
+    private TranslateTransform _mapTranslate = new();
+    private bool _isMapPanning;
+    private Point _mapPanStart;
+    private Point _mapPanOrigin;
     private GeometryGroup _landGeometry = new() { FillRule = FillRule.Nonzero };
     private bool _mapReady;
     private int _renderedTileCount;
@@ -36,6 +43,10 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        var mapTransforms = new TransformGroup();
+        mapTransforms.Children.Add(_mapScale);
+        mapTransforms.Children.Add(_mapTranslate);
+        WorldCanvas.RenderTransform = mapTransforms;
         _store.Load();
         if (!string.IsNullOrWhiteSpace(_store.RecoveryNotice))
             MessageBox.Show(_store.RecoveryNotice, "BEYOND THE GATE · Progress recovery", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -104,6 +115,7 @@ public partial class MainWindow : Window
             }
         }
         _landGeometry.Freeze();
+        BuildMapTiles();
     }
 
     private static void AddPolygonRings(GeometryGroup group, JsonElement rings)
@@ -131,12 +143,39 @@ public partial class MainWindow : Window
         return new Point(x, y);
     }
 
+
+    private void BuildMapTiles()
+    {
+        _mapTiles.Clear();
+        _countryTileRanges.Clear();
+        var cellsByCountry = new Dictionary<string, List<Point>>(StringComparer.OrdinalIgnoreCase);
+        for (int y = 8; y < 435; y += 12)
+        for (int x = 3; x < 898; x += 12)
+        {
+            var sample = new Point(x + 2, y + 2);
+            if (!_landGeometry.FillContains(sample)) continue;
+            var owner = _countries.FirstOrDefault(country => country.Geometry.FillContains(sample));
+            if (owner.Name is null) continue;
+            if (!cellsByCountry.TryGetValue(owner.Name, out var cells))
+                cellsByCountry[owner.Name] = cells = [];
+            cells.Add(new Point(x, y));
+        }
+
+        // Reveal larger regions first; completion paints the exact country polygon.
+        foreach (var group in cellsByCountry.OrderByDescending(pair => pair.Value.Count).ThenBy(pair => pair.Key, StringComparer.OrdinalIgnoreCase))
+        {
+            var start = _mapTiles.Count;
+            _mapTiles.AddRange(group.Value);
+            _countryTileRanges[group.Key] = (start, group.Value.Count);
+        }
+    }
+
     private void DrawMap()
     {
         WorldCanvas.Children.Clear();
-        _mapTiles.Clear();
         _renderedTileCount = 0;
-        // Clip discovery overlays to real land geometry so progress never spills into oceans.
+        _renderedCountries.Clear();
+        // Clip every discovery overlay to land geometry. The sea stays untouched.
         WorldCanvas.Clip = _landGeometry;
         foreach (var country in _countries)
         {
@@ -151,14 +190,6 @@ public partial class MainWindow : Window
             };
             shape.MouseLeftButtonDown += Country_Click;
             WorldCanvas.Children.Add(shape);
-        }
-        // Keep all geographic cells for accurate progress statistics,
-        // but draw only earned cells. This removes the noisy checkerboard.
-        for (int y = 8; y < 435; y += 12)
-        for (int x = 3; x < 898; x += 12)
-        {
-            var point = new Point(x + 2, y + 2);
-            if (_landGeometry.FillContains(point)) _mapTiles.Add(new Point(x, y));
         }
         RefreshMapProgress();
     }
@@ -175,50 +206,100 @@ public partial class MainWindow : Window
     {
         if (!_mapReady && _countries.Count == 0) return;
         var target = Math.Min(_store.Data.Tiles, _mapTiles.Count);
-        // Add only newly earned land cells; keep country geometry and existing visuals cached.
         for (var i = _renderedTileCount; i < target; i++)
             DrawDiscoveryPatch(_mapTiles[i]);
         _renderedTileCount = target;
+
+        foreach (var (name, range) in _countryTileRanges)
+        {
+            if (_renderedCountries.Contains(name) || target < range.Start + range.Count) continue;
+            var country = _countries.FirstOrDefault(item => item.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+            if (country.Geometry is null) continue;
+            var reveal = new System.Windows.Shapes.Path
+            {
+                Data = country.Geometry,
+                Fill = new SolidColorBrush(Color.FromArgb(225, 54, 112, 220)),
+                Stroke = new SolidColorBrush(Color.FromRgb(164, 204, 255)),
+                StrokeThickness = 1.1,
+                Tag = country.Name,
+                ToolTip = $"{country.Name} · discovered"
+            };
+            reveal.MouseLeftButtonDown += Country_Click;
+            WorldCanvas.Children.Add(reveal);
+            _renderedCountries.Add(name);
+            if (_store.Data.DiscoveredCountries.Add(name)) _store.Save();
+        }
         MapPercent.Text = $"{(_mapTiles.Count == 0 ? 0 : 100.0 * target / _mapTiles.Count):0.00}%";
     }
 
     private void DrawDiscoveryPatch(Point pt)
     {
-        var halo = new Ellipse
+        // Progress square is clipped to the actual land polygons.
+        var patch = new Rectangle
         {
-            Width = 34, Height = 26,
-            Fill = new SolidColorBrush(Color.FromArgb(75, 66, 107, 255)),
+            Width = 11, Height = 11,
+            Fill = new SolidColorBrush(Color.FromArgb(230, 91, 157, 255)),
+            Stroke = new SolidColorBrush(Color.FromArgb(210, 190, 218, 255)),
+            StrokeThickness = .45,
             IsHitTestVisible = false
         };
-        Canvas.SetLeft(halo, pt.X - 12); Canvas.SetTop(halo, pt.Y - 9);
-        WorldCanvas.Children.Add(halo);
-        var patch = new Ellipse
-        {
-            Width = 21, Height = 15,
-            Fill = new SolidColorBrush(Color.FromArgb(225, 66, 107, 255)),
-            Stroke = new SolidColorBrush(Color.FromRgb(177, 199, 255)),
-            StrokeThickness = .8,
-            IsHitTestVisible = false
-        };
-        Canvas.SetLeft(patch, pt.X - 5); Canvas.SetTop(patch, pt.Y - 3);
+        Canvas.SetLeft(patch, pt.X);
+        Canvas.SetTop(patch, pt.Y);
         WorldCanvas.Children.Add(patch);
     }
 
     private void Country_Click(object sender, MouseButtonEventArgs e)
     {
         if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
-        var country = _countries.FirstOrDefault(c => c.Name == name);
-        var tileCount = _mapTiles.Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
-        var countryRevealed = GetRevealedMapPoints().Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
-        MapStatus.Text = $"{name.ToUpperInvariant()}  ·  {countryRevealed:N0} / {tileCount:N0} CELLS REVEALED";
+        if (_countryTileRanges.TryGetValue(name, out var range))
+        {
+            var revealed = Math.Clamp(_store.Data.Tiles - range.Start, 0, range.Count);
+            var percent = range.Count == 0 ? 0 : 100.0 * revealed / range.Count;
+            MapStatus.Text = $"{name.ToUpperInvariant()} · {revealed:N0} / {range.Count:N0} CELLS · {percent:0}%";
+        }
+        else MapStatus.Text = name.ToUpperInvariant();
         e.Handled = true;
     }
 
     private void DrawFallbackMap()
     {
         WorldCanvas.Children.Clear();
+        WorldCanvas.Clip = null;
         WorldCanvas.Children.Add(new Rectangle { Width=900, Height=440, Fill=new SolidColorBrush(Color.FromRgb(10,20,32)) });
         MapPercent.Text = "—";
+    }
+
+    private void WorldMap_MouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        var factor = e.Delta > 0 ? 1.12 : 1 / 1.12;
+        var next = Math.Clamp(_mapScale.ScaleX * factor, 0.8, 4.0);
+        _mapScale.ScaleX = next;
+        _mapScale.ScaleY = next;
+        e.Handled = true;
+    }
+
+    private void WorldMap_RightButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _isMapPanning = true;
+        _mapPanStart = e.GetPosition(WorldViewport);
+        _mapPanOrigin = new Point(_mapTranslate.X, _mapTranslate.Y);
+        WorldViewport.CaptureMouse();
+        e.Handled = true;
+    }
+
+    private void WorldMap_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (!_isMapPanning) return;
+        var current = e.GetPosition(WorldViewport);
+        _mapTranslate.X = _mapPanOrigin.X + current.X - _mapPanStart.X;
+        _mapTranslate.Y = _mapPanOrigin.Y + current.Y - _mapPanStart.Y;
+    }
+
+    private void WorldMap_RightButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        _isMapPanning = false;
+        WorldViewport.ReleaseMouseCapture();
+        e.Handled = true;
     }
 
     private void RefreshStats()
