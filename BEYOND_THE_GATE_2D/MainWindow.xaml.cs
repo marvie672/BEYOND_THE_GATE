@@ -42,6 +42,7 @@ public partial class MainWindow : Window
         Loaded += async (_, _) => await LoadWorldMapAsync();
         RefreshStats();
         ShowCard();
+        ShowPage(MapPage, "Your world is waiting.", "Build your English. Reveal the planet, one learning moment at a time.");
     }
 
     private async Task LoadWorldMapAsync()
