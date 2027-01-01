@@ -628,6 +628,32 @@ public partial class MainWindow : Window
         var cleaned = string.Join(" ", value.Trim().ToLowerInvariant().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
         return cleaned.Trim(' ', '.', ',', ';', ':', '!', '?', '—', '-', '(', ')', '[', ']', '"');
     }
+    private void VocabularyAi_Click(object sender, RoutedEventArgs e)
+    {
+        if (_visibleVocabularyCards.Count == 0 || _cardIndex < 0 || _cardIndex >= _visibleVocabularyCards.Count)
+        {
+            StudyFeedback.Text = "Choose a vocabulary word first.";
+            return;
+        }
+
+        var card = _visibleVocabularyCards[_cardIndex];
+        var prompt = $"""
+        Act as an IELTS-focused English vocabulary tutor for a learner around B1-B2 level.
+        Teach the word "{card.Word}" (level: {card.Level}, topic: {card.Category}).
+        Meaning supplied by the app: {card.Meaning}
+        Example supplied by the app: {card.Example}
+        Synonyms: {string.Join(", ", card.Synonyms)}
+        Collocations: {string.Join(", ", card.Collocations)}
+
+        Explain the meaning in clear, natural English and briefly in Russian.
+        Explain the difference between this word and its closest synonym when useful.
+        Give two original IELTS-relevant example sentences and point out one common usage mistake.
+        Finish with one short contextual question so the learner can actively use the word.
+        Do not invent meanings that conflict with the supplied definition.
+        """;
+        OpenAiTutorWithPrompt(prompt);
+    }
+
     private void CheckAnswer_Click(object s,RoutedEventArgs e)
     {
         if(_answered) { StudyFeedback.Text="Already checked. Move to the next card."; return; }
