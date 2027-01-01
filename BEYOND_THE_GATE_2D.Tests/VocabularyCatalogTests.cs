@@ -67,7 +67,7 @@ public sealed class VocabularyCatalogTests
         };
 
         var catalog = new VocabularyCatalog();
-        var result = catalog.Load(personal, [_testDirectory]);
+        var result = catalog.Load(personal, [_testDirectory], includeBundledPackDirectories: false);
 
         Assert.AreEqual(3, result.Count);
         Assert.AreEqual("выделять", result.Single(word => word.Word == "allocate").Meaning);
@@ -84,7 +84,7 @@ public sealed class VocabularyCatalogTests
             """[{"Word":"reliable","Meaning":"надёжный","Example":"Use a reliable source.","Category":"Academic Core"}]""");
 
         var catalog = new VocabularyCatalog();
-        var result = catalog.Load(additionalPackDirectories: [_testDirectory]);
+        var result = catalog.Load(additionalPackDirectories: [_testDirectory], includeBundledPackDirectories: false);
 
         Assert.AreEqual(1, result.Count);
         Assert.AreEqual("reliable", result[0].Word);
