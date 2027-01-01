@@ -889,7 +889,6 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         var isTaskOne = _activeWritingDraftKey == "WritingTask1";
         var taskName = isTaskOne ? "Task 1 report" : "Task 2 essay";
         var criterion = isTaskOne ? "Task Achievement" : "Task Response";
-        SaveAttempt("Writing", $"{taskName} feedback request", 0, 0, 0);
         var prompt = $"Review this IELTS Academic Writing {taskName}. Do not assign an official IELTS band score. Give a learning-focused review under these four assessment areas: {criterion}, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Identify the three most important improvements, quote short phrases from my response, explain why they need work, and show improved examples without rewriting the entire response. End with one focused practice task.\n\nTask:\n{_writingPrompt.Text}\n\nMy response:\n" + _writingText.Text;
         AiFeedbackRequested?.Invoke(prompt);
     }
