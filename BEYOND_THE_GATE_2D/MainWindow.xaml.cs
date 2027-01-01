@@ -146,16 +146,16 @@ public partial class MainWindow : Window
             shape.MouseLeftButtonDown += Country_Click;
             WorldCanvas.Children.Add(shape);
         }
-        // Keep the atlas calm: undiscovered land is shown as clean geography.
-        // Only earned cells are rendered as bright, deliberate discoveries.
-        for (int y = 8; y < 435 && _mapTiles.Count < Math.Min(_store.Data.Tiles, 2000); y += 12)
-        for (int x = 3; x < 898 && _mapTiles.Count < Math.Min(_store.Data.Tiles, 2000); x += 12)
+        // Keep all geographic cells for accurate progress statistics,
+        // but draw only earned cells. This removes the noisy checkerboard.
+        for (int y = 8; y < 435; y += 12)
+        for (int x = 3; x < 898; x += 12)
         {
             var point = new Point(x + 2, y + 2);
             if (_landGeometry.FillContains(point)) _mapTiles.Add(new Point(x, y));
         }
-        var revealed = _mapTiles.Count;
-        foreach (var pt in _mapTiles)
+        var revealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
+        foreach (var pt in _mapTiles.Take(revealed))
         {
             var rect = new Rectangle
             {
