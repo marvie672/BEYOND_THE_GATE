@@ -49,7 +49,12 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        ContentRendered += (_, _) => MarkStartupHealthy();
+        ContentRendered += (_, _) =>
+        {
+            MarkStartupHealthy();
+            if (!string.IsNullOrWhiteSpace(_store.RecoveryNotice))
+                MessageBox.Show(_store.RecoveryNotice, "BEYOND THE GATE · Progress recovery", MessageBoxButton.OK, MessageBoxImage.Warning);
+        };
         var mapTransforms = new TransformGroup();
         mapTransforms.Children.Add(_mapScale);
         mapTransforms.Children.Add(_mapTranslate);
@@ -58,8 +63,6 @@ public partial class MainWindow : Window
         _store.Load();
         _vocabularyCards = _vocabularyCatalog.Load(_store.Data.Words).ToList();
         PopulateVocabularyFilters();
-        if (!string.IsNullOrWhiteSpace(_store.RecoveryNotice))
-            MessageBox.Show(_store.RecoveryNotice, "BEYOND THE GATE · Progress recovery", MessageBoxButton.OK, MessageBoxImage.Warning);
         _ieltsPracticeView = new IeltsPracticeView(_store);
         _ieltsPracticeView.AiFeedbackRequested += OpenAiTutorWithPrompt;
         IeltsPracticeHost.Content = _ieltsPracticeView;
