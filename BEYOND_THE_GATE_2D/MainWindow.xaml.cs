@@ -215,6 +215,7 @@ public partial class MainWindow : Window
             DrawDiscoveryPatch(_mapTiles[i]);
         _renderedTileCount = target;
 
+        var discoveredChanged = false;
         foreach (var (name, range) in _countryTileRanges)
         {
             if (_renderedCountries.Contains(name) || target < range.Start + range.Count) continue;
@@ -232,8 +233,9 @@ public partial class MainWindow : Window
             reveal.MouseLeftButtonDown += Country_Click;
             WorldCanvas.Children.Add(reveal);
             _renderedCountries.Add(name);
-            if (_store.Data.DiscoveredCountries.Add(name)) _store.Save();
+            if (_store.Data.DiscoveredCountries.Add(name)) discoveredChanged = true;
         }
+        if (discoveredChanged) _store.Save();
         MapPercent.Text = $"{(_mapTiles.Count == 0 ? 0 : 100.0 * target / _mapTiles.Count):0.00}%";
     }
 
@@ -318,8 +320,8 @@ public partial class MainWindow : Window
         NextGoal.Text=$"{10-(d.Tiles%10)} more learning actions to your next map milestone.";
         var readingAttempts = d.SkillProgress.TryGetValue("Reading", out var reading) ? reading.Attempts : 0;
         var listeningAttempts = d.SkillProgress.TryGetValue("Listening", out var listening) ? listening.Attempts : 0;
-        var writingAttempts = d.IeltsDrafts.TryGetValue("WritingTask2", out var draft) && !string.IsNullOrWhiteSpace(draft) ? 1 : 0;
-        var speakingAttempts = d.IeltsDrafts.TryGetValue("LastSpeakingRecording", out var recording) && !string.IsNullOrWhiteSpace(recording) ? 1 : 0;
+        var writingAttempts = d.SkillProgress.TryGetValue("Writing", out var writing) ? writing.Attempts : 0;
+        var speakingAttempts = d.SkillProgress.TryGetValue("Speaking", out var speaking) ? speaking.Attempts : 0;
         AchievementText.Text = $"Words in library: {d.Words.Count}\nMap tiles opened: {d.Tiles}\nGrammar topics completed: {d.CompletedGrammar.Count}\nIELTS Reading sets: {readingAttempts}\nIELTS Listening sets: {listeningAttempts}\nWriting drafts saved: {writingAttempts}\nSpeaking recordings: {speakingAttempts}\nExperience: {d.Xp} XP";
         if (_mapReady) RefreshMapProgress();
     }
