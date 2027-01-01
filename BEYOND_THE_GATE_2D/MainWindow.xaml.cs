@@ -154,25 +154,26 @@ public partial class MainWindow : Window
             var point = new Point(x + 2, y + 2);
             if (_landGeometry.FillContains(point)) _mapTiles.Add(new Point(x, y));
         }
-        var revealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
-        // Spread earned discoveries across the atlas instead of filling the first
-        // latitude rows (which made early progress appear only around Greenland).
-        // Each discovery paints a visible cartographic region, not a tiny dot.
-        if (revealed == 1)
-        {
-            DrawDiscoveryPatch(_mapTiles[_mapTiles.Count / 2]);
-        }
-        else if (revealed > 1)
-        {
-            for (int i = 0; i < revealed; i++)
-            {
-                int index = (int)Math.Round(i * (_mapTiles.Count - 1.0) / (revealed - 1.0));
-                DrawDiscoveryPatch(_mapTiles[index]);
-            }
-        }
+        var revealedPoints = GetRevealedMapPoints();
+        foreach (var point in revealedPoints) DrawDiscoveryPatch(point);
+        var revealed = revealedPoints.Count;
         MapPercent.Text = $"{(_mapTiles.Count==0?0:100.0*revealed/Math.Max(_mapTiles.Count, 1)):0.00}%";
     }
 
+
+    private List<Point> GetRevealedMapPoints()
+    {
+        int count = Math.Min(_store.Data.Tiles, _mapTiles.Count);
+        if (count <= 0) return [];
+        if (count == 1) return [_mapTiles[_mapTiles.Count / 2]];
+        var points = new List<Point>(count);
+        for (int i = 0; i < count; i++)
+        {
+            int index = (int)Math.Round(i * (_mapTiles.Count - 1.0) / (count - 1.0));
+            points.Add(_mapTiles[index]);
+        }
+        return points;
+    }
 
     private void DrawDiscoveryPatch(Point pt)
     {
@@ -201,8 +202,7 @@ public partial class MainWindow : Window
         if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
         var country = _countries.FirstOrDefault(c => c.Name == name);
         var tileCount = _mapTiles.Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
-        var globalRevealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
-        var countryRevealed = _mapTiles.Take(globalRevealed).Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
+        var countryRevealed = GetRevealedMapPoints().Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
         MapStatus.Text = $"{name.ToUpperInvariant()}  ·  {countryRevealed:N0} / {tileCount:N0} CELLS REVEALED";
         e.Handled = true;
     }
