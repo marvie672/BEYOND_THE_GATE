@@ -5,7 +5,7 @@ using System.Windows.Controls.Primitives;
 
 namespace BeyondTheGate;
 
-public sealed class GrammarQuizWindow : Window
+public sealed class GrammarQuizView : UserControl
 {
     private sealed record Question(string Prompt, string[] Options, int Correct, string Explanation);
     private readonly Question[] _questions;
@@ -18,12 +18,10 @@ public sealed class GrammarQuizWindow : Window
     private bool _answered;
 
     public bool Passed { get; private set; }
+    public event Action<bool>? Completed;
 
-    public GrammarQuizWindow(string topicId, string title)
+    public GrammarQuizView(string topicId, string title)
     {
-        Title = "BEYOND THE GATE · Grammar assessment";
-        Width = 680; Height = 520; MinWidth = 600; MinHeight = 460;
-        WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = new SolidColorBrush(Color.FromRgb(8, 13, 20));
         Foreground = Brushes.White;
         _questions = BuildQuestions(topicId);
@@ -85,8 +83,9 @@ public sealed class GrammarQuizWindow : Window
         {
             if (_index < _questions.Length - 1) { _index++; ShowQuestion(); return; }
             Passed = _score >= 2;
-            MessageBox.Show(this, $"Result: {_score}/{_questions.Length}\n" + (Passed ? "Assessment passed. +20 XP and +5 map tiles." : "You need at least 2 correct answers. Review the topic and try again."), "Assessment result", MessageBoxButton.OK, Passed ? MessageBoxImage.Information : MessageBoxImage.Warning);
-            DialogResult = Passed;
+            _feedback.Text = $"Result: {_score}/{_questions.Length}. " +
+                (Passed ? "Assessment passed. Your progress will be saved." : "Review the topic and try again.");
+            Completed?.Invoke(Passed);
         };
         _answers.Children.Add(next);
     }
