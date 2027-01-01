@@ -446,23 +446,46 @@ public partial class MainWindow : Window
 
     private void ShowCard()
     {
-        if(_store.Data.Words.Count==0) return;
+        var words = _store.Data.Words;
+        if (words.Count == 0) return;
+
+        // A single linear pass avoids sorting the full vocabulary library on every card transition.
         var now = DateTime.UtcNow;
-        var due = _store.Data.Words
-            .Select((word, index) => (word, index))
-            .Where(x => x.word.NextReviewAt is null || x.word.NextReviewAt <= now)
-            .OrderBy(x => x.word.NextReviewAt ?? DateTime.MinValue)
-            .FirstOrDefault();
-        _cardIndex = due.word is not null ? due.index : _store.Data.Words
-            .Select((word, index) => (word, index))
-            .OrderBy(x => x.word.NextReviewAt)
-            .First().index;
-        var c=_store.Data.Words[_cardIndex];
-        StudyWord.Text=c.Word; StudyExample.Text=c.Example;
-        StudyPrompt.Text = c.NextReviewAt is null || c.NextReviewAt <= now
+        var dueIndex = -1;
+        var nextIndex = 0;
+        var oldestDue = DateTime.MaxValue;
+        var nearestFuture = DateTime.MaxValue;
+        for (var i = 0; i < words.Count; i++)
+        {
+            var reviewAt = words[i].NextReviewAt;
+            if (reviewAt is null || reviewAt.Value <= now)
+            {
+                var dueAt = reviewAt ?? DateTime.MinValue;
+                if (dueIndex < 0 || dueAt < oldestDue) { dueIndex = i; oldestDue = dueAt; }
+            }
+            else if (reviewAt.Value < nearestFuture)
+            {
+                nearestFuture = reviewAt.Value;
+                nextIndex = i;
+            }
+        }
+
+        _cardIndex = dueIndex >= 0 ? dueIndex : nextIndex;
+        var card = words[_cardIndex];
+        StudyWord.Text = card.Word;
+        StudyExample.Text = card.Example;
+        StudyPrompt.Text = card.NextReviewAt is null || card.NextReviewAt <= now
             ? "DUE FOR REVIEW  ·  Type the Russian meaning."
-            : $"NEXT REVIEW  ·  {c.NextReviewAt.Value.ToLocalTime():dd MMM yyyy}";
-        StudyAnswer.Text=""; StudyFeedback.Text=""; _answered=false;
+            : $"NEXT REVIEW  ·  {card.NextReviewAt.Value.ToLocalTime():dd MMM yyyy}";
+        StudyAnswer.Text = "";
+        StudyFeedback.Text = "";
+        _answered = false;
+    }
+
+    private static string NormalizeVocabularyAnswer(string value)
+    {
+        var cleaned = string.Join(" ", value.Trim().ToLowerInvariant().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        return cleaned.Trim(' ', '.', ',', ';', ':', '!', '?', '—', '-', '(', ')', '[', ']', '"', '\\'');
     }
     private void CheckAnswer_Click(object s,RoutedEventArgs e)
     {
@@ -470,8 +493,13 @@ public partial class MainWindow : Window
         var c=_store.Data.Words[_cardIndex];
         var answer=StudyAnswer.Text.Trim();
         if(answer.Length==0) { StudyFeedback.Text="Write the meaning first."; return; }
-        // Flexible exact substring match; no AI grading in this offline prototype.
-        bool correct=c.Meaning.Split(';').Any(part=>answer.Contains(part.Trim(),StringComparison.OrdinalIgnoreCase) || part.Trim().Contains(answer,StringComparison.OrdinalIgnoreCase) && answer.Length>3);
+        // Accept complete translation variants, not loose substrings that can reward accidental matches.
+        var normalizedAnswer = NormalizeVocabularyAnswer(answer);
+        var accepted = c.Meaning.Split([';', ',', '/'], StringSplitOptions.RemoveEmptyEntries)
+            .Concat(c.AcceptedAnswers)
+            .Select(NormalizeVocabularyAnswer)
+            .Where(value => value.Length > 0);
+        bool correct = accepted.Contains(normalizedAnswer, StringComparer.OrdinalIgnoreCase);
         if(correct)
         {
             c.CorrectReviews++; c.LastReviewed=DateTime.UtcNow;
