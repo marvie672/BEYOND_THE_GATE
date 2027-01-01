@@ -117,12 +117,13 @@ public partial class MainWindow : Window
     private static Point Project(double lon, double lat)
     {
         const double width = 900, height = 440;
-        lat = Math.Clamp(lat, -85, 85);
+        lat = Math.Clamp(lat, -58, 85);
         var x = (lon + 180.0) / 360.0 * width;
         var rad = lat * Math.PI / 180.0;
         var mercator = Math.Log(Math.Tan(Math.PI / 4.0 + rad / 2.0));
         var max = Math.Log(Math.Tan(Math.PI / 4.0 + 85.0 * Math.PI / 360.0));
-        var y = (max - mercator) / (2 * max) * height;
+        var min = Math.Log(Math.Tan(Math.PI / 4.0 - 58.0 * Math.PI / 360.0));
+        var y = (max - mercator) / (max - min) * height;
         return new Point(x, y);
     }
 
@@ -136,15 +137,17 @@ public partial class MainWindow : Window
             var shape = new System.Windows.Shapes.Path
             {
                 Data = country.Geometry,
-                Fill = new SolidColorBrush(Color.FromRgb(25,49,61)),
-                Stroke = new SolidColorBrush(Color.FromRgb(65,103,123)),
-                StrokeThickness = .75,
+                Fill = new SolidColorBrush(Color.FromRgb(31,61,76)),
+                Stroke = new SolidColorBrush(Color.FromRgb(91,139,158)),
+                StrokeThickness = .85,
                 Tag = country.Name,
                 ToolTip = $"{country.Name} · {country.Code}"
             };
             shape.MouseLeftButtonDown += Country_Click;
             WorldCanvas.Children.Add(shape);
         }
+        // Keep all geographic cells for accurate progress statistics,
+        // but draw only earned cells. This removes the noisy checkerboard.
         for (int y = 8; y < 435; y += 12)
         for (int x = 3; x < 898; x += 12)
         {
@@ -152,21 +155,20 @@ public partial class MainWindow : Window
             if (_landGeometry.FillContains(point)) _mapTiles.Add(new Point(x, y));
         }
         var revealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
-        for (int i = 0; i < _mapTiles.Count; i++)
+        foreach (var pt in _mapTiles.Take(revealed))
         {
-            var pt = _mapTiles[i];
             var rect = new Rectangle
             {
-                Width = 7.0, Height = 7.0, RadiusX = 1.0, RadiusY = 1.0,
-                Fill = i < revealed ? new SolidColorBrush(Color.FromRgb(105,174,255)) : new SolidColorBrush(Color.FromRgb(55,91,105)),
-                Opacity = i < revealed ? .98 : .72,
+                Width = 7.0, Height = 7.0, RadiusX = 1.8, RadiusY = 1.8,
+                Fill = new SolidColorBrush(Color.FromRgb(119,196,255)),
+                Opacity = .98,
                 IsHitTestVisible = false
             };
             Canvas.SetLeft(rect, pt.X); Canvas.SetTop(rect, pt.Y); WorldCanvas.Children.Add(rect);
         }
         for (int x=0;x<=900;x+=45) WorldCanvas.Children.Add(new Line { X1=x,Y1=0,X2=x,Y2=440,Stroke=new SolidColorBrush(Color.FromArgb(13,180,200,220)),StrokeThickness=1,IsHitTestVisible=false });
         for (int y=0;y<=440;y+=44) WorldCanvas.Children.Add(new Line { X1=0,Y1=y,X2=900,Y2=y,Stroke=new SolidColorBrush(Color.FromArgb(13,180,200,220)),StrokeThickness=1,IsHitTestVisible=false });
-        MapPercent.Text = $"{(_mapTiles.Count==0?0:100.0*revealed/_mapTiles.Count):0.00}%";
+        MapPercent.Text = $"{(_mapTiles.Count==0?0:100.0*revealed/Math.Max(_mapTiles.Count, 1)):0.00}%";
     }
 
     private void Country_Click(object sender, MouseButtonEventArgs e)
