@@ -66,7 +66,7 @@ public sealed class GrammarQuizWindow : Window
         content.SetBinding(ContentPresenter.ContentTemplateProperty, new System.Windows.Data.Binding("ContentTemplate") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
         content.SetBinding(ContentPresenter.RecognizesAccessKeyProperty, new System.Windows.Data.Binding("RecognizesAccessKey") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
         content.SetValue(ContentPresenter.MarginProperty, new Thickness(16, 13, 16, 13));
-        content.SetBinding(ContentPresenter.TextElement.ForegroundProperty, new System.Windows.Data.Binding("Foreground") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        content.SetBinding(System.Windows.Documents.TextElement.ForegroundProperty, new System.Windows.Data.Binding("Foreground") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
         border.AppendChild(content);
         return new ControlTemplate(typeof(Button)) { VisualTree = border };
     }
