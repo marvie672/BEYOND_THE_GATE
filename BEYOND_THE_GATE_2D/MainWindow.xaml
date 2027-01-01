@@ -214,6 +214,11 @@
       <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
        <StackPanel><TextBlock Text="FIELD NOTES     /     VOCABULARY" Style="{StaticResource Eyebrow}"/><TextBlock Text="Words worth keeping." FontSize="34" FontWeight="Bold" FontFamily="Georgia" Margin="0,10,0,0"/><TextBlock Text="Recall the meaning before revealing it." FontSize="12" Foreground="#91A2B8" Margin="0,6,0,0"/></StackPanel>
        <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,15">
+        <WrapPanel Margin="0,0,0,18">
+         <ComboBox x:Name="VocabularyCategoryFilter" Width="220" Height="42" Margin="0,0,9,8" Padding="10,7" Background="#0B1421" Foreground="#F3F7FD" BorderBrush="#314862" SelectionChanged="VocabularyFilter_Changed"/>
+         <TextBox x:Name="VocabularySearchBox" Style="{StaticResource Field}" Width="230" Height="42" Margin="0,0,9,8" FontSize="12" ToolTip="Search words, meanings and collocations" TextChanged="VocabularySearch_Changed"/>
+         <TextBlock x:Name="VocabularyCountText" Foreground="#8FA8C2" FontSize="10" VerticalAlignment="Center" Margin="0,0,0,8"/>
+        </WrapPanel>
         <TextBlock x:Name="StudyPrompt" Text="What does this word mean?" FontSize="13" Foreground="#9DB0C6" Margin="0,0,0,14"/>
         <TextBlock x:Name="StudyWord" Text="accommodation" FontSize="46" FontWeight="SemiBold" TextWrapping="Wrap"/>
         <TextBlock x:Name="StudyExample" Text="I am looking for affordable accommodation." Foreground="#91A2B8" FontSize="14" TextWrapping="Wrap" Margin="0,12,0,0"/>
