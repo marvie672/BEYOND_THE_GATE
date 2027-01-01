@@ -122,7 +122,31 @@ try
         }
     }
 
-    try { using var app = Process.GetProcessById(processId); await app.WaitForExitAsync(); } catch (ArgumentException) { }
+    try
+    {
+        using var app = Process.GetProcessById(processId);
+        var expectedAppPath = Path.GetFullPath(Path.Combine(installDir, "BeyondTheGate.exe"));
+        var actualProcessPath = app.MainModule?.FileName;
+        if (string.IsNullOrWhiteSpace(actualProcessPath)
+            || !Path.GetFullPath(actualProcessPath).Equals(expectedAppPath, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("The supplied process ID does not belong to the application in the selected install directory. Update cancelled.");
+
+        using var exitTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        try
+        {
+            await app.WaitForExitAsync(exitTimeout.Token);
+            Log("The target application process exited. Installation can proceed.");
+        }
+        catch (OperationCanceledException)
+        {
+            throw new TimeoutException("The application did not close within 30 seconds. Close it manually and retry the update.");
+        }
+    }
+    catch (ArgumentException)
+    {
+        Log("The application process had already exited before installation.");
+    }
+
     var stage = Path.Combine(work, "staged");
     Directory.CreateDirectory(stage);
     ZipFile.ExtractToDirectory(zip, stage, overwriteFiles: false);
