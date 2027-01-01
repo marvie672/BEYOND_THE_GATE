@@ -64,6 +64,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private readonly object _recordingGate = new();
     private ManualResetEventSlim? _recordingStoppedSignal;
     private string _recordingPartAtStart = "Speaking response";
+    private int _recordingLimitAtStart;
     private bool _isDisposed;
     private DateTime? _readingStartedAt;
     private DateTime? _listeningStartedAt;
@@ -962,6 +963,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             Directory.CreateDirectory(folder);
             _lastRecordingPath = Path.Combine(folder, "Speaking-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N") + ".wav");
             _recordingPartAtStart = _speakingPartSelector.SelectedItem?.ToString() ?? "Speaking response";
+            _recordingLimitAtStart = _speakingRecordLimitSeconds;
             _waveIn = new WaveInEvent { DeviceNumber = 0, WaveFormat = new WaveFormat(44100, 1) };
             _waveWriter = new WaveFileWriter(_lastRecordingPath, _waveIn.WaveFormat);
             _recordingStoppedSignal?.Dispose();
@@ -997,7 +999,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
                             : "Recording stopped: " + error.Message;
                         if (error is null)
                         {
-                            var duration = Math.Clamp(_speakingRecordLimitSeconds - _recordSeconds, 0, _speakingRecordLimitSeconds);
+                            var duration = Math.Clamp(_recordingLimitAtStart - _recordSeconds, 0, _recordingLimitAtStart);
                             SaveAttempt("Speaking", recordingPart, 0, 0, duration);
                         }
                         else _store.Save();
