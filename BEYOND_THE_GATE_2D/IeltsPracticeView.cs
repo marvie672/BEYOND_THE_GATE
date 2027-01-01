@@ -965,7 +965,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             _lastRecordingPath = recordingPath;
             _waveIn = new WaveIn { DeviceNumber = 0, WaveFormat = new WaveFormat(44100, 1) };
             _waveWriter = new WaveFileWriter(_lastRecordingPath, _waveIn.WaveFormat);
-            _recordingStoppedSignal?.Dispose();
+            // Previous stop signals are left for GC: disposing one here can race with its device callback.
             var stoppedSignal = _recordingStoppedSignal = new ManualResetEventSlim(false);
             _waveIn.DataAvailable += (_, args) =>
             {
