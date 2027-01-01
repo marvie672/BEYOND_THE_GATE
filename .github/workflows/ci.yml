@@ -1,13 +1,13 @@
 name: Build and verify
 on:
   push:
-    branches: ["main", "feature/**"]
+    branches: ["main"]
   pull_request:
     branches: ["main"]
 permissions:
   contents: read
 concurrency:
-  group: btg-ci-${{ github.head_ref || github.ref_name }}
+  group: btg-ci-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   build:
