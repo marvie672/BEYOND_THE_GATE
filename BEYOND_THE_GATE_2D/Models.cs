@@ -22,6 +22,7 @@ public sealed class SkillProgressData
 {
     public int Attempts { get; set; }
     public int CorrectAnswers { get; set; }
+    public int QuestionsAnswered { get; set; }
     public int BestScore { get; set; }
     public int TotalScore { get; set; }
     public DateTime? LastPractisedAt { get; set; }
