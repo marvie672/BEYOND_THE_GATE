@@ -37,7 +37,12 @@ public sealed class ProgressStore
             catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException or NotSupportedException)
             {
                 var preserved = _path + ".corrupt-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
-                try { File.Copy(_path, preserved, overwrite: false); } catch { /* Keep original even when preservation copy is unavailable. */ }
+                try { File.Move(_path, preserved, overwrite: false); }
+                catch
+                {
+                    try { File.Copy(_path, preserved, overwrite: false); }
+                    catch { /* Never delete the only remaining copy if preservation fails. */ }
+                }
 
                 if (File.Exists(backupPath))
                 {
@@ -78,7 +83,7 @@ public sealed class ProgressStore
         NormalizeData();
         AddSeedWords();
         Data.SchemaVersion = 2;
-        if (recovered) Save();
+        if (recovered || RecoveryNotice is not null) SaveCore(createBackup: false);
     }
 
     private static ProgressData ReadData(string path)
@@ -108,7 +113,9 @@ public sealed class ProgressStore
             if (existing.Add(word.Word)) Data.Words.Add(word);
     }
 
-    public void Save()
+    public void Save() => SaveCore(createBackup: true);
+
+    private void SaveCore(bool createBackup)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
         Data.SchemaVersion = 2;
@@ -118,7 +125,7 @@ public sealed class ProgressStore
         try
         {
             File.WriteAllText(tempPath, JsonSerializer.Serialize(Data, JsonOptions));
-            if (File.Exists(_path))
+            if (createBackup && File.Exists(_path))
                 File.Copy(_path, backupPath, overwrite: true);
             File.Move(tempPath, _path, overwrite: true);
         }
