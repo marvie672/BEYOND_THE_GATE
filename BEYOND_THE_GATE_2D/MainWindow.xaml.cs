@@ -49,6 +49,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        ContentRendered += (_, _) => MarkStartupHealthy();
         var mapTransforms = new TransformGroup();
         mapTransforms.Children.Add(_mapScale);
         mapTransforms.Children.Add(_mapTranslate);
@@ -71,6 +72,33 @@ public partial class MainWindow : Window
         RefreshStats();
         ShowCard();
         ShowPage(MapPage, "Your world is waiting.", "Build your English. Reveal the planet, one learning moment at a time.");
+    }
+
+    private static void MarkStartupHealthy()
+    {
+        var markerPath = Environment.GetEnvironmentVariable("BTG_STARTUP_HEALTH_MARKER");
+        if (string.IsNullOrWhiteSpace(markerPath)) return;
+
+        try
+        {
+            var fullPath = Path.GetFullPath(markerPath);
+            var expectedRoot = Path.GetFullPath(Path.Combine(Path.GetTempPath(), "BeyondTheGateUpdate"))
+                + Path.DirectorySeparatorChar;
+            if (!fullPath.StartsWith(expectedRoot, StringComparison.OrdinalIgnoreCase))
+                return;
+
+            var temporaryMarker = fullPath + ".tmp";
+            File.WriteAllText(temporaryMarker, DateTime.UtcNow.ToString("O"));
+            File.Move(temporaryMarker, fullPath, overwrite: false);
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine("Could not write updater startup health marker: " + ex);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("BTG_STARTUP_HEALTH_MARKER", null);
+        }
     }
 
     private async Task LoadWorldMapAsync()
