@@ -120,9 +120,9 @@ public sealed class AiTutorView : UserControl
         _settings.Endpoint = _endpoint.Text.Trim();
         _settings.Model = _model.Text.Trim();
         _settings.ApiKey = _key.Password.Trim();
-        if (!Uri.TryCreate(_settings.Endpoint, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
+        if (!TryValidateEndpoint(_settings.Endpoint, out _))
         {
-            _status.Text = "Enter a valid HTTPS endpoint.";
+            _status.Text = "Enter a valid HTTPS endpoint without credentials or a fragment.";
             return false;
         }
         if (_settings.Model.Length == 0 || _settings.ApiKey.Length == 0)
@@ -130,9 +130,28 @@ public sealed class AiTutorView : UserControl
             _status.Text = "Enter a model name and API key.";
             return false;
         }
-        _settings.Save();
-        _status.Text = "Settings saved securely for this Windows account.";
-        return true;
+        try
+        {
+            _settings.Save();
+            _status.Text = "Settings saved securely for this Windows account.";
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException)
+        {
+            _status.Text = "Could not save AI settings: " + ex.Message;
+            return false;
+        }
+    }
+
+    internal static bool TryValidateEndpoint(string value, out Uri endpoint)
+    {
+        endpoint = null!;
+        return Uri.TryCreate(value, UriKind.Absolute, out var candidate)
+            && candidate.Scheme == Uri.UriSchemeHttps
+            && !string.IsNullOrWhiteSpace(candidate.Host)
+            && string.IsNullOrEmpty(candidate.UserInfo)
+            && string.IsNullOrEmpty(candidate.Fragment)
+            && (endpoint = candidate) is not null;
     }
 
     private bool _isSending;
@@ -140,8 +159,8 @@ public sealed class AiTutorView : UserControl
     private async Task SendAsync(string prompt, bool connectionTest)
     {
         if (_isSending) { _status.Text = "Please wait for the current AI response."; return; }
-        if (!Uri.TryCreate(_settings.Endpoint, UriKind.Absolute, out var endpoint) || endpoint.Scheme != Uri.UriSchemeHttps)
-        { _status.Text = "A valid HTTPS endpoint is required."; return; }
+        if (!TryValidateEndpoint(_settings.Endpoint, out var endpoint))
+        { _status.Text = "A valid HTTPS endpoint without credentials or a fragment is required."; return; }
         if (string.IsNullOrWhiteSpace(_settings.Model)) { _status.Text = "A model name is required."; return; }
         if (string.IsNullOrWhiteSpace(_settings.ApiKey)) { _status.Text = "Save your API key first."; return; }
         if (string.IsNullOrWhiteSpace(prompt)) { _status.Text = "Write a question first."; return; }
@@ -163,11 +182,26 @@ public sealed class AiTutorView : UserControl
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _settings.ApiKey);
             request.Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json");
             using var response = await _http.SendAsync(request);
+            if (response.Content.Headers.ContentLength is long contentLength && contentLength > 1_048_576)
+                throw new InvalidOperationException("The AI provider response is larger than the 1 MB safety limit.");
             var json = await response.Content.ReadAsStringAsync();
+            if (json.Length > 1_048_576)
+                throw new InvalidOperationException("The AI provider response is larger than the 1 MB safety limit.");
             if (!response.IsSuccessStatusCode) throw new InvalidOperationException($"API returned {(int)response.StatusCode}: {TrimError(json)}");
+
             using var doc = JsonDocument.Parse(json);
-            var result = doc.RootElement.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString();
-            _answer.Text = result ?? "The model returned an empty response.";
+            var root = doc.RootElement;
+            if (!root.TryGetProperty("choices", out var choices) || choices.ValueKind != JsonValueKind.Array || choices.GetArrayLength() == 0)
+                throw new InvalidOperationException("The provider response did not contain any choices.");
+            var first = choices[0];
+            if (!first.TryGetProperty("message", out var message)
+                || !message.TryGetProperty("content", out var content)
+                || content.ValueKind != JsonValueKind.String)
+                throw new InvalidOperationException("The provider response did not contain a text message.");
+            var result = content.GetString();
+            if (string.IsNullOrWhiteSpace(result))
+                throw new InvalidOperationException("The model returned an empty response.");
+            _answer.Text = result;
             _status.Text = connectionTest ? "Connection successful." : "Response received.";
         }
         catch (Exception ex) { _status.Text = "AI request failed: " + ex.Message; }
