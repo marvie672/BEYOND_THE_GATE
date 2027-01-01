@@ -101,12 +101,31 @@ public sealed class ProgressStore
     private void NormalizeData()
     {
         Data.Words ??= [];
+        Data.WordProgress ??= new Dictionary<string, WordProgressData>(StringComparer.OrdinalIgnoreCase);
         Data.CompletedGrammar ??= [];
         Data.ClaimedMilestones ??= [];
         Data.DiscoveredCountries ??= [];
         Data.SkillProgress ??= new Dictionary<string, SkillProgressData>(StringComparer.OrdinalIgnoreCase);
         Data.IeltsAttempts ??= [];
         Data.IeltsDrafts ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        // Migrate review scheduling fields from legacy WordCard entries into compact keyed state.
+        foreach (var word in Data.Words)
+        {
+            var key = word.Word.Trim().ToLowerInvariant();
+            if (key.Length == 0 || Data.WordProgress.ContainsKey(key)) continue;
+            if (word.CorrectReviews > 0 || word.IncorrectReviews > 0 ||
+                word.LastReviewed is not null || word.NextReviewAt is not null || word.ReviewIntervalDays > 0)
+            {
+                Data.WordProgress[key] = new WordProgressData
+                {
+                    CorrectReviews = word.CorrectReviews,
+                    IncorrectReviews = word.IncorrectReviews,
+                    LastReviewed = word.LastReviewed,
+                    NextReviewAt = word.NextReviewAt,
+                    ReviewIntervalDays = word.ReviewIntervalDays
+                };
+            }
+        }
         Data.Xp = Math.Max(0, Data.Xp);
         Data.Tiles = Math.Max(0, Data.Tiles);
     }
