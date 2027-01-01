@@ -679,7 +679,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             _waveIn = new WaveInEvent { DeviceNumber = 0, WaveFormat = new WaveFormat(44100, 1) };
             _waveWriter = new WaveFileWriter(_lastRecordingPath, _waveIn.WaveFormat);
             _recordingStoppedSignal?.Dispose();
-            _recordingStoppedSignal = new ManualResetEventSlim(false);
+            var stoppedSignal = _recordingStoppedSignal = new ManualResetEventSlim(false);
             _waveIn.DataAvailable += (_, args) =>
             {
                 lock (_recordingGate)
@@ -694,7 +694,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
                 }
                 var recorder = Interlocked.Exchange(ref _waveIn, null);
                 recorder?.Dispose();
-                _recordingStoppedSignal?.Set();
+                stoppedSignal.Set();
 
                 var recordingPath = _lastRecordingPath;
                 var error = args.Exception;
@@ -771,6 +771,8 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         try { _speech?.SpeakAsyncCancelAll(); _speech?.Dispose(); } catch { }
 
         var recorder = _waveIn;
+        var stoppedSignal = _recordingStoppedSignal;
+        var safelyStopped = recorder is null;
         if (recorder is not null)
         {
             try
@@ -778,12 +780,13 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
                 recorder.StopRecording();
                 // RecordingStopped finalizes the WAV header and releases the device.
                 // Its callback never blocks on the UI dispatcher, so waiting here is safe.
-                _recordingStoppedSignal?.Wait(TimeSpan.FromSeconds(3));
+                safelyStopped = stoppedSignal?.Wait(TimeSpan.FromSeconds(3)) == true;
             }
             catch { }
         }
         _playback.Close();
-        _recordingStoppedSignal?.Dispose();
+        // Do not dispose the signal after a timeout: a late device callback still needs to Set it.
+        if (safelyStopped) stoppedSignal?.Dispose();
         _recordingStoppedSignal = null;
     }
 }
