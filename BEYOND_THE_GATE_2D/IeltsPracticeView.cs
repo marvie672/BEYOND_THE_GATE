@@ -50,7 +50,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private readonly DispatcherTimer _prepTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly DispatcherTimer _recordTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private SpeechSynthesizer? _speech;
-    private WaveInEvent? _waveIn;
+    private WaveIn? _waveIn;
     private WaveFileWriter? _waveWriter;
     private readonly MediaPlayer _playback = new();
     private TimeSpan _writingRemaining = TimeSpan.FromMinutes(40);
@@ -963,7 +963,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             var recordingLimit = _speakingRecordLimitSeconds;
             var recordingStartedAt = DateTime.UtcNow;
             _lastRecordingPath = recordingPath;
-            _waveIn = new WaveInEvent { DeviceNumber = 0, WaveFormat = new WaveFormat(44100, 1) };
+            _waveIn = new WaveIn { DeviceNumber = 0, WaveFormat = new WaveFormat(44100, 1) };
             _waveWriter = new WaveFileWriter(_lastRecordingPath, _waveIn.WaveFormat);
             _recordingStoppedSignal?.Dispose();
             var stoppedSignal = _recordingStoppedSignal = new ManualResetEventSlim(false);
