@@ -490,6 +490,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         var progress = GetSkill(skill);
         progress.Attempts++;
         progress.CorrectAnswers += correct;
+        progress.QuestionsAnswered += total;
         progress.TotalScore += correct;
         progress.BestScore = Math.Max(progress.BestScore, correct);
         progress.LastPractisedAt = DateTime.UtcNow;
