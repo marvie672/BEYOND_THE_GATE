@@ -16,6 +16,7 @@ public sealed class AiSettingsStore
     public string Endpoint { get; set; } = "https://api.openai.com/v1/chat/completions";
     public string Model { get; set; } = "gpt-4.1-mini";
     public string ApiKey { get; set; } = "";
+    public string? LoadError { get; private set; }
 
     public void Load()
     {
@@ -32,15 +33,29 @@ public sealed class AiSettingsStore
                 ApiKey = Encoding.UTF8.GetString(ProtectedData.Unprotect(encrypted, null, DataProtectionScope.CurrentUser));
             }
         }
-        catch { ApiKey = ""; }
+        catch (Exception ex)
+        {
+            ApiKey = "";
+            LoadError = ex.Message;
+        }
     }
 
     public void Save()
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+        var directory = Path.GetDirectoryName(_path)!;
+        Directory.CreateDirectory(directory);
         var protectedKey = ApiKey.Length == 0 ? "" : Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(ApiKey), null, DataProtectionScope.CurrentUser));
         var json = JsonSerializer.Serialize(new { endpoint = Endpoint, model = Model, protectedKey }, new JsonSerializerOptions { WriteIndented = true });
-        File.WriteAllText(_path, json);
+        var temporaryPath = _path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            File.WriteAllText(temporaryPath, json);
+            File.Move(temporaryPath, _path, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
+        }
     }
 }
 
@@ -96,7 +111,9 @@ public sealed class AiTutorView : UserControl
         var ask = MakeButton("Ask AI tutor  →", "#426BFF");
         ask.Click += async (_, _) => await SendAsync(_question.Text, false);
         body.Children.Add(ask);
-        _status.Text = "API key is required. Configure your provider above.";
+        _status.Text = _settings.LoadError is null
+            ? "API key is required. Configure your provider above."
+            : "Could not load saved AI settings: " + _settings.LoadError;
         _status.Foreground = Brush("#AAB8CA"); _status.Margin = new Thickness(0, 13, 0, 8); body.Children.Add(_status);
         _answer.TextWrapping = TextWrapping.Wrap; _answer.FontSize = 14; _answer.LineHeight = 22; _answer.Foreground = Brush("#F1EEE7");
         var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, MaxHeight = 190, Content = _answer };
