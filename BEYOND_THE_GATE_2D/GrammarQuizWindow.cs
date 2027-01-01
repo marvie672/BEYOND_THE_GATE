@@ -122,6 +122,6 @@ public sealed class GrammarQuizView : UserControl
             new("The bridge was ___ in 1998.", ["build", "building", "built"], 2, "Was is followed by the past participle in the passive."),
             new("Choose the passive sentence.", ["Someone cleaned the room.", "The room was cleaned.", "Someone is cleaning the room."], 1, "The subject receives the action: was + cleaned.")
         ],
-        _ => []
+        _ => throw new ArgumentOutOfRangeException(nameof(id), id, "Unsupported grammar topic.")
     };
 }
