@@ -329,6 +329,14 @@ public partial class MainWindow : Window
         MapPercent.Text = "—";
     }
 
+    private void MapReset_Click(object sender, RoutedEventArgs e)
+    {
+        _mapScale.ScaleX = 1;
+        _mapScale.ScaleY = 1;
+        _mapTranslate.X = 0;
+        _mapTranslate.Y = 0;
+    }
+
     private void WorldMap_MouseWheel(object sender, MouseWheelEventArgs e)
     {
         var factor = e.Delta > 0 ? 1.12 : 1 / 1.12;
