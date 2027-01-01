@@ -21,6 +21,7 @@ public partial class MainWindow : Window
     private readonly List<Point> _mapTiles = [];
     private GeometryGroup _landGeometry = new() { FillRule = FillRule.Nonzero };
     private bool _mapReady;
+    private int _renderedTileCount;
     private readonly List<(string Id, string Title, string Description)> _topics =
     [
         ("present-simple","Present Simple","Habits, routines and general facts."),
@@ -131,7 +132,9 @@ public partial class MainWindow : Window
     {
         WorldCanvas.Children.Clear();
         _mapTiles.Clear();
-        WorldCanvas.Children.Add(new Rectangle { Width=900, Height=440, Fill=new SolidColorBrush(Color.FromRgb(10,20,32)) });
+        _renderedTileCount = 0;
+        // Clip discovery overlays to real land geometry so progress never spills into oceans.
+        WorldCanvas.Clip = _landGeometry;
         foreach (var country in _countries)
         {
             var shape = new System.Windows.Shapes.Path
@@ -154,10 +157,7 @@ public partial class MainWindow : Window
             var point = new Point(x + 2, y + 2);
             if (_landGeometry.FillContains(point)) _mapTiles.Add(new Point(x, y));
         }
-        var revealedPoints = GetRevealedMapPoints();
-        foreach (var point in revealedPoints) DrawDiscoveryPatch(point);
-        var revealed = revealedPoints.Count;
-        MapPercent.Text = $"{(_mapTiles.Count==0?0:100.0*revealed/Math.Max(_mapTiles.Count, 1)):0.00}%";
+        RefreshMapProgress();
     }
 
 
@@ -165,14 +165,18 @@ public partial class MainWindow : Window
     {
         int count = Math.Min(_store.Data.Tiles, _mapTiles.Count);
         if (count <= 0) return [];
-        if (count == 1) return [_mapTiles[_mapTiles.Count / 2]];
-        var points = new List<Point>(count);
-        for (int i = 0; i < count; i++)
-        {
-            int index = (int)Math.Round(i * (_mapTiles.Count - 1.0) / (count - 1.0));
-            points.Add(_mapTiles[index]);
-        }
-        return points;
+        return _mapTiles.Take(count).ToList();
+    }
+
+    private void RefreshMapProgress()
+    {
+        if (!_mapReady && _countries.Count == 0) return;
+        var target = Math.Min(_store.Data.Tiles, _mapTiles.Count);
+        // Add only newly earned land cells; keep country geometry and existing visuals cached.
+        for (var i = _renderedTileCount; i < target; i++)
+            DrawDiscoveryPatch(_mapTiles[i]);
+        _renderedTileCount = target;
+        MapPercent.Text = $"{(_mapTiles.Count == 0 ? 0 : 100.0 * target / _mapTiles.Count):0.00}%";
     }
 
     private void DrawDiscoveryPatch(Point pt)
@@ -224,7 +228,7 @@ public partial class MainWindow : Window
         StreakText.Text=$"{d.Words.Count} WORDS · {d.Tiles} TILES";
         NextGoal.Text=$"{10-(d.Tiles%10)} more learning actions to your next map milestone.";
         AchievementText.Text=$"Words in library: {d.Words.Count}\\nMap tiles opened: {d.Tiles}\\nGrammar topics completed: {d.CompletedGrammar.Count}\\nExperience: {d.Xp} XP";
-        if (_mapReady) DrawMap();
+        if (_mapReady) RefreshMapProgress();
     }
 
     private void ShowPage(UIElement page,string title,string subtitle)
@@ -359,13 +363,13 @@ public partial class MainWindow : Window
             c.ReviewIntervalDays = c.ReviewIntervalDays switch { 0 => 1, 1 => 3, 3 => 7, 7 => 14, _ => Math.Min(30, c.ReviewIntervalDays * 2) };
             c.NextReviewAt = DateTime.UtcNow.AddDays(c.ReviewIntervalDays);
             _store.Data.Xp+=5; _store.Data.Tiles+=1;
-            StudyFeedback.Text=$"Correct! +5 XP · +1 map tile\\nNext review in {c.ReviewIntervalDays} day(s).\\n{c.Word} — {c.Meaning}";
+            StudyFeedback.Text=$"Correct! +5 XP · +1 map tile\nNext review in {c.ReviewIntervalDays} day(s).\n{c.Word} — {c.Meaning}";
         }
         else
         {
             c.ReviewIntervalDays = 0;
             c.NextReviewAt = DateTime.UtcNow.AddDays(1);
-            StudyFeedback.Text=$"Not quite. Meaning: {c.Meaning}\\nThis word returns to review tomorrow.\\nExample: {c.Example}";
+            StudyFeedback.Text=$"Not quite. Meaning: {c.Meaning}\nThis word returns to review tomorrow.\nExample: {c.Example}";
         }
         _answered=true; _store.Save(); RefreshStats();
     }
