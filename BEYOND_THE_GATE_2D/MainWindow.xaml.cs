@@ -277,7 +277,7 @@ public partial class MainWindow : Window
                 await updaterStream.CopyToAsync(updaterFile);
             }
             System.IO.File.Move(updater + ".download", updater, overwrite: true);
-            var psi = new ProcessStartInfo(updater) { UseShellExecute = false, CreateNoWindow = true };
+            var psi = new ProcessStartInfo(updater) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = updaterDir };
             psi.ArgumentList.Add("--install-dir"); psi.ArgumentList.Add(AppContext.BaseDirectory.TrimEnd(System.IO.Path.DirectorySeparatorChar));
             psi.ArgumentList.Add("--package-url"); psi.ArgumentList.Add(packageUrl);
             psi.ArgumentList.Add("--hash-url"); psi.ArgumentList.Add(hashUrl);
