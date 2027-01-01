@@ -96,6 +96,7 @@ public sealed class ProgressStore
         Data.DiscoveredCountries ??= [];
         Data.SkillProgress ??= new Dictionary<string, SkillProgressData>(StringComparer.OrdinalIgnoreCase);
         Data.IeltsAttempts ??= [];
+        Data.IeltsDrafts ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         Data.Xp = Math.Max(0, Data.Xp);
         Data.Tiles = Math.Max(0, Data.Tiles);
     }
