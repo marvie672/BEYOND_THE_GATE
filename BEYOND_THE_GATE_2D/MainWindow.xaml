@@ -126,7 +126,7 @@
      <Button x:Name="AchievementsNav" Style="{StaticResource Nav}" Content="✧    Achievements" Click="Achievements_Click"/>
      <Border Height="1" Background="#223249" Margin="5,20,5,16"/>
      <TextBlock Text="PREFERENCES" Style="{StaticResource Eyebrow}" Foreground="#647D9B" Margin="5,0,0,8"/>
-     <Button Style="{StaticResource Nav}" Content="↻    Check for updates" Click="CheckUpdates_Click"/>
+     <Button Style="{StaticResource Nav}" Content="✦    AI Learning Coach" Click="AiTutor_Click"/>\n     <Button Style="{StaticResource Nav}" Content="↻    Check for updates" Click="CheckUpdates_Click"/>
     </StackPanel>
     <Border Grid.Row="3" Background="#101D2D" BorderBrush="#263B53" BorderThickness="1" CornerRadius="14" Padding="14">
      <StackPanel><TextBlock Text="THE WORLD IS YOURS TO DISCOVER." FontSize="9" FontWeight="Bold" Foreground="#9CCFFF" TextWrapping="Wrap"/><TextBlock Text="One session. One step forward." FontSize="10" Foreground="#8A9BB1" Margin="0,6,0,0"/></StackPanel>
