@@ -41,15 +41,15 @@ jobs:
           dotnet publish BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/updater
           if ($LASTEXITCODE -ne 0) { throw "Updater publish failed." }
           Copy-Item artifacts/updater/BeyondTheGate.Updater.exe artifacts/publish/BeyondTheGate.Updater.exe
-          Compress-Archive -Path artifacts/publish/* -DestinationPath artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip
-          $hash = (Get-FileHash artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          Set-Content -Path artifacts/BeyondTheGate-0.9.9-preview-win-x64.sha256 -Value $hash -NoNewline
+          Compress-Archive -Path artifacts/publish/* -DestinationPath artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip
+          $hash = (Get-FileHash artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path artifacts/BeyondTheGate-1.0.0-preview-win-x64.sha256 -Value $hash -NoNewline
       - name: Validate preview package
         if: github.event_name == 'pull_request'
         shell: pwsh
         run: |
-          $archive = "artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip"
-          $manifest = "artifacts/BeyondTheGate-0.9.9-preview-win-x64.sha256"
+          $archive = "artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip"
+          $manifest = "artifacts/BeyondTheGate-1.0.0-preview-win-x64.sha256"
           if (-not (Test-Path $archive -PathType Leaf)) { throw "Preview ZIP was not created." }
           if (-not (Test-Path $manifest -PathType Leaf)) { throw "Preview SHA-256 manifest was not created." }
 
@@ -91,7 +91,7 @@ jobs:
           $uri = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/actions/artifacts?per_page=100"
           $response = Invoke-RestMethod -Uri $uri -Headers $headers -Method Get
           foreach ($artifact in $response.artifacts) {
-            if ($artifact.name -eq "BEYOND-THE-GATE-0.9.9-preview-win-x64" -and
+            if ($artifact.name -eq "BEYOND-THE-GATE-1.0.0-preview-win-x64" -and
                 [string]$artifact.workflow_run.id -ne [string]$env:CURRENT_RUN_ID) {
               $deleteUri = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/actions/artifacts/$($artifact.id)"
               Invoke-WebRequest -Uri $deleteUri -Headers $headers -Method Delete | Out-Null
@@ -103,8 +103,8 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: BEYOND-THE-GATE-0.9.9-preview-win-x64
+          name: BEYOND-THE-GATE-1.0.0-preview-win-x64
           path: |
-            artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip
-            artifacts/BeyondTheGate-0.9.9-preview-win-x64.sha256
+            artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip
+            artifacts/BeyondTheGate-1.0.0-preview-win-x64.sha256
           retention-days: 7
