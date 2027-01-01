@@ -18,6 +18,15 @@ public sealed class WordCard
     public int ReviewIntervalDays { get; set; }
 }
 
+public sealed class WordProgressData
+{
+    public int CorrectReviews { get; set; }
+    public int IncorrectReviews { get; set; }
+    public DateTime? LastReviewed { get; set; }
+    public DateTime? NextReviewAt { get; set; }
+    public int ReviewIntervalDays { get; set; }
+}
+
 public sealed class SkillProgressData
 {
     public int Attempts { get; set; }
@@ -45,7 +54,9 @@ public sealed class ProgressData
     public int Xp { get; set; }
     public int Tiles { get; set; }
     public int GrammarTopics { get; set; }
+    // Legacy and user-created entries stay in the profile. Curated vocabulary packs are shipped separately.
     public List<WordCard> Words { get; set; } = [];
+    public Dictionary<string, WordProgressData> WordProgress { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public HashSet<string> CompletedGrammar { get; set; } = [];
     public HashSet<int> ClaimedMilestones { get; set; } = [];
     public HashSet<string> DiscoveredCountries { get; set; } = [];
