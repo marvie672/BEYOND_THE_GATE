@@ -63,6 +63,8 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private string? _lastRecordingPath;
     private readonly object _recordingGate = new();
     private ManualResetEventSlim? _recordingStoppedSignal;
+    private string _recordingPartAtStart = "Speaking response";
+    private bool _isDisposed;
     private DateTime? _readingStartedAt;
     private DateTime? _listeningStartedAt;
 
@@ -562,7 +564,8 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             _prepTimerText.Text = "No preparation time · Discussion";
         }
 
-        _recordTimer.Stop();
+        if (_waveIn is not null)
+            StopRecording();
         _recordTimerText.Text = $"Recording limit: {_speakingRecordLimitSeconds / 60:00}:{_speakingRecordLimitSeconds % 60:00}";
     }
 
@@ -957,7 +960,8 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         {
             var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeyondTheGate", "SpeakingRecordings");
             Directory.CreateDirectory(folder);
-            _lastRecordingPath = Path.Combine(folder, "Speaking-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".wav");
+            _lastRecordingPath = Path.Combine(folder, "Speaking-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N") + ".wav");
+            _recordingPartAtStart = _speakingPartSelector.SelectedItem?.ToString() ?? "Speaking response";
             _waveIn = new WaveInEvent { DeviceNumber = 0, WaveFormat = new WaveFormat(44100, 1) };
             _waveWriter = new WaveFileWriter(_lastRecordingPath, _waveIn.WaveFormat);
             _recordingStoppedSignal?.Dispose();
@@ -979,12 +983,14 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
                 stoppedSignal.Set();
 
                 var recordingPath = _lastRecordingPath;
+                var recordingPart = _recordingPartAtStart;
                 var error = args.Exception;
-                if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished) return;
+                if (_isDisposed || Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished) return;
                 try
                 {
                     Dispatcher.BeginInvoke(new Action(() =>
                     {
+                        if (_isDisposed) return;
                         _recordTimer.Stop();
                         _speakingStatus.Text = error is null
                             ? $"Recording saved locally: {Path.GetFileName(recordingPath)}"
@@ -992,7 +998,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
                         if (error is null)
                         {
                             var duration = Math.Clamp(_speakingRecordLimitSeconds - _recordSeconds, 0, _speakingRecordLimitSeconds);
-                            SaveAttempt("Speaking", _speakingPartSelector.SelectedItem?.ToString() ?? "Speaking response", 0, 0, duration);
+                            SaveAttempt("Speaking", recordingPart, 0, 0, duration);
                         }
                         else _store.Save();
                     }));
@@ -1047,6 +1053,17 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
 
     public void Dispose()
     {
+        if (_isDisposed) return;
+        _isDisposed = true;
+        _store.Data.IeltsDrafts[_activeWritingDraftKey] = _writingText.Text;
+        _store.Data.IeltsDrafts["SpeakingNotes"] = _speakingNotes.Text;
+        _store.Data.IeltsDrafts["SpeakingTranscript"] = _speakingTranscript.Text;
+        try { _store.Save(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            System.Diagnostics.Debug.WriteLine("Could not save IELTS drafts during shutdown: " + ex);
+        }
+
         _writingTimer.Stop();
         _prepTimer.Stop();
         _recordTimer.Stop();
