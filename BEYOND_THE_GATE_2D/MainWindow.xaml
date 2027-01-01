@@ -182,7 +182,11 @@
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
         <Grid Margin="2,0,2,14">
          <StackPanel><TextBlock Text="THE WORLD, IN PROGRESS" Style="{StaticResource Eyebrow}"/><TextBlock Text="Every discovery leaves a mark." FontSize="13" Foreground="#AFC0D3" Margin="0,5,0,0"/><TextBlock x:Name="MapStatus" Text="Preparing geographic data…" FontSize="9" Foreground="#80A7CE" Margin="0,6,0,0"/></StackPanel>
-         <StackPanel HorizontalAlignment="Right"><TextBlock x:Name="MapPercent" Text="0.00%" FontSize="27" FontWeight="SemiBold" HorizontalAlignment="Right"/><TextBlock Text="DISCOVERED" FontSize="8" Foreground="#8194AB" HorizontalAlignment="Right"/></StackPanel>
+         <StackPanel HorizontalAlignment="Right">
+          <TextBlock x:Name="MapPercent" Text="0.00%" FontSize="27" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+          <TextBlock Text="DISCOVERED" FontSize="8" Foreground="#8194AB" HorizontalAlignment="Right"/>
+          <Button Content="Reset view" Click="MapReset_Click" Padding="9,5" FontSize="9" Background="#172A40" Foreground="#BBD9FF" Margin="0,6,0,0" HorizontalAlignment="Right"/>
+         </StackPanel>
         </Grid>
         <Border x:Name="WorldViewport" Grid.Row="1" Background="#07111D" BorderBrush="#1E3148" BorderThickness="1" CornerRadius="13" ClipToBounds="True" MouseWheel="WorldMap_MouseWheel" MouseRightButtonDown="WorldMap_RightButtonDown" MouseRightButtonUp="WorldMap_RightButtonUp" MouseMove="WorldMap_MouseMove">
          <Grid>
