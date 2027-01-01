@@ -37,7 +37,7 @@ public partial class MainWindow : Window
         _store.Load();
         GrammarList.ItemsSource = _topics.Select(t => new GrammarRow {
             Id=t.Id, Title=t.Title, Description=t.Description,
-            ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Completed ✓" : "Start assessment"
+            ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Review / retake" : "Start assessment"
         }).ToList();
         Loaded += async (_, _) => await LoadWorldMapAsync();
         RefreshStats();
@@ -154,28 +154,47 @@ public partial class MainWindow : Window
             var point = new Point(x + 2, y + 2);
             if (_landGeometry.FillContains(point)) _mapTiles.Add(new Point(x, y));
         }
-        var revealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
-        foreach (var pt in _mapTiles.Take(revealed))
-        {
-            // Soft editorial glow rather than a visible checkerboard of tiles.
-            var halo = new Ellipse
-            {
-                Width = 24, Height = 16,
-                Fill = new SolidColorBrush(Color.FromArgb(72, 100, 151, 255)),
-                IsHitTestVisible = false
-            };
-            Canvas.SetLeft(halo, pt.X - 6); Canvas.SetTop(halo, pt.Y - 4);
-            WorldCanvas.Children.Add(halo);
-            var point = new Ellipse
-            {
-                Width = 5.5, Height = 5.5,
-                Fill = new SolidColorBrush(Color.FromRgb(159, 191, 255)),
-                IsHitTestVisible = false
-            };
-            Canvas.SetLeft(point, pt.X + .75); Canvas.SetTop(point, pt.Y + .75);
-            WorldCanvas.Children.Add(point);
-        }
+        var revealedPoints = GetRevealedMapPoints();
+        foreach (var point in revealedPoints) DrawDiscoveryPatch(point);
+        var revealed = revealedPoints.Count;
         MapPercent.Text = $"{(_mapTiles.Count==0?0:100.0*revealed/Math.Max(_mapTiles.Count, 1)):0.00}%";
+    }
+
+
+    private List<Point> GetRevealedMapPoints()
+    {
+        int count = Math.Min(_store.Data.Tiles, _mapTiles.Count);
+        if (count <= 0) return [];
+        if (count == 1) return [_mapTiles[_mapTiles.Count / 2]];
+        var points = new List<Point>(count);
+        for (int i = 0; i < count; i++)
+        {
+            int index = (int)Math.Round(i * (_mapTiles.Count - 1.0) / (count - 1.0));
+            points.Add(_mapTiles[index]);
+        }
+        return points;
+    }
+
+    private void DrawDiscoveryPatch(Point pt)
+    {
+        var halo = new Ellipse
+        {
+            Width = 34, Height = 26,
+            Fill = new SolidColorBrush(Color.FromArgb(75, 66, 107, 255)),
+            IsHitTestVisible = false
+        };
+        Canvas.SetLeft(halo, pt.X - 12); Canvas.SetTop(halo, pt.Y - 9);
+        WorldCanvas.Children.Add(halo);
+        var patch = new Ellipse
+        {
+            Width = 21, Height = 15,
+            Fill = new SolidColorBrush(Color.FromArgb(225, 66, 107, 255)),
+            Stroke = new SolidColorBrush(Color.FromRgb(177, 199, 255)),
+            StrokeThickness = .8,
+            IsHitTestVisible = false
+        };
+        Canvas.SetLeft(patch, pt.X - 5); Canvas.SetTop(patch, pt.Y - 3);
+        WorldCanvas.Children.Add(patch);
     }
 
     private void Country_Click(object sender, MouseButtonEventArgs e)
@@ -183,8 +202,7 @@ public partial class MainWindow : Window
         if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
         var country = _countries.FirstOrDefault(c => c.Name == name);
         var tileCount = _mapTiles.Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
-        var globalRevealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
-        var countryRevealed = _mapTiles.Take(globalRevealed).Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
+        var countryRevealed = GetRevealedMapPoints().Count(p => country.Geometry.FillContains(new Point(p.X + 2, p.Y + 2)));
         MapStatus.Text = $"{name.ToUpperInvariant()}  ·  {countryRevealed:N0} / {tileCount:N0} CELLS REVEALED";
         e.Handled = true;
     }
@@ -239,7 +257,7 @@ public partial class MainWindow : Window
     private void Achievements_Click(object s,RoutedEventArgs e)=>ShowPage(AchievementsPage,"Achievements","Your learning milestones, measured over time.");
 
 
-    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    private void AiTutor_Click(object sender, RoutedEventArgs e)\n    {\n        var tutor = new AiTutorWindow { Owner = this };\n        tutor.ShowDialog();\n    }\n\n    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
     {
         try
         {
@@ -363,14 +381,17 @@ public partial class MainWindow : Window
     private void GrammarComplete_Click(object s,RoutedEventArgs e)
     {
         if(s is not Button b || b.Tag is not string id)return;
-        if(_store.Data.CompletedGrammar.Contains(id)) { MessageBox.Show("This topic is already completed."); return; }
+
         var topic=_topics.First(t=>t.Id==id);
         var quiz = new GrammarQuizWindow(topic.Id, topic.Title) { Owner = this };
         quiz.ShowDialog();
         if (!quiz.Passed) return;
-        _store.Data.CompletedGrammar.Add(id);_store.Data.Xp+=20;_store.Data.Tiles+=5;_store.Save();
-        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Completed ✓":"Start assessment"}).ToList();
+        bool firstCompletion = _store.Data.CompletedGrammar.Add(id);
+        if (firstCompletion) { _store.Data.Xp += 20; _store.Data.Tiles += 5; }
+        _store.Save();
+        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Review / retake":"Start assessment"}).ToList();
         RefreshStats();
+        if (!firstCompletion) MessageBox.Show("Review completed. Repeating a topic does not award extra XP or map progress.", "Grammar review", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }
 public sealed class GrammarRow
