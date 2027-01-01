@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - '.github/workflows/release.yml'
+      - 'BEYOND_THE_GATE_2D/**'
+      - 'BEYOND_THE_GATE_2D_Updater/**'
     tags:
       - 'v*.*.*'
   workflow_dispatch:
