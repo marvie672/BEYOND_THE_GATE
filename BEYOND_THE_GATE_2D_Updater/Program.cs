@@ -44,6 +44,7 @@ static void CopyWithRetry(string source, string destination, bool overwrite, Act
 }
 
 var logPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeyondTheGate", "update.log");
+string? workDirectory = null;
 void Log(string message) { Directory.CreateDirectory(Path.GetDirectoryName(logPath)!); File.AppendAllText(logPath, $"[{DateTime.Now:O}] {message}{Environment.NewLine}"); }
 try
 {
@@ -57,6 +58,7 @@ try
     if (!Directory.Exists(installDir)) throw new DirectoryNotFoundException(installDir);
 
     var work = Path.Combine(Path.GetTempPath(), "BeyondTheGateUpdate", Guid.NewGuid().ToString("N"));
+    workDirectory = work;
     Directory.CreateDirectory(work);
     var zip = Path.Combine(work, "update.zip");
     using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
@@ -86,7 +88,7 @@ try
     if (!File.Exists(stagedUpdater))
         throw new InvalidDataException("The update archive does not contain BeyondTheGate.Updater.exe at its root.");
 
-    var backup = installDir + ".backup-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+    var backup = installDir + ".backup-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + "-" + Guid.NewGuid().ToString("N");
     Log($"Creating file-level backup at '{backup}'.");
     CopyTree(installDir, backup, overwrite: false);
     try
@@ -100,14 +102,40 @@ try
             CopyWithRetry(source, destination, overwrite: true, Log);
         }
         var exe = Path.Combine(installDir, "BeyondTheGate.exe");
-        var appProcess = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = installDir })
+        var startupMarker = Path.Combine(work, "startup-health.ok");
+        var appStartInfo = new ProcessStartInfo(exe)
+        {
+            UseShellExecute = false,
+            WorkingDirectory = installDir
+        };
+        appStartInfo.Environment["BTG_STARTUP_HEALTH_MARKER"] = startupMarker;
+        var appProcess = Process.Start(appStartInfo)
             ?? throw new InvalidOperationException("Windows did not return a process handle for the updated application.");
-        await Task.Delay(TimeSpan.FromSeconds(2));
+
+        var startupDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(30);
+        while (!File.Exists(startupMarker) && !appProcess.HasExited && DateTime.UtcNow < startupDeadline)
+            await Task.Delay(250);
+
+        if (!File.Exists(startupMarker))
+        {
+            var failure = appProcess.HasExited
+                ? $"The updated application exited before its window was rendered (exit code {appProcess.ExitCode})."
+                : "The updated application did not render its main window within 30 seconds.";
+            if (!appProcess.HasExited)
+            {
+                appProcess.Kill(entireProcessTree: true);
+                await appProcess.WaitForExitAsync();
+            }
+            throw new InvalidOperationException(failure + " The previous version will be restored.");
+        }
+
+        await Task.Delay(TimeSpan.FromSeconds(1));
         if (appProcess.HasExited)
-            throw new InvalidOperationException($"The updated application exited during startup (exit code {appProcess.ExitCode}). The previous version will be restored.");
-        Log($"Updated application process {appProcess.Id} remained running after startup verification.");
+            throw new InvalidOperationException($"The updated application exited after rendering its main window (exit code {appProcess.ExitCode}). The previous version will be restored.");
+
+        Log($"Updated application process {appProcess.Id} rendered its main window and remained running.");
         Log($"Update installed successfully. File-level backup: {backup}");
-        MessageBox.Show("BEYOND THE GATE was updated and its process remained running after startup verification.", "Update complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        MessageBox.Show("BEYOND THE GATE was updated and its main window opened successfully.", "Update complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
     catch
     {
@@ -150,4 +178,20 @@ catch (Exception ex)
     try { Log("UPDATE FAILED: " + ex); } catch { }
     MessageBox.Show("The update could not be completed. Your previous installation was kept or restored.\n\n" + ex.Message + "\n\nDiagnostic log: " + logPath, "BEYOND THE GATE updater", MessageBoxButtons.OK, MessageBoxIcon.Error);
     Environment.ExitCode = 1;
+}
+
+finally
+{
+    if (!string.IsNullOrWhiteSpace(workDirectory) && Directory.Exists(workDirectory))
+    {
+        try
+        {
+            Directory.Delete(workDirectory, recursive: true);
+            Log("Temporary update package and staging files were cleaned up.");
+        }
+        catch (Exception cleanupError)
+        {
+            try { Log("Could not clean temporary update files: " + cleanupError.Message); } catch { }
+        }
+    }
 }
