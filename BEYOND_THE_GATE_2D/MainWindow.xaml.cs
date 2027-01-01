@@ -14,6 +14,9 @@ namespace BeyondTheGate;
 public partial class MainWindow : Window
 {
     private readonly ProgressStore _store = new();
+    private readonly VocabularyCatalog _vocabularyCatalog = new();
+    private List<WordCard> _vocabularyCards = [];
+    private List<WordCard> _visibleVocabularyCards = [];
     private int _cardIndex;
     private bool _answered;
     private const string WorldDataUrl = "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries-110m.geojson";
@@ -51,6 +54,8 @@ public partial class MainWindow : Window
         mapTransforms.Children.Add(_mapTranslate);
         WorldCanvas.RenderTransform = mapTransforms;
         _store.Load();
+        _vocabularyCards = _vocabularyCatalog.Load(_store.Data.Words).ToList();
+        PopulateVocabularyFilters();
         if (!string.IsNullOrWhiteSpace(_store.RecoveryNotice))
             MessageBox.Show(_store.RecoveryNotice, "BEYOND THE GATE · Progress recovery", MessageBoxButton.OK, MessageBoxImage.Warning);
         _ieltsPracticeView = new IeltsPracticeView(_store);
@@ -361,9 +366,9 @@ public partial class MainWindow : Window
         var d=_store.Data;
         XpText.Text=$"{d.Xp} XP"; LevelText.Text=$"LEVEL {1+d.Xp/100}";
         XpBar.Value=d.Xp%100;
-        WordsStat.Text=d.Words.Count.ToString(); TilesStat.Text=d.Tiles.ToString();
+        WordsStat.Text=_vocabularyCards.Count.ToString(); TilesStat.Text=d.Tiles.ToString();
         GrammarStat.Text=d.CompletedGrammar.Count.ToString();
-        StreakText.Text=$"{d.Words.Count} WORDS · {d.Tiles} TILES";
+        StreakText.Text=$"{_vocabularyCards.Count} WORDS · {d.Tiles} TILES";
         NextGoal.Text=$"{10-(d.Tiles%10)} more learning actions to your next map milestone.";
         var readingAttempts = d.SkillProgress.TryGetValue("Reading", out var reading) ? reading.Attempts : 0;
         var listeningAttempts = d.SkillProgress.TryGetValue("Listening", out var listening) ? listening.Attempts : 0;
@@ -497,12 +502,80 @@ public partial class MainWindow : Window
         }
     }
 
+    private void PopulateVocabularyFilters()
+    {
+        var categories = VocabularyCatalog.GetCategories(_vocabularyCards);
+        VocabularyCategoryFilter.ItemsSource = new[] { "All topics" }.Concat(categories).ToList();
+        VocabularyCategoryFilter.SelectedIndex = 0;
+        ApplyVocabularyFilters();
+    }
+
+    private void VocabularyFilter_Changed(object sender, SelectionChangedEventArgs e) => ApplyVocabularyFilters();
+    private void VocabularySearch_Changed(object sender, TextChangedEventArgs e) => ApplyVocabularyFilters();
+
+    private void ApplyVocabularyFilters()
+    {
+        if (VocabularyCategoryFilter is null || VocabularySearchBox is null) return;
+        var category = VocabularyCategoryFilter.SelectedItem as string ?? "All topics";
+        var query = VocabularySearchBox.Text.Trim();
+        IEnumerable<WordCard> filtered = _vocabularyCards;
+        if (!category.Equals("All topics", StringComparison.OrdinalIgnoreCase))
+            filtered = filtered.Where(card => card.Category.Equals(category, StringComparison.OrdinalIgnoreCase));
+        if (query.Length > 0)
+        {
+            filtered = filtered.Where(card =>
+                card.Word.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                card.Meaning.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                card.Example.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                card.Category.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                card.Synonyms.Any(value => value.Contains(query, StringComparison.OrdinalIgnoreCase)) ||
+                card.Collocations.Any(value => value.Contains(query, StringComparison.OrdinalIgnoreCase)));
+        }
+        _visibleVocabularyCards = filtered.ToList();
+        VocabularyCountText.Text = $"{_visibleVocabularyCards.Count:N0} / {_vocabularyCards.Count:N0} WORDS";
+        _cardIndex = 0;
+        ShowCard();
+    }
+
+    private DateTime? GetNextReviewAt(WordCard card)
+    {
+        var key = VocabularyCatalog.Key(card.Word);
+        return _store.Data.WordProgress.TryGetValue(key, out var progress)
+            ? progress.NextReviewAt
+            : card.NextReviewAt;
+    }
+
+    private WordProgressData GetWordProgress(WordCard card)
+    {
+        var key = VocabularyCatalog.Key(card.Word);
+        if (_store.Data.WordProgress.TryGetValue(key, out var progress)) return progress;
+        progress = new WordProgressData
+        {
+            CorrectReviews = card.CorrectReviews,
+            IncorrectReviews = card.IncorrectReviews,
+            LastReviewed = card.LastReviewed,
+            NextReviewAt = card.NextReviewAt,
+            ReviewIntervalDays = card.ReviewIntervalDays
+        };
+        _store.Data.WordProgress[key] = progress;
+        return progress;
+    }
+
     private void ShowCard()
     {
-        var words = _store.Data.Words;
-        if (words.Count == 0) return;
+        var words = _visibleVocabularyCards;
+        if (words.Count == 0)
+        {
+            StudyWord.Text = "No matching words";
+            StudyExample.Text = "";
+            StudyPrompt.Text = "Choose another topic or clear the search.";
+            StudyFeedback.Text = "";
+            StudyAnswer.Clear();
+            _answered = false;
+            return;
+        }
 
-        // A single linear pass avoids sorting the full vocabulary library on every card transition.
+        // A single linear pass avoids sorting a large content pack on every card transition.
         var now = DateTime.UtcNow;
         var dueIndex = -1;
         var nextIndex = 0;
@@ -510,7 +583,7 @@ public partial class MainWindow : Window
         var nearestFuture = DateTime.MaxValue;
         for (var i = 0; i < words.Count; i++)
         {
-            var reviewAt = words[i].NextReviewAt;
+            var reviewAt = GetNextReviewAt(words[i]);
             if (reviewAt is null || reviewAt.Value <= now)
             {
                 var dueAt = reviewAt ?? DateTime.MinValue;
@@ -525,11 +598,12 @@ public partial class MainWindow : Window
 
         _cardIndex = dueIndex >= 0 ? dueIndex : nextIndex;
         var card = words[_cardIndex];
+        var nextReview = GetNextReviewAt(card);
         StudyWord.Text = card.Word;
         StudyExample.Text = card.Example;
-        StudyPrompt.Text = card.NextReviewAt is null || card.NextReviewAt <= now
-            ? "DUE FOR REVIEW  ·  Type the Russian meaning."
-            : $"NEXT REVIEW  ·  {card.NextReviewAt.Value.ToLocalTime():dd MMM yyyy}";
+        StudyPrompt.Text = nextReview is null || nextReview <= now
+            ? $"{card.Category.ToUpperInvariant()} · {card.Level} · DUE FOR REVIEW"
+            : $"{card.Category.ToUpperInvariant()} · {card.Level} · NEXT REVIEW {nextReview.Value.ToLocalTime():dd MMM yyyy}";
         StudyAnswer.Text = "";
         StudyFeedback.Text = "";
         _answered = false;
@@ -543,7 +617,8 @@ public partial class MainWindow : Window
     private void CheckAnswer_Click(object s,RoutedEventArgs e)
     {
         if(_answered) { StudyFeedback.Text="Already checked. Move to the next card."; return; }
-        var c=_store.Data.Words[_cardIndex];
+        var c=_visibleVocabularyCards[_cardIndex];
+        var progress = GetWordProgress(c);
         var answer=StudyAnswer.Text.Trim();
         if(answer.Length==0) { StudyFeedback.Text="Write the meaning first."; return; }
         // Accept complete translation variants, not loose substrings that can reward accidental matches.
@@ -555,33 +630,54 @@ public partial class MainWindow : Window
         bool correct = accepted.Contains(normalizedAnswer, StringComparer.OrdinalIgnoreCase);
         if(correct)
         {
-            c.CorrectReviews++; c.LastReviewed=DateTime.UtcNow;
-            c.ReviewIntervalDays = c.ReviewIntervalDays switch { 0 => 1, 1 => 3, 3 => 7, 7 => 14, _ => Math.Min(30, c.ReviewIntervalDays * 2) };
-            c.NextReviewAt = DateTime.UtcNow.AddDays(c.ReviewIntervalDays);
+            progress.CorrectReviews++;
+            progress.LastReviewed = DateTime.UtcNow;
+            progress.ReviewIntervalDays = progress.ReviewIntervalDays switch { 0 => 1, 1 => 3, 3 => 7, 7 => 14, _ => Math.Min(30, progress.ReviewIntervalDays * 2) };
+            progress.NextReviewAt = DateTime.UtcNow.AddDays(progress.ReviewIntervalDays);
+            SyncLegacyWordProgress(c, progress);
             _store.Data.Xp+=5; _store.Data.Tiles+=1;
-            StudyFeedback.Text=$"Correct! +5 XP · +1 map tile\nNext review in {c.ReviewIntervalDays} day(s).\n{c.Word} — {c.Meaning}";
+            StudyFeedback.Text=$"Correct! +5 XP · +1 map tile\nNext review in {progress.ReviewIntervalDays} day(s).\n{c.Word} — {c.Meaning}";
         }
         else
         {
-            c.ReviewIntervalDays = 0;
-            c.NextReviewAt = DateTime.UtcNow.AddDays(1);
+            progress.IncorrectReviews++;
+            progress.ReviewIntervalDays = 0;
+            progress.NextReviewAt = DateTime.UtcNow.AddDays(1);
+            SyncLegacyWordProgress(c, progress);
             StudyFeedback.Text=$"Not quite. Meaning: {c.Meaning}\nThis word returns to review tomorrow.\nExample: {c.Example}";
         }
         _answered=true; _store.Save(); RefreshStats();
     }
+    private void SyncLegacyWordProgress(WordCard card, WordProgressData progress)
+    {
+        // Keep v0.9.2 custom/seed cards compatible while curated packs store only compact progress.
+        var legacy = _store.Data.Words.FirstOrDefault(word => ReferenceEquals(word, card));
+        if (legacy is null) return;
+        legacy.CorrectReviews = progress.CorrectReviews;
+        legacy.IncorrectReviews = progress.IncorrectReviews;
+        legacy.LastReviewed = progress.LastReviewed;
+        legacy.NextReviewAt = progress.NextReviewAt;
+        legacy.ReviewIntervalDays = progress.ReviewIntervalDays;
+    }
+
     private void NextCard_Click(object s,RoutedEventArgs e)
     {
-        if(_store.Data.Words.Count==0)return;
-        _cardIndex=(_cardIndex+1)%_store.Data.Words.Count; ShowCard();
+        if(_visibleVocabularyCards.Count==0)return;
+        _cardIndex=(_cardIndex+1)%_visibleVocabularyCards.Count; ShowCard();
     }
     private void AddWord_Click(object s,RoutedEventArgs e)
     {
         string w=NewWord.Text.Trim(), m=NewMeaning.Text.Trim(), ex=NewExample.Text.Trim();
         if(w.Length<2||m.Length<2) { MessageBox.Show("Enter an English word and its meaning."); return; }
-        if(_store.Data.Words.Any(x=>x.Word.Equals(w,StringComparison.OrdinalIgnoreCase))) { MessageBox.Show("This word is already in your library."); return; }
-        _store.Data.Words.Add(new WordCard{Word=w,Meaning=m,Example=ex});
+        if(_vocabularyCards.Any(x=>x.Word.Equals(w,StringComparison.OrdinalIgnoreCase))) { MessageBox.Show("This word is already in your library."); return; }
+        var card = new WordCard { Word=w, Meaning=m, Example=ex, Category="Personal Collection", Level="B1" };
+        _store.Data.Words.Add(card);
+        _vocabularyCards.Add(card);
         NewWord.Clear();NewMeaning.Clear();NewExample.Clear();
-        _store.Save();_cardIndex=_store.Data.Words.Count-1;ShowCard();RefreshStats();
+        PopulateVocabularyFilters();
+        VocabularyCategoryFilter.SelectedItem = "Personal Collection";
+        ApplyVocabularyFilters();
+        _store.Save();RefreshStats();
         MessageBox.Show("Word added to your personal library.");
     }
     private void GrammarComplete_Click(object s,RoutedEventArgs e)
