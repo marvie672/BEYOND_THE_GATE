@@ -81,9 +81,9 @@ public partial class MainWindow : Window
 
         try
         {
-            var fullPath = Path.GetFullPath(markerPath);
-            var expectedRoot = Path.GetFullPath(Path.Combine(Path.GetTempPath(), "BeyondTheGateUpdate"))
-                + Path.DirectorySeparatorChar;
+            var fullPath = System.IO.Path.GetFullPath(markerPath);
+            var expectedRoot = System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "BeyondTheGateUpdate"))
+                + System.IO.Path.DirectorySeparatorChar;
             if (!fullPath.StartsWith(expectedRoot, StringComparison.OrdinalIgnoreCase))
                 return;
 
