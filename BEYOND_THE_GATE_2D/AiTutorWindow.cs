@@ -120,7 +120,7 @@ public sealed class AiTutorView : UserControl
         _settings.Endpoint = _endpoint.Text.Trim();
         _settings.Model = _model.Text.Trim();
         _settings.ApiKey = _key.Password.Trim();
-        if (!Uri.TryCreate(_settings.Endpoint, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
+        if (!Uri.TryCreate(_settings.Endpoint, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
         {
             _status.Text = "Enter a valid HTTPS endpoint.";
             return;
