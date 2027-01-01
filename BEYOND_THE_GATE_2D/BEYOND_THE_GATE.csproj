@@ -6,9 +6,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BeyondTheGate</AssemblyName>
-    <Version>0.4.2</Version>
-    <FileVersion>0.4.2.0</FileVersion>
-    <InformationalVersion>0.4.2</InformationalVersion>
+    <Version>0.4.3</Version>
+    <FileVersion>0.4.3.0</FileVersion>
+    <InformationalVersion>0.4.3</InformationalVersion>
     <RootNamespace>BeyondTheGate</RootNamespace>
   </PropertyGroup>
 </Project>
