@@ -109,4 +109,49 @@ public sealed class ProgressStoreTests
         Assert.IsTrue(File.Exists(ProfilePath));
         Assert.IsFalse(Directory.EnumerateFiles(_testDirectory, "progress.json.*.tmp").Any());
     }
+    [TestMethod]
+    public void Save_RoundTripsIeltsDraftsPracticeHistoryAndSkillProgress()
+    {
+        var store = new ProgressStore(ProfilePath);
+        store.Load();
+        store.Data.IeltsDrafts["WritingTask1"] = "The table shows a steady increase.";
+        store.Data.IeltsDrafts["WritingTask2"] = "I partly agree with this statement.";
+        store.Data.IeltsDrafts["SpeakingNotes"] = "Use a specific example.";
+        store.Data.IeltsDrafts["SpeakingTranscript"] = "I would like to describe a public park.";
+        store.Data.IeltsDrafts["LastSpeakingRecording"] = Path.Combine(_testDirectory, "speaking.wav");
+        store.Data.SkillProgress["Speaking"] = new SkillProgressData
+        {
+            Attempts = 2,
+            CorrectAnswers = 4,
+            QuestionsAnswered = 6,
+            BestScore = 3,
+            TotalScore = 4
+        };
+        store.Data.IeltsAttempts.Add(new IeltsAttempt
+        {
+            Skill = "Speaking",
+            Module = "Part 2 · Long turn",
+            CompletedAt = new DateTime(2027, 1, 2, 10, 30, 0, DateTimeKind.Utc),
+            DurationSeconds = 87,
+            ErrorTags = ["verb-tense", "articles"]
+        });
+
+        store.Save();
+
+        var reloaded = new ProgressStore(ProfilePath);
+        reloaded.Load();
+
+        Assert.AreEqual("The table shows a steady increase.", reloaded.Data.IeltsDrafts["WritingTask1"]);
+        Assert.AreEqual("I partly agree with this statement.", reloaded.Data.IeltsDrafts["WritingTask2"]);
+        Assert.AreEqual("Use a specific example.", reloaded.Data.IeltsDrafts["SpeakingNotes"]);
+        Assert.AreEqual("I would like to describe a public park.", reloaded.Data.IeltsDrafts["SpeakingTranscript"]);
+        Assert.AreEqual(Path.Combine(_testDirectory, "speaking.wav"), reloaded.Data.IeltsDrafts["LastSpeakingRecording"]);
+        Assert.AreEqual(2, reloaded.Data.SkillProgress["Speaking"].Attempts);
+        Assert.AreEqual(3, reloaded.Data.SkillProgress["Speaking"].BestScore);
+        Assert.AreEqual(1, reloaded.Data.IeltsAttempts.Count);
+        Assert.AreEqual("Part 2 · Long turn", reloaded.Data.IeltsAttempts[0].Module);
+        Assert.AreEqual(87, reloaded.Data.IeltsAttempts[0].DurationSeconds);
+        CollectionAssert.AreEqual(new[] { "verb-tense", "articles" }, reloaded.Data.IeltsAttempts[0].ErrorTags);
+    }
+
 }
