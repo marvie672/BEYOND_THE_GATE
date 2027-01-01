@@ -21,6 +21,8 @@ public partial class MainWindow : Window
     private readonly List<Point> _mapTiles = [];
     private readonly Dictionary<string, (int Start, int Count)> _countryTileRanges = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _renderedCountries = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, List<System.Windows.Shapes.Path>> _countryPaths = new(StringComparer.OrdinalIgnoreCase);
+    private string? _selectedCountryName;
     private ScaleTransform _mapScale = new(1, 1);
     private TranslateTransform _mapTranslate = new();
     private bool _isMapPanning;
@@ -180,6 +182,8 @@ public partial class MainWindow : Window
         WorldCanvas.Children.Clear();
         _renderedTileCount = 0;
         _renderedCountries.Clear();
+        _countryPaths.Clear();
+        _selectedCountryName = null;
         // Clip every discovery overlay to land geometry. The sea stays untouched.
         WorldCanvas.Clip = _landGeometry;
         foreach (var country in _countries)
@@ -194,6 +198,9 @@ public partial class MainWindow : Window
                 ToolTip = $"{country.Name} · {country.Code}"
             };
             shape.MouseLeftButtonDown += Country_Click;
+            shape.MouseEnter += Country_MouseEnter;
+            shape.MouseLeave += Country_MouseLeave;
+            RegisterCountryShape(country.Name, shape);
             WorldCanvas.Children.Add(shape);
         }
         RefreshMapProgress();
@@ -231,6 +238,9 @@ public partial class MainWindow : Window
                 ToolTip = $"{country.Name} · discovered"
             };
             reveal.MouseLeftButtonDown += Country_Click;
+            reveal.MouseEnter += Country_MouseEnter;
+            reveal.MouseLeave += Country_MouseLeave;
+            RegisterCountryShape(name, reveal);
             WorldCanvas.Children.Add(reveal);
             _renderedCountries.Add(name);
             if (_store.Data.DiscoveredCountries.Add(name)) discoveredChanged = true;
@@ -255,16 +265,53 @@ public partial class MainWindow : Window
         WorldCanvas.Children.Add(patch);
     }
 
+    private void RegisterCountryShape(string name, System.Windows.Shapes.Path path)
+    {
+        if (!_countryPaths.TryGetValue(name, out var shapes))
+            _countryPaths[name] = shapes = [];
+        shapes.Add(path);
+    }
+
+    private void ApplyCountryStroke(string name, Brush brush, double thickness)
+    {
+        if (!_countryPaths.TryGetValue(name, out var shapes)) return;
+        foreach (var shape in shapes)
+        {
+            shape.Stroke = brush;
+            shape.StrokeThickness = thickness;
+        }
+    }
+
+    private void Country_MouseEnter(object sender, MouseEventArgs e)
+    {
+        if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
+        if (!string.Equals(_selectedCountryName, name, StringComparison.OrdinalIgnoreCase))
+            ApplyCountryStroke(name, new SolidColorBrush(Color.FromRgb(188, 218, 255)), 1.35);
+    }
+
+    private void Country_MouseLeave(object sender, MouseEventArgs e)
+    {
+        if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
+        if (!string.Equals(_selectedCountryName, name, StringComparison.OrdinalIgnoreCase))
+            ApplyCountryStroke(name, new SolidColorBrush(Color.FromRgb(105, 130, 143)), .65);
+    }
+
     private void Country_Click(object sender, MouseButtonEventArgs e)
     {
         if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
+        if (!string.IsNullOrWhiteSpace(_selectedCountryName))
+            ApplyCountryStroke(_selectedCountryName, new SolidColorBrush(Color.FromRgb(105, 130, 143)), .65);
+
+        _selectedCountryName = name;
+        ApplyCountryStroke(name, new SolidColorBrush(Color.FromRgb(147, 195, 255)), 1.8);
         if (_countryTileRanges.TryGetValue(name, out var range))
         {
             var revealed = Math.Clamp(_store.Data.Tiles - range.Start, 0, range.Count);
             var percent = range.Count == 0 ? 0 : 100.0 * revealed / range.Count;
-            MapStatus.Text = $"{name.ToUpperInvariant()} · {revealed:N0} / {range.Count:N0} CELLS · {percent:0}%";
+            var state = revealed >= range.Count ? "DISCOVERED" : revealed == 0 ? "UNDISCOVERED" : "IN PROGRESS";
+            MapStatus.Text = $"{name.ToUpperInvariant()} · {state} · {revealed:N0} / {range.Count:N0} CELLS · {percent:0}%";
         }
-        else MapStatus.Text = name.ToUpperInvariant();
+        else MapStatus.Text = $"{name.ToUpperInvariant()} · GEOGRAPHIC REGION";
         e.Handled = true;
     }
 
