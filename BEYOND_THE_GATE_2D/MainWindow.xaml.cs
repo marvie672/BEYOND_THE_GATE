@@ -30,6 +30,7 @@ public partial class MainWindow : Window
     private bool _mapReady;
     private int _renderedTileCount;
     private AiTutorView? _aiTutorView;
+    private IeltsPracticeView? _ieltsPracticeView;
     private readonly List<(string Id, string Title, string Description)> _topics =
     [
         ("present-simple","Present Simple","Habits, routines and general facts."),
@@ -50,6 +51,10 @@ public partial class MainWindow : Window
         _store.Load();
         if (!string.IsNullOrWhiteSpace(_store.RecoveryNotice))
             MessageBox.Show(_store.RecoveryNotice, "BEYOND THE GATE · Progress recovery", MessageBoxButton.OK, MessageBoxImage.Warning);
+        _ieltsPracticeView = new IeltsPracticeView(_store);
+        _ieltsPracticeView.AiFeedbackRequested += OpenAiTutorWithPrompt;
+        IeltsPracticeHost.Content = _ieltsPracticeView;
+        Closed += (_, _) => _ieltsPracticeView?.Dispose();
         GrammarList.ItemsSource = _topics.Select(t => new GrammarRow {
             Id=t.Id, Title=t.Title, Description=t.Description,
             ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Review / retake" : "Start assessment"
@@ -351,6 +356,14 @@ public partial class MainWindow : Window
         _aiTutorView ??= new AiTutorView();
         AiTutorHost.Content = _aiTutorView;
         ShowPage(AiTutorPage, "AI Learning Coach", "A tutor embedded in your learning workspace.");
+    }
+
+    private void OpenAiTutorWithPrompt(string prompt)
+    {
+        _aiTutorView ??= new AiTutorView();
+        AiTutorHost.Content = _aiTutorView;
+        ShowPage(AiTutorPage, "AI Writing Feedback", "Feedback on your saved IELTS Task 2 draft.");
+        _aiTutorView.SubmitPrompt(prompt);
     }
 
     private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
