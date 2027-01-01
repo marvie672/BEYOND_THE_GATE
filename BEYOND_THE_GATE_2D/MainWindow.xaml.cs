@@ -374,7 +374,7 @@ public partial class MainWindow : Window
         var listeningAttempts = d.SkillProgress.TryGetValue("Listening", out var listening) ? listening.Attempts : 0;
         var writingAttempts = d.SkillProgress.TryGetValue("Writing", out var writing) ? writing.Attempts : 0;
         var speakingAttempts = d.SkillProgress.TryGetValue("Speaking", out var speaking) ? speaking.Attempts : 0;
-        AchievementText.Text = $"Words in library: {d.Words.Count}\nMap tiles opened: {d.Tiles}\nGrammar topics completed: {d.CompletedGrammar.Count}\nIELTS Reading sets: {readingAttempts}\nIELTS Listening sets: {listeningAttempts}\nWriting drafts saved: {writingAttempts}\nSpeaking recordings: {speakingAttempts}\nExperience: {d.Xp} XP";
+        AchievementText.Text = $"Words in library: {_vocabularyCards.Count}\nMap tiles opened: {d.Tiles}\nGrammar topics completed: {d.CompletedGrammar.Count}\nIELTS Reading sets: {readingAttempts}\nIELTS Listening sets: {listeningAttempts}\nWriting feedback attempts: {writingAttempts}\nSpeaking practice attempts: {speakingAttempts}\nExperience: {d.Xp} XP";
         if (_mapReady) RefreshMapProgress();
     }
 
@@ -568,6 +568,7 @@ public partial class MainWindow : Window
         {
             StudyWord.Text = "No matching words";
             StudyExample.Text = "";
+            StudyExtra.Text = "";
             StudyPrompt.Text = "Choose another topic or clear the search.";
             StudyFeedback.Text = "";
             StudyAnswer.Clear();
@@ -601,6 +602,10 @@ public partial class MainWindow : Window
         var nextReview = GetNextReviewAt(card);
         StudyWord.Text = card.Word;
         StudyExample.Text = card.Example;
+        var extra = new List<string>();
+        if (card.Synonyms.Count > 0) extra.Add("SYNONYMS: " + string.Join(" · ", card.Synonyms));
+        if (card.Collocations.Count > 0) extra.Add("COLLOCATIONS: " + string.Join(" · ", card.Collocations));
+        StudyExtra.Text = string.Join("\n", extra);
         StudyPrompt.Text = nextReview is null || nextReview <= now
             ? $"{card.Category.ToUpperInvariant()} · {card.Level} · DUE FOR REVIEW"
             : $"{card.Category.ToUpperInvariant()} · {card.Level} · NEXT REVIEW {nextReview.Value.ToLocalTime():dd MMM yyyy}";
@@ -618,9 +623,9 @@ public partial class MainWindow : Window
     {
         if(_answered) { StudyFeedback.Text="Already checked. Move to the next card."; return; }
         var c=_visibleVocabularyCards[_cardIndex];
-        var progress = GetWordProgress(c);
         var answer=StudyAnswer.Text.Trim();
         if(answer.Length==0) { StudyFeedback.Text="Write the meaning first."; return; }
+        var progress = GetWordProgress(c);
         // Accept complete translation variants, not loose substrings that can reward accidental matches.
         var normalizedAnswer = NormalizeVocabularyAnswer(answer);
         var accepted = c.Meaning.Split([';', ',', '/'], StringSplitOptions.RemoveEmptyEntries)
