@@ -109,6 +109,12 @@ public sealed class AiTutorView : UserControl
     private static void StyleField(TextBox box) { box.Margin = new Thickness(0,0,0,3); box.Padding = new Thickness(12,9,12,9); box.Background = Brush("#0B1421"); box.Foreground = Brushes.White; box.BorderBrush = Brush("#40536B"); }
     private static Button MakeButton(string text, string color) => new() { Content = text, Background = Brush(color), Foreground = Brushes.White, Padding = new Thickness(16,10,16,10), Margin = new Thickness(0,0,9,0), BorderThickness = new Thickness(0), FontWeight = FontWeights.SemiBold };
 
+    public void SubmitPrompt(string prompt)
+    {
+        _question.Text = prompt;
+        _ = SendAsync(prompt, false);
+    }
+
     private void SaveSettings()
     {
         _settings.Endpoint = _endpoint.Text.Trim();
