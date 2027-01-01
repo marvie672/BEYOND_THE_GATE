@@ -137,7 +137,7 @@ public sealed class AiTutorView : UserControl
         _settings.Endpoint = _endpoint.Text.Trim();
         _settings.Model = _model.Text.Trim();
         _settings.ApiKey = _key.Password.Trim();
-        if (!TryValidateEndpoint(_settings.Endpoint, out _))
+        if (!AiEndpointValidator.TryValidate(_settings.Endpoint, out _))
         {
             _status.Text = "Enter a valid HTTPS endpoint without credentials or a fragment.";
             return false;
@@ -160,23 +160,12 @@ public sealed class AiTutorView : UserControl
         }
     }
 
-    internal static bool TryValidateEndpoint(string value, out Uri endpoint)
-    {
-        endpoint = null!;
-        return Uri.TryCreate(value, UriKind.Absolute, out var candidate)
-            && candidate.Scheme == Uri.UriSchemeHttps
-            && !string.IsNullOrWhiteSpace(candidate.Host)
-            && string.IsNullOrEmpty(candidate.UserInfo)
-            && string.IsNullOrEmpty(candidate.Fragment)
-            && (endpoint = candidate) is not null;
-    }
-
     private bool _isSending;
 
     private async Task SendAsync(string prompt, bool connectionTest)
     {
         if (_isSending) { _status.Text = "Please wait for the current AI response."; return; }
-        if (!TryValidateEndpoint(_settings.Endpoint, out var endpoint))
+        if (!AiEndpointValidator.TryValidate(_settings.Endpoint, out var endpoint))
         { _status.Text = "A valid HTTPS endpoint without credentials or a fragment is required."; return; }
         if (string.IsNullOrWhiteSpace(_settings.Model)) { _status.Text = "A model name is required."; return; }
         if (string.IsNullOrWhiteSpace(_settings.ApiKey)) { _status.Text = "Save your API key first."; return; }
@@ -198,12 +187,24 @@ public sealed class AiTutorView : UserControl
             using var request = new HttpRequestMessage(HttpMethod.Post, endpoint);
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _settings.ApiKey);
             request.Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json");
-            using var response = await _http.SendAsync(request);
+            using var response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead);
             if (response.Content.Headers.ContentLength is long contentLength && contentLength > 1_048_576)
                 throw new InvalidOperationException("The AI provider response is larger than the 1 MB safety limit.");
-            var json = await response.Content.ReadAsStringAsync();
-            if (json.Length > 1_048_576)
-                throw new InvalidOperationException("The AI provider response is larger than the 1 MB safety limit.");
+
+            await using var responseStream = await response.Content.ReadAsStreamAsync();
+            using var responseBuffer = new MemoryStream();
+            var buffer = new byte[16 * 1024];
+            var totalBytes = 0;
+            while (true)
+            {
+                var bytesRead = await responseStream.ReadAsync(buffer.AsMemory());
+                if (bytesRead == 0) break;
+                totalBytes += bytesRead;
+                if (totalBytes > 1_048_576)
+                    throw new InvalidOperationException("The AI provider response is larger than the 1 MB safety limit.");
+                responseBuffer.Write(buffer, 0, bytesRead);
+            }
+            var json = Encoding.UTF8.GetString(responseBuffer.ToArray());
             if (!response.IsSuccessStatusCode) throw new InvalidOperationException($"API returned {(int)response.StatusCode}: {TrimError(json)}");
 
             using var doc = JsonDocument.Parse(json);
@@ -226,4 +227,24 @@ public sealed class AiTutorView : UserControl
     }
 
     private static string TrimError(string json) => json.Length > 500 ? json[..500] : json;
+}
+
+
+public static class AiEndpointValidator
+{
+    public static bool TryValidate(string? value, out Uri endpoint)
+    {
+        endpoint = null!;
+        if (!Uri.TryCreate(value, UriKind.Absolute, out var candidate))
+            return false;
+
+        if (candidate.Scheme != Uri.UriSchemeHttps
+            || string.IsNullOrWhiteSpace(candidate.Host)
+            || !string.IsNullOrEmpty(candidate.UserInfo)
+            || !string.IsNullOrEmpty(candidate.Fragment))
+            return false;
+
+        endpoint = candidate;
+        return true;
+    }
 }
