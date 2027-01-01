@@ -237,7 +237,7 @@
         <TextBlock x:Name="StudyExtra" Foreground="#A9BCD1" FontSize="11" TextWrapping="Wrap" Margin="0,10,0,0" LineHeight="17"/>
         <TextBox x:Name="StudyAnswer" Style="{StaticResource Field}" Margin="0,26,0,12" Height="54" FontSize="15"/>
         <TextBlock x:Name="StudyFeedback" Foreground="#8CE0BA" TextWrapping="Wrap" Margin="0,0,0,12"/>
-        <WrapPanel><Button Content="Check answer" Click="CheckAnswer_Click" Background="#347FC4" Margin="0,0,9,0"/><Button Content="Next word  →" Click="NextCard_Click"/></WrapPanel>
+        <WrapPanel><Button Content="Check answer" Click="CheckAnswer_Click" Background="#347FC4" Margin="0,0,9,8"/><Button Content="Next word  →" Click="NextCard_Click" Margin="0,0,9,8"/><Button Content="Explore with AI  ↗" Click="VocabularyAi_Click" Margin="0,0,0,8"/></WrapPanel>
        </StackPanel>
        <Border Grid.Row="2" Background="{StaticResource TealGradient}" CornerRadius="12" Padding="14"><TextBlock Text="ACTIVE RECALL  ·  SPACED REPETITION  ·  LONG-TERM MEMORY" FontSize="9" FontWeight="Bold" Foreground="#A9C6E5"/></Border>
       </Grid>
