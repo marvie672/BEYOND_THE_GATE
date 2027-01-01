@@ -22,6 +22,7 @@ public partial class MainWindow : Window
     private GeometryGroup _landGeometry = new() { FillRule = FillRule.Nonzero };
     private bool _mapReady;
     private int _renderedTileCount;
+    private AiTutorView? _aiTutorView;
     private readonly List<(string Id, string Title, string Description)> _topics =
     [
         ("present-simple","Present Simple","Habits, routines and general facts."),
@@ -36,6 +37,8 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         _store.Load();
+        if (!string.IsNullOrWhiteSpace(_store.RecoveryNotice))
+            MessageBox.Show(_store.RecoveryNotice, "BEYOND THE GATE · Progress recovery", MessageBoxButton.OK, MessageBoxImage.Warning);
         GrammarList.ItemsSource = _topics.Select(t => new GrammarRow {
             Id=t.Id, Title=t.Title, Description=t.Description,
             ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Review / retake" : "Start assessment"
@@ -233,7 +236,7 @@ public partial class MainWindow : Window
 
     private void ShowPage(UIElement page,string title,string subtitle)
     {
-        foreach(var p in new UIElement[]{MapPage,StudyPage,GrammarPage,PracticePage,AchievementsPage}) p.Visibility=Visibility.Collapsed;
+        foreach(var p in new UIElement[]{MapPage,StudyPage,GrammarPage,PracticePage,AchievementsPage,AiTutorPage}) p.Visibility=Visibility.Collapsed;
         page.Visibility=Visibility.Visible; HeaderTitle.Text=title; HeaderSubtitle.Text=subtitle;
         var navButtons = new[] { MapNav, VocabularyNav, GrammarNav, PracticeNav, AchievementsNav };
         foreach (var button in navButtons)
@@ -246,7 +249,8 @@ public partial class MainWindow : Window
             page == StudyPage ? VocabularyNav :
             page == GrammarPage ? GrammarNav :
             page == PracticePage ? PracticeNav :
-            page == AchievementsPage ? AchievementsNav : null;
+            page == AchievementsPage ? AchievementsNav :
+            page == AiTutorPage ? AiTutorNav : null;
         if (active is not null)
         {
             active.Background = new SolidColorBrush(Color.FromRgb(25,45,66));
@@ -263,9 +267,26 @@ public partial class MainWindow : Window
 
     private void AiTutor_Click(object sender, RoutedEventArgs e)
     {
-        var tutor = new AiTutorWindow { Owner = this };
-        tutor.ShowDialog();
+        _aiTutorView ??= new AiTutorView();
+        AiTutorHost.Content = _aiTutorView;
+        ShowPage(AiTutorPage, "AI Learning Coach", "A tutor embedded in your learning workspace.");
     }
+
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ChangedButton != MouseButton.Left) return;
+        if (e.ClickCount == 2)
+        {
+            WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+            return;
+        }
+        try { DragMove(); } catch (InvalidOperationException) { }
+    }
+
+    private void WindowMinimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+    private void WindowMaximize_Click(object sender, RoutedEventArgs e) =>
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+    private void WindowClose_Click(object sender, RoutedEventArgs e) => Close();
 
     private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
     {
