@@ -1,0 +1,110 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+
+namespace BeyondTheGate;
+
+public sealed class GrammarQuizWindow : Window
+{
+    private sealed record Question(string Prompt, string[] Options, int Correct, string Explanation);
+    private readonly Question[] _questions;
+    private readonly TextBlock _progress = new();
+    private readonly TextBlock _prompt = new();
+    private readonly TextBlock _feedback = new();
+    private readonly StackPanel _answers = new();
+    private int _index;
+    private int _score;
+    private bool _answered;
+
+    public bool Passed { get; private set; }
+
+    public GrammarQuizWindow(string topicId, string title)
+    {
+        Title = "BEYOND THE GATE · Grammar assessment";
+        Width = 680; Height = 520; MinWidth = 600; MinHeight = 460;
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        Background = new SolidColorBrush(Color.FromRgb(8, 13, 20));
+        Foreground = Brushes.White;
+        _questions = BuildQuestions(topicId);
+        var root = new StackPanel { Margin = new Thickness(30) };
+        root.Children.Add(new TextBlock { Text = "GRAMMAR PATH  /  KNOWLEDGE CHECK", Foreground = new SolidColorBrush(Color.FromRgb(128,183,255)), FontSize = 11, FontWeight = FontWeights.Bold });
+        root.Children.Add(new TextBlock { Text = title, FontSize = 27, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0,12,0,8) });
+        _progress.FontSize = 12; _progress.Foreground = new SolidColorBrush(Color.FromRgb(137,157,181)); _progress.Margin = new Thickness(0,0,0,25); root.Children.Add(_progress);
+        _prompt.FontSize = 19; _prompt.TextWrapping = TextWrapping.Wrap; _prompt.Margin = new Thickness(0,0,0,22); root.Children.Add(_prompt);
+        root.Children.Add(_answers);
+        _feedback.TextWrapping = TextWrapping.Wrap; _feedback.Margin = new Thickness(0,18,0,12); _feedback.Foreground = new SolidColorBrush(Color.FromRgb(160,198,235)); root.Children.Add(_feedback);
+        Content = root;
+        ShowQuestion();
+    }
+
+    private void ShowQuestion()
+    {
+        _answered = false; _feedback.Text = "";
+        var q = _questions[_index];
+        _progress.Text = $"QUESTION {_index + 1} OF {_questions.Length}   ·   SCORE {_score}";
+        _prompt.Text = q.Prompt;
+        _answers.Children.Clear();
+        for (int i = 0; i < q.Options.Length; i++)
+        {
+            int choice = i;
+            var button = new Button { Content = q.Options[i], Tag = i, HorizontalContentAlignment = HorizontalAlignment.Left, Padding = new Thickness(16,13,16,13), Margin = new Thickness(0,0,0,9), Background = new SolidColorBrush(Color.FromRgb(22,39,57)), Foreground = Brushes.White, BorderThickness = new Thickness(0), FontSize = 14 };
+            button.Click += (_, _) => Answer(choice);
+            _answers.Children.Add(button);
+        }
+    }
+
+    private void Answer(int choice)
+    {
+        if (_answered) return;
+        _answered = true;
+        var q = _questions[_index];
+        bool correct = choice == q.Correct;
+        if (correct) _score++;
+        _feedback.Text = (correct ? "Correct. " : "Not quite. ") + q.Explanation;
+        foreach (Button b in _answers.Children) b.IsEnabled = false;
+        var next = new Button { Content = _index == _questions.Length - 1 ? "Finish assessment" : "Next question  →", Padding = new Thickness(16,12,16,12), Background = new SolidColorBrush(Color.FromRgb(55,125,205)), Foreground = Brushes.White, BorderThickness = new Thickness(0), Margin = new Thickness(0,8,0,0) };
+        next.Click += (_, _) =>
+        {
+            if (_index < _questions.Length - 1) { _index++; ShowQuestion(); return; }
+            Passed = _score >= 3;
+            MessageBox.Show(this, $"Result: {_score}/{_questions.Length}\n" + (Passed ? "Assessment passed. +20 XP and +5 map tiles." : "You need at least 3 correct answers. Review the topic and try again."), "Assessment result", MessageBoxButton.OK, Passed ? MessageBoxImage.Information : MessageBoxImage.Warning);
+            DialogResult = Passed;
+        };
+        _answers.Children.Add(next);
+    }
+
+    private static Question[] BuildQuestions(string id) => id switch
+    {
+        "present-simple" => [
+            new("She ___ to school every weekday.", ["go", "goes", "is go"], 1, "With he, she or it, Present Simple normally takes -s or -es."),
+            new("Which sentence describes a general fact?", ["Water boils at 100°C at sea level.", "Water is boiling yesterday.", "Water boil now."], 0, "Present Simple is used for general truths."),
+            new("They ___ not work on Sundays.", ["does", "do", "are"], 1, "Use do with I, you, we and they.")
+        ],
+        "past-simple" => [
+            new("We ___ the museum last Saturday.", ["visit", "visited", "have visit"], 1, "A finished action at a definite past time uses Past Simple."),
+            new("Choose the correct negative form.", ["I didn't went.", "I don't went.", "I didn't go."], 2, "After didn't, use the base form of the verb."),
+            new("What is the past form of 'buy'?", ["buyed", "bought", "buy"], 1, "'Buy' is an irregular verb: bought.")
+        ],
+        "articles" => [
+            new("I saw ___ interesting documentary yesterday.", ["a", "an", "the"], 1, "Use an before a vowel sound."),
+            new("___ sun is a star.", ["A", "An", "The"], 2, "The is used for unique things in this context."),
+            new("She wants to become ___ engineer.", ["a", "an", "the"], 1, "Engineer begins with a vowel sound.")
+        ],
+        "subject-verb" => [
+            new("The list of items ___ on the desk.", ["are", "is", "were"], 1, "The subject is 'list', which is singular."),
+            new("Neither of the answers ___ correct.", ["are", "is", "be"], 1, "Neither is normally treated as singular in formal English."),
+            new("The students ___ ready.", ["is", "was", "are"], 2, "Students is plural, so use are.")
+        ],
+        "present-perfect" => [
+            new("I ___ lived here for five years.", ["have", "has", "did"], 0, "Use have with I, you, we and they."),
+            new("She has ___ finished her homework.", ["yet", "already", "ever"], 1, "Already is natural in affirmative sentences."),
+            new("Which time expression commonly goes with Present Perfect?", ["yesterday", "last year", "since 2020"], 2, "Since introduces the starting point of a period continuing to now.")
+        ],
+        "passive" => [
+            new("The emails ___ every morning.", ["send", "are sent", "are sending"], 1, "Present Simple passive uses am/is/are + past participle."),
+            new("The bridge was ___ in 1998.", ["build", "building", "built"], 2, "Was is followed by the past participle in the passive."),
+            new("Choose the passive sentence.", ["Someone cleaned the room.", "The room was cleaned.", "Someone is cleaning the room."], 1, "The subject receives the action: was + cleaned.")
+        ],
+        _ => []
+    };
+}
