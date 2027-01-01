@@ -360,7 +360,7 @@ public partial class MainWindow : Window
         quiz.ShowDialog();
         if (!quiz.Passed) return;
         _store.Data.CompletedGrammar.Add(id);_store.Data.Xp+=20;_store.Data.Tiles+=5;_store.Save();
-        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Completed ✓":"Complete topic"}).ToList();
+        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Completed ✓":"Start assessment"}).ToList();
         RefreshStats();
     }
 }
