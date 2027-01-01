@@ -316,7 +316,11 @@ public partial class MainWindow : Window
         GrammarStat.Text=d.CompletedGrammar.Count.ToString();
         StreakText.Text=$"{d.Words.Count} WORDS · {d.Tiles} TILES";
         NextGoal.Text=$"{10-(d.Tiles%10)} more learning actions to your next map milestone.";
-        AchievementText.Text=$"Words in library: {d.Words.Count}\\nMap tiles opened: {d.Tiles}\\nGrammar topics completed: {d.CompletedGrammar.Count}\\nExperience: {d.Xp} XP";
+        var readingAttempts = d.SkillProgress.TryGetValue("Reading", out var reading) ? reading.Attempts : 0;
+        var listeningAttempts = d.SkillProgress.TryGetValue("Listening", out var listening) ? listening.Attempts : 0;
+        var writingAttempts = d.IeltsDrafts.TryGetValue("WritingTask2", out var draft) && !string.IsNullOrWhiteSpace(draft) ? 1 : 0;
+        var speakingAttempts = d.IeltsDrafts.TryGetValue("LastSpeakingRecording", out var recording) && !string.IsNullOrWhiteSpace(recording) ? 1 : 0;
+        AchievementText.Text = $"Words in library: {d.Words.Count}\nMap tiles opened: {d.Tiles}\nGrammar topics completed: {d.CompletedGrammar.Count}\nIELTS Reading sets: {readingAttempts}\nIELTS Listening sets: {listeningAttempts}\nWriting drafts saved: {writingAttempts}\nSpeaking recordings: {speakingAttempts}\nExperience: {d.Xp} XP";
         if (_mapReady) RefreshMapProgress();
     }
 
