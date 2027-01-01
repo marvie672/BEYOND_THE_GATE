@@ -48,6 +48,8 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private bool _readingSubmitted;
     private bool _listeningSubmitted;
     private string? _lastRecordingPath;
+    private readonly object _recordingGate = new();
+    private ManualResetEventSlim? _recordingStoppedSignal;
     private DateTime? _readingStartedAt;
     private DateTime? _listeningStartedAt;
 
@@ -676,30 +678,49 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             _lastRecordingPath = Path.Combine(folder, "Speaking-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".wav");
             _waveIn = new WaveInEvent { DeviceNumber = 0, WaveFormat = new WaveFormat(44100, 1) };
             _waveWriter = new WaveFileWriter(_lastRecordingPath, _waveIn.WaveFormat);
-            _waveIn.DataAvailable += (_, args) => _waveWriter?.Write(args.Buffer, 0, args.BytesRecorded);
+            _recordingStoppedSignal?.Dispose();
+            _recordingStoppedSignal = new ManualResetEventSlim(false);
+            _waveIn.DataAvailable += (_, args) =>
+            {
+                lock (_recordingGate)
+                    _waveWriter?.Write(args.Buffer, 0, args.BytesRecorded);
+            };
             _waveIn.RecordingStopped += (_, args) =>
             {
-                _waveWriter?.Dispose();
-                _waveWriter = null;
-                _waveIn?.Dispose();
-                _waveIn = null;
-                Dispatcher.Invoke(() =>
+                lock (_recordingGate)
                 {
-                    _recordTimer.Stop();
-                    _speakingStatus.Text = args.Exception is null
-                        ? $"Recording saved locally: {Path.GetFileName(_lastRecordingPath)}"
-                        : "Recording stopped: " + args.Exception.Message;
-                    _store.Data.IeltsDrafts["LastSpeakingRecording"] = _lastRecordingPath ?? "";
-                    if (args.Exception is null)
+                    _waveWriter?.Dispose();
+                    _waveWriter = null;
+                }
+                var recorder = Interlocked.Exchange(ref _waveIn, null);
+                recorder?.Dispose();
+                _recordingStoppedSignal?.Set();
+
+                var recordingPath = _lastRecordingPath;
+                var error = args.Exception;
+                if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished) return;
+                try
+                {
+                    Dispatcher.BeginInvoke(new Action(() =>
                     {
-                        var duration = Math.Clamp(120 - _recordSeconds, 0, 120);
-                        SaveAttempt("Speaking", "Part 2 recording", 0, 0, duration);
-                    }
-                    else _store.Save();
-                });
+                        _recordTimer.Stop();
+                        _speakingStatus.Text = error is null
+                            ? $"Recording saved locally: {Path.GetFileName(recordingPath)}"
+                            : "Recording stopped: " + error.Message;
+                        if (error is null)
+                        {
+                            var duration = Math.Clamp(120 - _recordSeconds, 0, 120);
+                            SaveAttempt("Speaking", "Part 2 recording", 0, 0, duration);
+                        }
+                        else _store.Save();
+                    }));
+                }
+                catch (InvalidOperationException) { }
             };
             _recordSeconds = 120;
             _recordTimerText.Text = "Recording limit: 02:00";
+            _store.Data.IeltsDrafts["LastSpeakingRecording"] = _lastRecordingPath;
+            _store.Save();
             _waveIn.StartRecording();
             _recordTimer.Start();
             _speakingStatus.Text = "Recording your answer. Speak naturally and stop when you finish.";
@@ -748,10 +769,21 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         _prepTimer.Stop();
         _recordTimer.Stop();
         try { _speech?.SpeakAsyncCancelAll(); _speech?.Dispose(); } catch { }
-        try { if (_waveIn is not null) _waveIn.StopRecording(); } catch { }
-        try { _waveWriter?.Dispose(); } catch { }
-        try { _waveIn?.Dispose(); } catch { }
+
+        var recorder = _waveIn;
+        if (recorder is not null)
+        {
+            try
+            {
+                recorder.StopRecording();
+                // RecordingStopped finalizes the WAV header and releases the device.
+                // Its callback never blocks on the UI dispatcher, so waiting here is safe.
+                _recordingStoppedSignal?.Wait(TimeSpan.FromSeconds(3));
+            }
+            catch { }
+        }
         _playback.Close();
-        // Let WaveInEvent raise RecordingStopped so its final buffered samples are flushed to the WAV file.
+        _recordingStoppedSignal?.Dispose();
+        _recordingStoppedSignal = null;
     }
 }
