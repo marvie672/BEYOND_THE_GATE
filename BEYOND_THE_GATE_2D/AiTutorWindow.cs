@@ -44,7 +44,7 @@ public sealed class AiSettingsStore
     }
 }
 
-public sealed class AiTutorWindow : Window
+public sealed class AiTutorView : UserControl
 {
     private readonly AiSettingsStore _settings = new();
     private readonly TextBox _endpoint = new();
@@ -57,16 +57,13 @@ public sealed class AiTutorWindow : Window
 
     public AiTutorWindow()
     {
-        Title = "BEYOND THE GATE · AI Learning Coach";
-        Width = 900; Height = 760; MinWidth = 720; MinHeight = 620;
-        WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = new SolidColorBrush(Color.FromRgb(16, 26, 42));
         Foreground = new SolidColorBrush(Color.FromRgb(241, 238, 231));
         _settings.Load();
         _endpoint.Text = _settings.Endpoint;
         _model.Text = _settings.Model;
         _key.Password = _settings.ApiKey;
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("BeyondTheGate-AI/0.9");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("BeyondTheGate-AI/1.0");
 
         var root = new StackPanel { Margin = new Thickness(28) };
         root.Children.Add(new TextBlock { Text = "AI LEARNING COACH  /  PERSONAL TUTOR", Foreground = Brush("#91A8FF"), FontWeight = FontWeights.Bold, FontSize = 11 });
