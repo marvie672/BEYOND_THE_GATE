@@ -68,16 +68,61 @@ try
     var expectedHash = expectedHashText.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)[0];
     if (expectedHash.Length != 64 || !expectedHash.All(Uri.IsHexDigit)) throw new InvalidDataException("Invalid SHA-256 manifest.");
     Log("Downloading update package.");
-    await using (var stream = await http.GetStreamAsync(packageUrl))
-    await using (var file = File.Create(zip)) await stream.CopyToAsync(file);
+    using (var packageResponse = await http.GetAsync(packageUrl, HttpCompletionOption.ResponseHeadersRead))
+    {
+        packageResponse.EnsureSuccessStatusCode();
+        const long maxPackageBytes = 512L * 1024 * 1024;
+        if (packageResponse.Content.Headers.ContentLength is long packageLength && packageLength > maxPackageBytes)
+            throw new InvalidDataException("Update package exceeds the 512 MB download limit.");
+
+        await using var stream = await packageResponse.Content.ReadAsStreamAsync();
+        await using var file = File.Create(zip);
+        var buffer = new byte[128 * 1024];
+        long downloaded = 0;
+        while (true)
+        {
+            var bytesRead = await stream.ReadAsync(buffer.AsMemory());
+            if (bytesRead == 0) break;
+            downloaded += bytesRead;
+            if (downloaded > maxPackageBytes)
+                throw new InvalidDataException("Update package exceeded the 512 MB download limit.");
+            await file.WriteAsync(buffer.AsMemory(0, bytesRead));
+        }
+    }
+
     await using (var file = File.OpenRead(zip))
     {
         var actual = Convert.ToHexString(await SHA256.HashDataAsync(file));
         if (!actual.Equals(expectedHash, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Update package SHA-256 mismatch. Installation cancelled.");
     }
 
-    try { using var app = Process.GetProcessById(processId); await app.WaitForExitAsync(); } catch (ArgumentException) { }
     Log("Package checksum verified.");
+    using (var archive = ZipFile.OpenRead(zip))
+    {
+        if (archive.Entries.Count == 0 || archive.Entries.Count > 2000)
+            throw new InvalidDataException("Update archive has an invalid number of entries.");
+
+        long totalUncompressedBytes = 0;
+        foreach (var entry in archive.Entries)
+        {
+            var normalizedName = entry.FullName.Replace('\\', '/');
+            var segments = normalizedName.Split('/');
+            if (normalizedName.StartsWith("/", StringComparison.Ordinal)
+                || normalizedName.Contains(':')
+                || segments.Any(segment => segment == ".."))
+                throw new InvalidDataException("Update archive contains an unsafe entry path.");
+
+            var unixFileType = (entry.ExternalAttributes >> 16) & 0xF000;
+            if (unixFileType == 0xA000)
+                throw new InvalidDataException("Symbolic links are not allowed in update archives.");
+
+            totalUncompressedBytes += entry.Length;
+            if (totalUncompressedBytes > 1024L * 1024 * 1024)
+                throw new InvalidDataException("Update archive exceeds the 1 GB extracted-size limit.");
+        }
+    }
+
+    try { using var app = Process.GetProcessById(processId); await app.WaitForExitAsync(); } catch (ArgumentException) { }
     var stage = Path.Combine(work, "staged");
     Directory.CreateDirectory(stage);
     ZipFile.ExtractToDirectory(zip, stage, overwriteFiles: false);
