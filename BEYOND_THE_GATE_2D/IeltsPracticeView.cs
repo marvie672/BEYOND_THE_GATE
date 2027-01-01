@@ -947,7 +947,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         _store.Data.IeltsDrafts["SpeakingTranscript"] = transcript;
         _store.Save();
         var currentTask = _speakingPromptText.Text;
-        var prompt = $"Review this IELTS Speaking {_speakingPartSelector.SelectedItem} response as a language-learning coach. Do not assign an official IELTS band score. Evaluate relevance, organisation, fluency indicators visible in the wording, vocabulary range, and grammatical accuracy. Identify specific examples from the transcript and suggest more natural alternatives. Explain that pronunciation cannot be reliably assessed from a text transcript. Give one short follow-up speaking task.\n\nPrompt:\n{currentTask}\n\nTranscript:\n" + transcript;
+        var prompt = IeltsFeedbackPromptBuilder.BuildSpeakingPrompt(_speakingPartSelector.SelectedItem?.ToString(), currentTask, transcript);
         AiFeedbackRequested?.Invoke(prompt);
     }
 
