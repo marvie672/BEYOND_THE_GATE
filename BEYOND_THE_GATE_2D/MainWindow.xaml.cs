@@ -137,9 +137,9 @@ public partial class MainWindow : Window
             var shape = new System.Windows.Shapes.Path
             {
                 Data = country.Geometry,
-                Fill = new SolidColorBrush(Color.FromRgb(31,61,76)),
-                Stroke = new SolidColorBrush(Color.FromRgb(91,139,158)),
-                StrokeThickness = .85,
+                Fill = new SolidColorBrush(Color.FromRgb(45,67,78)),
+                Stroke = new SolidColorBrush(Color.FromRgb(105,130,143)),
+                StrokeThickness = .65,
                 Tag = country.Name,
                 ToolTip = $"{country.Name} · {country.Code}"
             };
@@ -157,17 +157,24 @@ public partial class MainWindow : Window
         var revealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
         foreach (var pt in _mapTiles.Take(revealed))
         {
-            var rect = new Rectangle
+            // Soft editorial glow rather than a visible checkerboard of tiles.
+            var halo = new Ellipse
             {
-                Width = 7.0, Height = 7.0, RadiusX = 1.8, RadiusY = 1.8,
-                Fill = new SolidColorBrush(Color.FromRgb(119,196,255)),
-                Opacity = .98,
+                Width = 24, Height = 16,
+                Fill = new SolidColorBrush(Color.FromArgb(72, 100, 151, 255)),
                 IsHitTestVisible = false
             };
-            Canvas.SetLeft(rect, pt.X); Canvas.SetTop(rect, pt.Y); WorldCanvas.Children.Add(rect);
+            Canvas.SetLeft(halo, pt.X - 6); Canvas.SetTop(halo, pt.Y - 4);
+            WorldCanvas.Children.Add(halo);
+            var point = new Ellipse
+            {
+                Width = 5.5, Height = 5.5,
+                Fill = new SolidColorBrush(Color.FromRgb(159, 191, 255)),
+                IsHitTestVisible = false
+            };
+            Canvas.SetLeft(point, pt.X + .75); Canvas.SetTop(point, pt.Y + .75);
+            WorldCanvas.Children.Add(point);
         }
-        for (int x=0;x<=900;x+=45) WorldCanvas.Children.Add(new Line { X1=x,Y1=0,X2=x,Y2=440,Stroke=new SolidColorBrush(Color.FromArgb(13,180,200,220)),StrokeThickness=1,IsHitTestVisible=false });
-        for (int y=0;y<=440;y+=44) WorldCanvas.Children.Add(new Line { X1=0,Y1=y,X2=900,Y2=y,Stroke=new SolidColorBrush(Color.FromArgb(13,180,200,220)),StrokeThickness=1,IsHitTestVisible=false });
         MapPercent.Text = $"{(_mapTiles.Count==0?0:100.0*revealed/Math.Max(_mapTiles.Count, 1)):0.00}%";
     }
 
