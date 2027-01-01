@@ -244,10 +244,43 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         var root = new StackPanel { Margin = new Thickness(14) };
         var task = PanelCard();
         var taskStack = new StackPanel { Margin = new Thickness(22) };
-        taskStack.Children.Add(Eyebrow("IELTS ACADEMIC · WRITING TASK 2"));
-        taskStack.Children.Add(Heading("Develop a clear argument", 27));
-        taskStack.Children.Add(Body("Some people believe that cities should invest more in public parks and green spaces than in new roads. To what extent do you agree or disagree?", 16, "#E4EDF8"));
-        taskStack.Children.Add(Body("Write at least 250 words. Aim to present a clear position, develop relevant ideas and support them with examples.", 11, "#9DB0C6"));
+        taskStack.Children.Add(Eyebrow("IELTS ACADEMIC · WRITING"));
+
+        taskStack.Children.Add(Heading("Build a clear, organised response", 27));
+        _writingTaskSelector.Items.Add("Task 1 · Academic report");
+        _writingTaskSelector.Items.Add("Task 2 · Essay");
+        _writingTaskSelector.SelectedIndex = 1;
+        _writingTaskSelector.Foreground = Brush("#F0F5FC");
+        _writingTaskSelector.Background = Brush("#0B1421");
+        _writingTaskSelector.BorderBrush = Brush("#314862");
+        _writingTaskSelector.Padding = new Thickness(10, 8, 10, 8);
+        _writingTaskSelector.Margin = new Thickness(0, 3, 0, 12);
+        taskStack.Children.Add(_writingTaskSelector);
+
+        _writingPrompt.Text = "Some people believe that cities should invest more in public parks and green spaces than in new roads. To what extent do you agree or disagree?";
+        _writingPrompt.Foreground = Brush("#E4EDF8");
+        _writingPrompt.FontSize = 16;
+        _writingPrompt.TextWrapping = TextWrapping.Wrap;
+        _writingPrompt.Margin = new Thickness(0, 0, 0, 10);
+        taskStack.Children.Add(_writingPrompt);
+
+        _writingInstructions.Text = "Write at least 250 words. Present a clear position, develop relevant ideas and support them with examples.";
+        _writingInstructions.Foreground = Brush("#9DB0C6");
+        _writingInstructions.FontSize = 11;
+        _writingInstructions.TextWrapping = TextWrapping.Wrap;
+        _writingInstructions.Margin = new Thickness(0, 0, 0, 10);
+        taskStack.Children.Add(_writingInstructions);
+
+        _writingDataPanel.Background = Brush("#14243A");
+        _writingDataPanel.BorderBrush = Brush("#314862");
+        _writingDataPanel.BorderThickness = new Thickness(1);
+        _writingDataPanel.CornerRadius = new CornerRadius(10);
+        _writingDataPanel.Padding = new Thickness(12);
+        _writingDataPanel.Margin = new Thickness(0, 0, 0, 10);
+        _writingDataPanel.Child = BuildTaskOneDataTable();
+        _writingDataPanel.Visibility = Visibility.Collapsed;
+        taskStack.Children.Add(_writingDataPanel);
+
         var timerRow = new WrapPanel { Margin = new Thickness(0, 12, 0, 12) };
         _writingTimerText.FontSize = 16;
         _writingTimerText.Foreground = Brush("#A9CEFF");
@@ -258,9 +291,15 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         start.Click += (_, _) => { if (_writingTimer.IsEnabled) _writingTimer.Stop(); else _writingTimer.Start(); };
         timerRow.Children.Add(start);
         var reset = ActionButton("Reset", "#253A53");
-        reset.Click += (_, _) => { _writingTimer.Stop(); _writingRemaining = TimeSpan.FromMinutes(40); UpdateWritingTimerText(); };
+        reset.Click += (_, _) =>
+        {
+            _writingTimer.Stop();
+            _writingRemaining = TimeSpan.FromMinutes(_writingTaskSelector.SelectedIndex == 0 ? 20 : 40);
+            UpdateWritingTimerText();
+        };
         timerRow.Children.Add(reset);
         taskStack.Children.Add(timerRow);
+
         _writingText.AcceptsReturn = true;
         _writingText.TextWrapping = TextWrapping.Wrap;
         _writingText.MinHeight = 320;
@@ -272,6 +311,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         _writingText.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
         _writingText.TextChanged += (_, _) => UpdateWritingWordCount();
         taskStack.Children.Add(_writingText);
+
         var footer = new DockPanel { Margin = new Thickness(0, 12, 0, 0) };
         _writingWordCount.Foreground = Brush("#9DB0C6");
         _writingWordCount.VerticalAlignment = VerticalAlignment.Center;
@@ -287,10 +327,85 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         buttons.Children.Add(feedback);
         footer.Children.Add(buttons);
         taskStack.Children.Add(footer);
+        _writingTaskSelector.SelectionChanged += WritingTaskSelector_Changed;
         task.Child = taskStack;
         root.Children.Add(task);
         root.Children.Add(Body("AI feedback is a learning aid, not an official IELTS score or examiner assessment.", 10, "#8298B2"));
+        UpdateWritingWordCount();
+        UpdateWritingTimerText();
         return new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = root };
+    }
+
+    private UIElement BuildTaskOneDataTable()
+    {
+        var values = new[,]
+        {
+            { "COUNTRY", "2005", "2010", "2015", "2020" },
+            { "Country A", "35%", "48%", "67%", "86%" },
+            { "Country B", "20%", "35%", "59%", "78%" },
+            { "Country C", "10%", "22%", "44%", "65%" }
+        };
+        var grid = new Grid();
+        for (var row = 0; row < values.GetLength(0); row++)
+            grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) });
+        for (var column = 1; column < values.GetLength(1); column++)
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        for (var row = 0; row < values.GetLength(0); row++)
+        for (var column = 0; column < values.GetLength(1); column++)
+        {
+            var cell = new Border
+            {
+                Background = Brush(row == 0 ? "#203B5A" : row % 2 == 0 ? "#14243A" : "#182D46"),
+                BorderBrush = Brush("#314862"),
+                BorderThickness = new Thickness(.5),
+                Padding = new Thickness(9, 8, 9, 8)
+            };
+            cell.Child = new TextBlock
+            {
+                Text = values[row, column],
+                Foreground = Brush(row == 0 ? "#BBD9FF" : "#E4EDF8"),
+                FontWeight = row == 0 || column == 0 ? FontWeights.SemiBold : FontWeights.Normal,
+                FontSize = 11,
+                HorizontalAlignment = column == 0 ? HorizontalAlignment.Left : HorizontalAlignment.Center
+            };
+            Grid.SetRow(cell, row);
+            Grid.SetColumn(cell, column);
+            grid.Children.Add(cell);
+        }
+
+        return new StackPanel
+        {
+            Children =
+            {
+                Eyebrow("DATA · HOUSEHOLDS WITH INTERNET ACCESS"),
+                Body("Percentage of households with internet access in three countries, 2005–2020.", 11, "#A9BCD1"),
+                grid
+            }
+        };
+    }
+
+    private void WritingTaskSelector_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_writingText is null || _writingTaskSelector.SelectedIndex < 0) return;
+        _store.Data.IeltsDrafts[_activeWritingDraftKey] = _writingText.Text;
+
+        var isTaskOne = _writingTaskSelector.SelectedIndex == 0;
+        _activeWritingDraftKey = isTaskOne ? "WritingTask1" : "WritingTask2";
+        _writingPrompt.Text = isTaskOne
+            ? "The table shows the percentage of households with internet access in three countries between 2005 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+            : "Some people believe that cities should invest more in public parks and green spaces than in new roads. To what extent do you agree or disagree?";
+        _writingInstructions.Text = isTaskOne
+            ? "Write at least 150 words. Summarise the main trends and make relevant comparisons. Do not explain causes that are not shown in the data."
+            : "Write at least 250 words. Present a clear position, develop relevant ideas and support them with examples.";
+        _writingDataPanel.Visibility = isTaskOne ? Visibility.Visible : Visibility.Collapsed;
+        _writingText.Text = _store.Data.IeltsDrafts.TryGetValue(_activeWritingDraftKey, out var draft) ? draft : "";
+        _writingTimer.Stop();
+        _writingRemaining = TimeSpan.FromMinutes(isTaskOne ? 20 : 40);
+        UpdateWritingTimerText();
+        UpdateWritingWordCount();
+        _store.Save();
     }
 
     private UIElement BuildSpeakingTab()
