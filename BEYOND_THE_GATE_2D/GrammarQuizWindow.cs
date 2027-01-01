@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Controls.Primitives;
 
 namespace BeyondTheGate;
 
@@ -47,10 +48,27 @@ public sealed class GrammarQuizWindow : Window
         for (int i = 0; i < q.Options.Length; i++)
         {
             int choice = i;
-            var button = new Button { Content = q.Options[i], Tag = i, HorizontalContentAlignment = HorizontalAlignment.Left, Padding = new Thickness(16,13,16,13), Margin = new Thickness(0,0,0,9), Background = new SolidColorBrush(Color.FromRgb(22,39,57)), Foreground = Brushes.White, BorderThickness = new Thickness(0), FontSize = 14 };
+            var button = new Button { Content = q.Options[i], Tag = i, HorizontalContentAlignment = HorizontalAlignment.Left, Padding = new Thickness(16,13,16,13), Margin = new Thickness(0,0,0,9), Background = new SolidColorBrush(Color.FromRgb(22,39,57)), Foreground = Brushes.White, BorderBrush = new SolidColorBrush(Color.FromRgb(53,76,103)), BorderThickness = new Thickness(1), FontSize = 14, Template = BuildAnswerTemplate() };
             button.Click += (_, _) => Answer(choice);
             _answers.Children.Add(button);
         }
+    }
+
+    private static ControlTemplate BuildAnswerTemplate()
+    {
+        var border = new FrameworkElementFactory(typeof(Border));
+        border.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Background") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        border.SetBinding(Border.BorderBrushProperty, new System.Windows.Data.Binding("BorderBrush") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        border.SetBinding(Border.BorderThicknessProperty, new System.Windows.Data.Binding("BorderThickness") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        border.SetValue(Border.CornerRadiusProperty, new CornerRadius(9));
+        var content = new FrameworkElementFactory(typeof(ContentPresenter));
+        content.SetBinding(ContentPresenter.ContentProperty, new System.Windows.Data.Binding("Content") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        content.SetBinding(ContentPresenter.ContentTemplateProperty, new System.Windows.Data.Binding("ContentTemplate") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        content.SetBinding(ContentPresenter.RecognizesAccessKeyProperty, new System.Windows.Data.Binding("RecognizesAccessKey") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        content.SetValue(ContentPresenter.MarginProperty, new Thickness(16, 13, 16, 13));
+        content.SetBinding(ContentPresenter.TextElement.ForegroundProperty, new System.Windows.Data.Binding("Foreground") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        border.AppendChild(content);
+        return new ControlTemplate(typeof(Button)) { VisualTree = border };
     }
 
     private void Answer(int choice)
