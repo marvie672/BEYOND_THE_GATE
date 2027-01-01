@@ -485,7 +485,7 @@ public partial class MainWindow : Window
     private static string NormalizeVocabularyAnswer(string value)
     {
         var cleaned = string.Join(" ", value.Trim().ToLowerInvariant().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-        return cleaned.Trim(' ', '.', ',', ';', ':', '!', '?', '—', '-', '(', ')', '[', ']', '"', '\\'');
+        return cleaned.Trim(' ', '.', ',', ';', ':', '!', '?', '—', '-', '(', ')', '[', ']', '"');
     }
     private void CheckAnswer_Click(object s,RoutedEventArgs e)
     {
