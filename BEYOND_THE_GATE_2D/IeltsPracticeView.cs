@@ -26,8 +26,13 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private readonly StackPanel _readingReview = new();
     private readonly TextBlock _listeningResult = new();
     private readonly StackPanel _listeningReview = new();
+    private readonly ComboBox _writingTaskSelector = new();
+    private readonly TextBlock _writingPrompt = new();
+    private readonly TextBlock _writingInstructions = new();
+    private readonly Border _writingDataPanel = new();
     private readonly TextBox _writingText = new();
     private readonly TextBlock _writingWordCount = new();
+    private string _activeWritingDraftKey = "WritingTask2";
     private readonly TextBlock _writingTimerText = new();
     private readonly TextBlock _listeningStatus = new();
     private readonly TextBlock _speakingStatus = new();
