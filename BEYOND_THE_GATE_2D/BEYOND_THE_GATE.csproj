@@ -14,5 +14,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.0" />
+    <PackageReference Include="System.Speech" Version="9.0.23" />
+    <PackageReference Include="NAudio" Version="3.4.0" />
   </ItemGroup>
 </Project>
