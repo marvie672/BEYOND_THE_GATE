@@ -155,27 +155,45 @@ public partial class MainWindow : Window
             if (_landGeometry.FillContains(point)) _mapTiles.Add(new Point(x, y));
         }
         var revealed = Math.Min(_store.Data.Tiles, _mapTiles.Count);
-        foreach (var pt in _mapTiles.Take(revealed))
+        // Spread earned discoveries across the atlas instead of filling the first
+        // latitude rows (which made early progress appear only around Greenland).
+        // Each discovery paints a visible cartographic region, not a tiny dot.
+        if (revealed == 1)
         {
-            // Soft editorial glow rather than a visible checkerboard of tiles.
-            var halo = new Ellipse
+            DrawDiscoveryPatch(_mapTiles[_mapTiles.Count / 2]);
+        }
+        else if (revealed > 1)
+        {
+            for (int i = 0; i < revealed; i++)
             {
-                Width = 24, Height = 16,
-                Fill = new SolidColorBrush(Color.FromArgb(72, 100, 151, 255)),
-                IsHitTestVisible = false
-            };
-            Canvas.SetLeft(halo, pt.X - 6); Canvas.SetTop(halo, pt.Y - 4);
-            WorldCanvas.Children.Add(halo);
-            var point = new Ellipse
-            {
-                Width = 5.5, Height = 5.5,
-                Fill = new SolidColorBrush(Color.FromRgb(159, 191, 255)),
-                IsHitTestVisible = false
-            };
-            Canvas.SetLeft(point, pt.X + .75); Canvas.SetTop(point, pt.Y + .75);
-            WorldCanvas.Children.Add(point);
+                int index = (int)Math.Round(i * (_mapTiles.Count - 1.0) / (revealed - 1.0));
+                DrawDiscoveryPatch(_mapTiles[index]);
+            }
         }
         MapPercent.Text = $"{(_mapTiles.Count==0?0:100.0*revealed/Math.Max(_mapTiles.Count, 1)):0.00}%";
+    }
+
+
+    private void DrawDiscoveryPatch(Point pt)
+    {
+        var halo = new Ellipse
+        {
+            Width = 34, Height = 26,
+            Fill = new SolidColorBrush(Color.FromArgb(75, 66, 107, 255)),
+            IsHitTestVisible = false
+        };
+        Canvas.SetLeft(halo, pt.X - 12); Canvas.SetTop(halo, pt.Y - 9);
+        WorldCanvas.Children.Add(halo);
+        var patch = new Ellipse
+        {
+            Width = 21, Height = 15,
+            Fill = new SolidColorBrush(Color.FromArgb(225, 66, 107, 255)),
+            Stroke = new SolidColorBrush(Color.FromRgb(177, 199, 255)),
+            StrokeThickness = .8,
+            IsHitTestVisible = false
+        };
+        Canvas.SetLeft(patch, pt.X - 5); Canvas.SetTop(patch, pt.Y - 3);
+        WorldCanvas.Children.Add(patch);
     }
 
     private void Country_Click(object sender, MouseButtonEventArgs e)
@@ -363,13 +381,13 @@ public partial class MainWindow : Window
     private void GrammarComplete_Click(object s,RoutedEventArgs e)
     {
         if(s is not Button b || b.Tag is not string id)return;
-        if(_store.Data.CompletedGrammar.Contains(id)) { MessageBox.Show("This topic is already completed."); return; }
+
         var topic=_topics.First(t=>t.Id==id);
         var quiz = new GrammarQuizWindow(topic.Id, topic.Title) { Owner = this };
         quiz.ShowDialog();
         if (!quiz.Passed) return;
-        _store.Data.CompletedGrammar.Add(id);_store.Data.Xp+=20;_store.Data.Tiles+=5;_store.Save();
-        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Completed ✓":"Start assessment"}).ToList();
+        bool firstCompletion = _store.Data.CompletedGrammar.Add(id);\n        if (firstCompletion) { _store.Data.Xp+=20; _store.Data.Tiles+=5; }\n        _store.Save();
+        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Review / retake":"Start assessment"}).ToList();
         RefreshStats();
     }
 }
