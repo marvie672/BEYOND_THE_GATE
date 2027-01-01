@@ -45,6 +45,8 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private int _prepSeconds = 60;
     private int _recordSeconds = 120;
     private int _listeningPlays;
+    private bool _readingSubmitted;
+    private bool _listeningSubmitted;
     private string? _lastRecordingPath;
     private DateTime? _readingStartedAt;
     private DateTime? _listeningStartedAt;
@@ -168,10 +170,14 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         qStack.Children.Add(new Border { Height = 1, Background = Brush("#2B405A"), Margin = new Thickness(0, 12, 0, 12) });
         for (var i = 0; i < ReadingQuestions.Length; i++)
             qStack.Children.Add(BuildQuestion(i, ReadingQuestions[i], _readingControls));
+        var readingActions = new WrapPanel { Margin = new Thickness(0, 14, 0, 8) };
         var submit = ActionButton("Submit Reading answers", "#347FC4");
-        submit.Margin = new Thickness(0, 14, 0, 8);
         submit.Click += SubmitReading;
-        qStack.Children.Add(submit);
+        var retry = ActionButton("Try again", "#253A53");
+        retry.Click += (_, _) => ResetQuestionSet(_readingControls, _readingReview, _readingResult, "Reading");
+        readingActions.Children.Add(submit);
+        readingActions.Children.Add(retry);
+        qStack.Children.Add(readingActions);
         _readingResult.Foreground = Brush("#9FD8C1");
         _readingResult.FontSize = 13;
         _readingResult.TextWrapping = TextWrapping.Wrap;
@@ -198,8 +204,11 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         play.Click += PlayListeningAudio;
         var submit = ActionButton("Submit answers", "#285E59");
         submit.Click += SubmitListening;
+        var retry = ActionButton("Try again", "#253A53");
+        retry.Click += (_, _) => ResetListeningSet();
         actions.Children.Add(play);
         actions.Children.Add(submit);
+        actions.Children.Add(retry);
         heroStack.Children.Add(actions);
         _listeningStatus.Text = "You can play the audio up to two times. The transcript stays hidden until you submit.";
         _listeningStatus.Foreground = Brush("#A9BCD1");
@@ -431,8 +440,11 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
 
     private void SubmitReading(object sender, RoutedEventArgs e)
     {
+        if (_readingSubmitted) return;
         var score = GradeQuestions(_readingControls);
         if (score < 0) { _readingResult.Text = "Please answer every question before submitting."; return; }
+        _readingSubmitted = true;
+        SetQuestionsEnabled(_readingControls, false);
         ShowReview(_readingControls, _readingReview);
         _readingResult.Text = $"Reading result: {score}/{_readingControls.Count}. Review the evidence under each question.";
         SaveAttempt("Reading", "Green roofs mini practice", score, _readingControls.Count,
@@ -441,9 +453,12 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
 
     private void SubmitListening(object sender, RoutedEventArgs e)
     {
+        if (_listeningSubmitted) return;
         if (_listeningPlays == 0) { _listeningResult.Text = "Play the audio before submitting your answers."; return; }
         var score = GradeQuestions(_listeningControls);
         if (score < 0) { _listeningResult.Text = "Please answer every question before submitting."; return; }
+        _listeningSubmitted = true;
+        SetQuestionsEnabled(_listeningControls, false);
         ShowReview(_listeningControls, _listeningReview);
         _listeningStatus.Text = "Transcript unlocked. Replay is disabled after two plays.";
         _listeningReview.Children.Insert(0, Body("TRANSCRIPT: " + ListeningScript, 11, "#9DB0C6"));
@@ -452,10 +467,46 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             (int)(DateTime.UtcNow - (_listeningStartedAt ?? DateTime.UtcNow)).TotalSeconds);
     }
 
+    private static void SetQuestionsEnabled(List<QuestionGroup> questions, bool enabled)
+    {
+        foreach (var group in questions)
+            foreach (var choice in group.Choices)
+                choice.IsEnabled = enabled;
+    }
+
+    private void ResetQuestionSet(List<QuestionGroup> questions, StackPanel review, TextBlock result, string skill)
+    {
+        SetQuestionsEnabled(questions, true);
+        foreach (var group in questions)
+            foreach (var choice in group.Choices)
+                choice.IsChecked = false;
+        review.Children.Clear();
+        result.Text = "";
+        if (skill.Equals("Reading", StringComparison.OrdinalIgnoreCase))
+        {
+            _readingSubmitted = false;
+            _readingStartedAt = null;
+        }
+    }
+
+    private void ResetListeningSet()
+    {
+        ResetQuestionSet(_listeningControls, _listeningReview, _listeningResult, "Listening");
+        _listeningSubmitted = false;
+        _listeningStartedAt = null;
+        _listeningPlays = 0;
+        _speech?.SpeakAsyncCancelAll();
+        _listeningStatus.Text = "Listening practice reset. You can play the synthetic audio up to two times.";
+    }
+
     private static int GradeQuestions(List<QuestionGroup> questions)
     {
         if (questions.Any(q => q.Choices.All(choice => !choice.IsChecked.GetValueOrDefault()))) return -1;
-        return questions.Count(q => q.Choices[q.Choices.ToList().FindIndex(choice => choice.IsChecked == true)].Tag is int selected && selected == q.Question.Correct);
+        return questions.Count(q =>
+        {
+            var selectedIndex = Array.FindIndex(q.Choices, choice => choice.IsChecked == true);
+            return selectedIndex >= 0 && q.Choices[selectedIndex].Tag is int selected && selected == q.Question.Correct;
+        });
     }
 
     private void ShowReview(List<QuestionGroup> questions, StackPanel target)
