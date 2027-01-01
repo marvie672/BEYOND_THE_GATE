@@ -14,6 +14,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Assets\BTG.ico" />
+    <Content Include="Content\Vocabulary\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.0" />
