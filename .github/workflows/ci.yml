@@ -44,6 +44,37 @@ jobs:
           Compress-Archive -Path artifacts/publish/* -DestinationPath artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip
           $hash = (Get-FileHash artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
           Set-Content -Path artifacts/BeyondTheGate-0.9.9-preview-win-x64.sha256 -Value $hash -NoNewline
+      - name: Validate preview package
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          $archive = "artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip"
+          $manifest = "artifacts/BeyondTheGate-0.9.9-preview-win-x64.sha256"
+          if (-not (Test-Path $archive -PathType Leaf)) { throw "Preview ZIP was not created." }
+          if (-not (Test-Path $manifest -PathType Leaf)) { throw "Preview SHA-256 manifest was not created." }
+
+          $actualHash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expectedHash = (Get-Content $manifest -Raw).Trim()
+          if ($actualHash -ne $expectedHash) { throw "Preview ZIP checksum does not match its SHA-256 manifest." }
+
+          $verifyDir = Join-Path $env:RUNNER_TEMP "btg-preview-verify"
+          if (Test-Path $verifyDir) { Remove-Item $verifyDir -Recurse -Force }
+          Expand-Archive -Path $archive -DestinationPath $verifyDir
+
+          foreach ($requiredFile in @("BeyondTheGate.exe", "BeyondTheGate.Updater.exe")) {
+            if (-not (Test-Path (Join-Path $verifyDir $requiredFile) -PathType Leaf)) {
+              throw "Preview ZIP is missing required root file: $requiredFile"
+            }
+          }
+
+          $vocabularyDir = Join-Path $verifyDir "Content/Vocabulary"
+          $packs = @(Get-ChildItem $vocabularyDir -Filter "*.json" -File -ErrorAction Stop)
+          if ($packs.Count -lt 9) { throw "Preview ZIP contains only $($packs.Count) vocabulary packs; expected at least 9." }
+
+          $app = Get-Item (Join-Path $verifyDir "BeyondTheGate.exe")
+          if ($app.Length -lt 1MB) { throw "Preview application executable is unexpectedly small." }
+          Write-Host "Preview ZIP verified. App: $($app.Length) bytes; vocabulary packs: $($packs.Count); SHA-256: $actualHash"
+
       - name: Remove stale preview artifacts
         if: github.event_name == 'pull_request'
         shell: pwsh
