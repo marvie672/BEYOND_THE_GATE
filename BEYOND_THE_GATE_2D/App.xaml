@@ -3,11 +3,11 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  StartupUri="MainWindow.xaml">
  <Application.Resources>
-  <SolidColorBrush x:Key="Bg" Color="#101319"/>
-  <SolidColorBrush x:Key="Panel" Color="#191E27"/>
-  <SolidColorBrush x:Key="Panel2" Color="#222936"/>
-  <SolidColorBrush x:Key="Muted" Color="#929BAB"/>
-  <SolidColorBrush x:Key="Blue" Color="#5597FF"/>
+  <SolidColorBrush x:Key="Bg" Color="#070B12"/>
+  <SolidColorBrush x:Key="Panel" Color="#111A27"/>
+  <SolidColorBrush x:Key="Panel2" Color="#172538"/>
+  <SolidColorBrush x:Key="Muted" Color="#91A2B8"/>
+  <SolidColorBrush x:Key="Blue" Color="#8CC5FF"/>
   <Style TargetType="Button">
    <Setter Property="Background" Value="#2B3545"/><Setter Property="Foreground" Value="#F3F6FC"/>
    <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="13,9"/>
