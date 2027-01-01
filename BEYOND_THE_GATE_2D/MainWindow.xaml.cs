@@ -223,10 +223,7 @@ public partial class MainWindow : Window
         GrammarStat.Text=d.CompletedGrammar.Count.ToString();
         StreakText.Text=$"{d.Words.Count} WORDS · {d.Tiles} TILES";
         NextGoal.Text=$"{10-(d.Tiles%10)} more learning actions to your next map milestone.";
-        AchievementText.Text=$"Words in library: {d.Words.Count}
-Map tiles opened: {d.Tiles}
-Grammar topics completed: {d.CompletedGrammar.Count}
-Experience: {d.Xp} XP";
+        AchievementText.Text=$"Words in library: {d.Words.Count}\\nMap tiles opened: {d.Tiles}\\nGrammar topics completed: {d.CompletedGrammar.Count}\\nExperience: {d.Xp} XP";
         if (_mapReady) DrawMap();
     }
 
@@ -283,8 +280,7 @@ Experience: {d.Xp} XP";
             if (latest <= current)
             {
                 HeaderSubtitle.Text = "You are using the latest version.";
-                MessageBox.Show($"BEYOND THE GATE is up to date.
-Installed: {current}", "Updates", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show($"BEYOND THE GATE is up to date.\\nInstalled: {current}", "Updates", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             string? packageUrl = null, hashUrl = null, updaterUrl = null;
