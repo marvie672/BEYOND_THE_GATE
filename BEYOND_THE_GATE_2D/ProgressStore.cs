@@ -9,9 +9,14 @@ namespace BeyondTheGate;
 /// </summary>
 public sealed class ProgressStore
 {
-    private readonly string _path = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "BeyondTheGate", "progress.json");
+    private readonly string _path;
+
+    public ProgressStore(string? storagePath = null)
+    {
+        _path = storagePath ?? Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "BeyondTheGate", "progress.json");
+    }
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
