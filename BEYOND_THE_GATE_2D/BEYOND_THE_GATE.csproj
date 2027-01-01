@@ -6,9 +6,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BeyondTheGate</AssemblyName>
-    <Version>0.9.0</Version>
-    <FileVersion>0.9.0.0</FileVersion>
-    <InformationalVersion>0.9.0</InformationalVersion>
+    <Version>0.9.1</Version>
+    <FileVersion>0.9.1.0</FileVersion>
+    <InformationalVersion>0.9.1</InformationalVersion>
     <RootNamespace>BeyondTheGate</RootNamespace>
   </PropertyGroup>
   <ItemGroup>\n    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.0" />\n  </ItemGroup>\n</Project>
