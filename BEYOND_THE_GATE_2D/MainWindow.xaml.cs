@@ -37,7 +37,7 @@ public partial class MainWindow : Window
         _store.Load();
         GrammarList.ItemsSource = _topics.Select(t => new GrammarRow {
             Id=t.Id, Title=t.Title, Description=t.Description,
-            ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Completed ✓" : "Complete topic"
+            ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Completed ✓" : "Start assessment"
         }).ToList();
         Loaded += async (_, _) => await LoadWorldMapAsync();
         RefreshStats();
