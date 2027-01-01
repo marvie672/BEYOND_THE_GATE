@@ -24,3 +24,7 @@ jobs:
         run: dotnet restore BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj
       - name: Build updater
         run: dotnet build BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj --configuration Release --no-restore
+      - name: Restore tests
+        run: dotnet restore BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj
+      - name: Run tests
+        run: dotnet test BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj --configuration Release --no-restore
