@@ -31,3 +31,24 @@ jobs:
         run: dotnet restore BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj
       - name: Run tests
         run: dotnet test BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj --configuration Release --no-restore
+      - name: Publish preview package
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          dotnet publish BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/publish
+          if ($LASTEXITCODE -ne 0) { throw "Application publish failed." }
+          dotnet publish BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/updater
+          if ($LASTEXITCODE -ne 0) { throw "Updater publish failed." }
+          Copy-Item artifacts/updater/BeyondTheGate.Updater.exe artifacts/publish/BeyondTheGate.Updater.exe
+          Compress-Archive -Path artifacts/publish/* -DestinationPath artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip
+          $hash = (Get-FileHash artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path artifacts/BeyondTheGate-0.9.9-preview-win-x64.sha256 -Value $hash -NoNewline
+      - name: Upload preview package
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: BEYOND-THE-GATE-0.9.9-preview-win-x64
+          path: |
+            artifacts/BeyondTheGate-0.9.9-preview-win-x64.zip
+            artifacts/BeyondTheGate-0.9.9-preview-win-x64.sha256
+          retention-days: 14
