@@ -103,6 +103,45 @@ jobs:
           $hash = (Get-FileHash artifacts/BeyondTheGate-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
           Set-Content -Path artifacts/BeyondTheGate-win-x64.sha256 -Value $hash -NoNewline
 
+      - name: Validate packaged release
+        shell: pwsh
+        run: |
+          $required = @(
+            "BeyondTheGate.exe",
+            "BeyondTheGate.Updater.exe"
+          )
+          foreach ($file in $required) {
+            if (-not (Test-Path (Join-Path "artifacts/publish" $file) -PathType Leaf)) {
+              throw "Release package is missing required root file: $file"
+            }
+          }
+
+          $archive = "artifacts/BeyondTheGate-win-x64.zip"
+          if (-not (Test-Path $archive -PathType Leaf)) {
+            throw "Release ZIP was not created."
+          }
+
+          $verifyDir = Join-Path $env:RUNNER_TEMP "btg-release-verify"
+          if (Test-Path $verifyDir) { Remove-Item $verifyDir -Recurse -Force }
+          Expand-Archive -Path $archive -DestinationPath $verifyDir
+          foreach ($file in $required) {
+            if (-not (Test-Path (Join-Path $verifyDir $file) -PathType Leaf)) {
+              throw "Release ZIP is missing required root file: $file"
+            }
+          }
+
+          $actualHash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          $manifestHash = (Get-Content "artifacts/BeyondTheGate-win-x64.sha256" -Raw).Trim()
+          if ($actualHash -ne $manifestHash) {
+            throw "Release ZIP checksum does not match its SHA-256 manifest."
+          }
+
+          $app = Get-Item "artifacts/publish/BeyondTheGate.exe"
+          if ($app.Length -lt 1MB) {
+            throw "Published application executable is unexpectedly small."
+          }
+          Write-Host "Release package validated. App size: $($app.Length) bytes; SHA-256: $actualHash"
+
       - name: Create latest release metadata
         shell: pwsh
         env:
