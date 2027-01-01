@@ -53,6 +53,7 @@ public partial class MainWindow : Window
         mapTransforms.Children.Add(_mapScale);
         mapTransforms.Children.Add(_mapTranslate);
         WorldCanvas.RenderTransform = mapTransforms;
+        WorldCanvas.RenderTransformOrigin = new Point(.5, .5);
         _store.Load();
         _vocabularyCards = _vocabularyCatalog.Load(_store.Data.Words).ToList();
         PopulateVocabularyFilters();
