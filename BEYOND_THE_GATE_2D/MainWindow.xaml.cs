@@ -381,9 +381,9 @@ public partial class MainWindow : Window
         NextGoal.Text=$"{10-(d.Tiles%10)} more learning actions to your next map milestone.";
         var readingAttempts = d.SkillProgress.TryGetValue("Reading", out var reading) ? reading.Attempts : 0;
         var listeningAttempts = d.SkillProgress.TryGetValue("Listening", out var listening) ? listening.Attempts : 0;
-        var writingAttempts = d.SkillProgress.TryGetValue("Writing", out var writing) ? writing.Attempts : 0;
+        var writingDrafts = new[] { "WritingTask1", "WritingTask2" }.Count(key => d.IeltsDrafts.TryGetValue(key, out var draft) && !string.IsNullOrWhiteSpace(draft));
         var speakingAttempts = d.SkillProgress.TryGetValue("Speaking", out var speaking) ? speaking.Attempts : 0;
-        AchievementText.Text = $"Words in library: {_vocabularyCards.Count}\nMap tiles opened: {d.Tiles}\nGrammar topics completed: {d.CompletedGrammar.Count}\nIELTS Reading sets: {readingAttempts}\nIELTS Listening sets: {listeningAttempts}\nWriting feedback attempts: {writingAttempts}\nSpeaking practice attempts: {speakingAttempts}\nExperience: {d.Xp} XP";
+        AchievementText.Text = $"Words in library: {_vocabularyCards.Count}\nMap tiles opened: {d.Tiles}\nGrammar topics completed: {d.CompletedGrammar.Count}\nIELTS Reading sets: {readingAttempts}\nIELTS Listening sets: {listeningAttempts}\nWriting drafts saved: {writingDrafts}\nSpeaking practice attempts: {speakingAttempts}\nExperience: {d.Xp} XP";
         if (_mapReady) RefreshMapProgress();
     }
 
