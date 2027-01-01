@@ -1,0 +1,26 @@
+name: Build and verify
+on:
+  push:
+    branches: ["main", "feature/**"]
+  pull_request:
+    branches: ["main"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Restore app
+        run: dotnet restore BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj
+      - name: Build app
+        run: dotnet build BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj --configuration Release --no-restore
+      - name: Restore updater
+        run: dotnet restore BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj
+      - name: Build updater
+        run: dotnet build BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj --configuration Release --no-restore
