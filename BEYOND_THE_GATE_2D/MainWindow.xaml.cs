@@ -223,7 +223,10 @@ public partial class MainWindow : Window
         GrammarStat.Text=d.CompletedGrammar.Count.ToString();
         StreakText.Text=$"{d.Words.Count} WORDS · {d.Tiles} TILES";
         NextGoal.Text=$"{10-(d.Tiles%10)} more learning actions to your next map milestone.";
-        AchievementText.Text=$"Words in library: {d.Words.Count}\nMap tiles opened: {d.Tiles}\nGrammar topics completed: {d.CompletedGrammar.Count}\nExperience: {d.Xp} XP";
+        AchievementText.Text=$"Words in library: {d.Words.Count}
+Map tiles opened: {d.Tiles}
+Grammar topics completed: {d.CompletedGrammar.Count}
+Experience: {d.Xp} XP";
         if (_mapReady) DrawMap();
     }
 
@@ -257,7 +260,13 @@ public partial class MainWindow : Window
     private void Achievements_Click(object s,RoutedEventArgs e)=>ShowPage(AchievementsPage,"Achievements","Your learning milestones, measured over time.");
 
 
-    private void AiTutor_Click(object sender, RoutedEventArgs e)\n    {\n        var tutor = new AiTutorWindow { Owner = this };\n        tutor.ShowDialog();\n    }\n\n    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    private void AiTutor_Click(object sender, RoutedEventArgs e)
+    {
+        var tutor = new AiTutorWindow { Owner = this };
+        tutor.ShowDialog();
+    }
+
+    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
     {
         try
         {
@@ -274,7 +283,8 @@ public partial class MainWindow : Window
             if (latest <= current)
             {
                 HeaderSubtitle.Text = "You are using the latest version.";
-                MessageBox.Show($"BEYOND THE GATE is up to date.\nInstalled: {current}", "Updates", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show($"BEYOND THE GATE is up to date.
+Installed: {current}", "Updates", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             string? packageUrl = null, hashUrl = null, updaterUrl = null;
@@ -288,7 +298,12 @@ public partial class MainWindow : Window
             if (packageUrl is null || hashUrl is null || updaterUrl is null)
                 throw new InvalidDataException("The release is missing the Windows package, SHA-256 file, or updater executable.");
             var notes = root.TryGetProperty("body", out var body) ? body.GetString() : "";
-            if (MessageBox.Show($"New version available: {latest}\nInstalled version: {current}\n\n{notes}\n\nInstall the update now?", "BEYOND THE GATE update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
+            if (MessageBox.Show($"New version available: {latest}
+Installed version: {current}
+
+{notes}
+
+Install the update now?", "BEYOND THE GATE update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
             // Bootstrap the updater outside the installation folder. This also repairs older
             // installations that predate the bundled updater, without requiring manual reinstall.
             var updaterDir = System.IO.Path.Combine(
@@ -315,7 +330,9 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             HeaderSubtitle.Text = "Update check failed.";
-            MessageBox.Show("Could not check or install updates.\n\n" + ex.Message, "Update error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show("Could not check or install updates.
+
+" + ex.Message, "Update error", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -353,13 +370,17 @@ public partial class MainWindow : Window
             c.ReviewIntervalDays = c.ReviewIntervalDays switch { 0 => 1, 1 => 3, 3 => 7, 7 => 14, _ => Math.Min(30, c.ReviewIntervalDays * 2) };
             c.NextReviewAt = DateTime.UtcNow.AddDays(c.ReviewIntervalDays);
             _store.Data.Xp+=5; _store.Data.Tiles+=1;
-            StudyFeedback.Text=$"Correct! +5 XP · +1 map tile\nNext review in {c.ReviewIntervalDays} day(s).\n{c.Word} — {c.Meaning}";
+            StudyFeedback.Text=$"Correct! +5 XP · +1 map tile
+Next review in {c.ReviewIntervalDays} day(s).
+{c.Word} — {c.Meaning}";
         }
         else
         {
             c.ReviewIntervalDays = 0;
             c.NextReviewAt = DateTime.UtcNow.AddDays(1);
-            StudyFeedback.Text=$"Not quite. Meaning: {c.Meaning}\nThis word returns to review tomorrow.\nExample: {c.Example}";
+            StudyFeedback.Text=$"Not quite. Meaning: {c.Meaning}
+This word returns to review tomorrow.
+Example: {c.Example}";
         }
         _answered=true; _store.Save(); RefreshStats();
     }
