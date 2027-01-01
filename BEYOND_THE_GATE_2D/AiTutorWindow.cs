@@ -176,7 +176,7 @@ public sealed class AiTutorView : UserControl
         });
         body.Children.Add(new TextBlock
         {
-            Text = $"Destination: {endpoint.AbsoluteUri}\\nModel: {_settings.Model}\\nConnection: HTTPS",
+            Text = $"Destination: {endpoint.AbsoluteUri}{Environment.NewLine}Model: {_settings.Model}{Environment.NewLine}Temperature: 0.35{Environment.NewLine}Connection: HTTPS",
             Foreground = Brush("#A9BCD1"),
             FontSize = 11,
             TextWrapping = TextWrapping.Wrap,
