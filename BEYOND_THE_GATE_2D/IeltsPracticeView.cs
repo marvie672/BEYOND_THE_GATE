@@ -33,6 +33,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private readonly TextBox _writingText = new();
     private readonly TextBlock _writingWordCount = new();
     private string _activeWritingDraftKey = "WritingTask2";
+    private int _writingWordTarget = 250;
     private readonly TextBlock _writingTimerText = new();
     private readonly TextBlock _listeningStatus = new();
     private readonly TextBlock _speakingStatus = new();
@@ -393,6 +394,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
 
         var isTaskOne = _writingTaskSelector.SelectedIndex == 0;
         _activeWritingDraftKey = isTaskOne ? "WritingTask1" : "WritingTask2";
+        _writingWordTarget = isTaskOne ? 150 : 250;
         _writingPrompt.Text = isTaskOne
             ? "The table shows the percentage of households with internet access in three countries between 2005 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
             : "Some people believe that cities should invest more in public parks and green spaces than in new roads. To what extent do you agree or disagree?";
@@ -771,7 +773,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private void UpdateWritingWordCount()
     {
         var words = _writingText.Text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
-        _writingWordCount.Text = $"{words} words · target 250+";
+        _writingWordCount.Text = $"{words} words · target {_writingWordTarget}+";
     }
 
     private void UpdateWritingTimerText() =>
@@ -789,9 +791,9 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
 
     private void SaveWritingDraft(object sender, RoutedEventArgs e)
     {
-        _store.Data.IeltsDrafts["WritingTask2"] = _writingText.Text;
+        _store.Data.IeltsDrafts[_activeWritingDraftKey] = _writingText.Text;
         _store.Save();
-        _writingResult("Writing draft saved locally.");
+        _writingResult($"{_activeWritingDraftKey.Replace("Writing", "Writing ")} draft saved locally.");
     }
 
     private void _writingResult(string message)
@@ -806,11 +808,13 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             _writingResult("Write your essay before requesting feedback.");
             return;
         }
-        _store.Data.IeltsDrafts["WritingTask2"] = _writingText.Text;
+        _store.Data.IeltsDrafts[_activeWritingDraftKey] = _writingText.Text;
         _store.Save();
-        SaveAttempt("Writing", "Task 2 essay feedback request", 0, 0, 0);
-        var prompt = "Please review this IELTS Academic Writing Task 2 practice essay. Do not assign an official IELTS band score. Give a clear learning-focused review under the four public assessment areas: Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Identify the three most important improvements, quote short phrases from my essay, explain why they need work, and show improved examples without rewriting the entire essay. End with one focused practice task.\n\nTask: " +
-            "Some people believe that cities should invest more in public parks and green spaces than in new roads. To what extent do you agree or disagree?\n\nMy essay:\n" + _writingText.Text;
+        var isTaskOne = _activeWritingDraftKey == "WritingTask1";
+        var taskName = isTaskOne ? "Task 1 report" : "Task 2 essay";
+        var criterion = isTaskOne ? "Task Achievement" : "Task Response";
+        SaveAttempt("Writing", $"{taskName} feedback request", 0, 0, 0);
+        var prompt = $"Review this IELTS Academic Writing {taskName}. Do not assign an official IELTS band score. Give a learning-focused review under these four assessment areas: {criterion}, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Identify the three most important improvements, quote short phrases from my response, explain why they need work, and show improved examples without rewriting the entire response. End with one focused practice task.\n\nTask:\n{_writingPrompt.Text}\n\nMy response:\n" + _writingText.Text;
         AiFeedbackRequested?.Invoke(prompt);
     }
 
