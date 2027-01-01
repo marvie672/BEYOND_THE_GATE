@@ -1,9 +1,13 @@
 <Window x:Class="BeyondTheGate.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
  Title="BEYOND THE GATE" Icon="Assets/BTG.ico" Width="1600" Height="1000" MinWidth="1180" MinHeight="760"
  WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen" Background="#101A2A" Foreground="#F1EEE7"
  FontFamily="Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
+ <shell:WindowChrome.WindowChrome>
+  <shell:WindowChrome CaptionHeight="40" ResizeBorderThickness="7" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </shell:WindowChrome.WindowChrome>
  <Window.Resources>
   <SolidColorBrush x:Key="Bg" Color="#080D16"/>
   <SolidColorBrush x:Key="Panel" Color="#111B2A"/>
@@ -102,9 +106,9 @@
     <TextBlock Text="  /  LEARNING ENVIRONMENT" Foreground="#61758E" FontSize="9" VerticalAlignment="Center" Margin="7,0,0,0"/>
    </StackPanel>
    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,7,0">
-    <Button Content="—" Width="42" Height="30" Padding="0" Background="Transparent" Click="WindowMinimize_Click"/>
-    <Button Content="□" Width="42" Height="30" Padding="0" Background="Transparent" Click="WindowMaximize_Click"/>
-    <Button Content="×" Width="42" Height="30" Padding="0" Background="Transparent" Click="WindowClose_Click"/>
+    <Button Content="—" Width="42" Height="30" Padding="0" Background="Transparent" Click="WindowMinimize_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+    <Button Content="□" Width="42" Height="30" Padding="0" Background="Transparent" Click="WindowMaximize_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+    <Button Content="×" Width="42" Height="30" Padding="0" Background="Transparent" Click="WindowClose_Click" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
    </StackPanel>
   </Grid>
   <Grid Grid.Row="1">
