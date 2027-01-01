@@ -2,9 +2,18 @@ name: Build and publish Windows release
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/release.yml'
     tags:
       - 'v*.*.*'
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag (for example v0.4.1)'
+        required: true
+        default: 'v0.4.1'
 
 permissions:
   contents: write
@@ -39,11 +48,11 @@ jobs:
           Set-Content -Path artifacts/BeyondTheGate-win-x64.sha256 -Value $hash -NoNewline
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: ${{ github.event_name == 'push' && 'v0.4.1' || inputs.release_tag || github.ref_name }}
           target_commitish: ${{ github.sha }}
-          name: BEYOND THE GATE ${{ github.ref_name }}
+          name: BEYOND THE GATE ${{ github.event_name == 'push' && 'v0.4.1' || inputs.release_tag || github.ref_name }}
           generate_release_notes: true
           files: |
             artifacts/BeyondTheGate-win-x64.zip
