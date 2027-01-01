@@ -20,16 +20,21 @@ public sealed class VocabularyCatalog
 
     public IReadOnlyList<WordCard> Load(
         IEnumerable<WordCard>? personalEntries = null,
-        IEnumerable<string>? additionalPackDirectories = null)
+        IEnumerable<string>? additionalPackDirectories = null,
+        bool includeBundledPackDirectories = true)
     {
         _warnings.Clear();
         var entries = new Dictionary<string, WordCard>(StringComparer.OrdinalIgnoreCase);
-        var directories = new[]
-        {
-            Path.Combine(AppContext.BaseDirectory, "Content", "Vocabulary"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "BeyondTheGate", "VocabularyPacks")
-        }.Concat(additionalPackDirectories ?? []).Distinct(StringComparer.OrdinalIgnoreCase);
+        var directories = (includeBundledPackDirectories
+            ? new[]
+            {
+                Path.Combine(AppContext.BaseDirectory, "Content", "Vocabulary"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "BeyondTheGate", "VocabularyPacks")
+            }
+            : [])
+            .Concat(additionalPackDirectories ?? [])
+            .Distinct(StringComparer.OrdinalIgnoreCase);
 
         foreach (var directory in directories)
         {
