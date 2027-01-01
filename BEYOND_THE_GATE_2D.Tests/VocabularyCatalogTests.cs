@@ -1,0 +1,108 @@
+using System.Text.Json;
+using BeyondTheGate;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace BeyondTheGate.Tests;
+
+[TestClass]
+public sealed class VocabularyCatalogTests
+{
+    private string _testDirectory = "";
+
+    [TestInitialize]
+    public void Initialize()
+    {
+        _testDirectory = Path.Combine(Path.GetTempPath(), "BTG-Vocabulary-Tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(_testDirectory);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        if (Directory.Exists(_testDirectory))
+            Directory.Delete(_testDirectory, recursive: true);
+    }
+
+    [TestMethod]
+    public void Load_CombinesPacksAndPersonalEntries_AndPersonalEntryWinsDuplicates()
+    {
+        var pack = new[]
+        {
+            new WordCard
+            {
+                Word = "allocate",
+                Meaning = "распределять",
+                Example = "The council will allocate funding.",
+                Category = "Academic Core",
+                Level = "C1",
+                Collocations = ["allocate resources"]
+            },
+            new WordCard
+            {
+                Word = "biodiversity",
+                Meaning = "биоразнообразие",
+                Example = "Biodiversity supports healthy ecosystems.",
+                Category = "Environment",
+                Level = "C1"
+            }
+        };
+        File.WriteAllText(Path.Combine(_testDirectory, "academic.json"), JsonSerializer.Serialize(pack));
+
+        var personal = new[]
+        {
+            new WordCard
+            {
+                Word = "allocate",
+                Meaning = "выделять",
+                Example = "The school will allocate more time.",
+                Category = "Personal Collection"
+            },
+            new WordCard
+            {
+                Word = "my own word",
+                Meaning = "моё слово",
+                Example = "This is my personal example.",
+                Category = "Personal Collection"
+            }
+        };
+
+        var catalog = new VocabularyCatalog();
+        var result = catalog.Load(personal, [_testDirectory]);
+
+        Assert.AreEqual(3, result.Count);
+        Assert.AreEqual("выделять", result.Single(word => word.Word == "allocate").Meaning);
+        Assert.IsTrue(result.Any(word => word.Word == "biodiversity"));
+        Assert.IsTrue(result.Any(word => word.Word == "my own word"));
+        Assert.IsTrue(result.Single(word => word.Word == "biodiversity").Collocations is not null);
+    }
+
+    [TestMethod]
+    public void Load_SkipsMalformedPackAndReportsWarning()
+    {
+        File.WriteAllText(Path.Combine(_testDirectory, "broken.json"), "{ not valid json");
+        File.WriteAllText(Path.Combine(_testDirectory, "valid.json"),
+            """[{"Word":"reliable","Meaning":"надёжный","Example":"Use a reliable source.","Category":"Academic Core"}]""");
+
+        var catalog = new VocabularyCatalog();
+        var result = catalog.Load(additionalPackDirectories: [_testDirectory]);
+
+        Assert.AreEqual(1, result.Count);
+        Assert.AreEqual("reliable", result[0].Word);
+        Assert.AreEqual(1, catalog.Warnings.Count);
+    }
+
+    [TestMethod]
+    public void GetCategories_ReturnsDistinctSortedCategories()
+    {
+        var entries = new[]
+        {
+            new WordCard { Word = "a", Meaning = "a", Category = "Technology" },
+            new WordCard { Word = "b", Meaning = "b", Category = "Education" },
+            new WordCard { Word = "c", Meaning = "c", Category = "technology" }
+        };
+
+        var categories = VocabularyCatalog.GetCategories(entries);
+
+        CollectionAssert.AreEqual(new[] { "Education", "Technology" }, categories.ToArray());
+    }
+}
