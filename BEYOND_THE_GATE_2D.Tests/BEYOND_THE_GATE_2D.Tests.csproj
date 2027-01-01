@@ -14,5 +14,9 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BEYOND_THE_GATE_2D\BEYOND_THE_GATE.csproj" />
+    <Content Include="..\BEYOND_THE_GATE_2D\Content\Vocabulary\**\*.json">
+      <Link>Content\Vocabulary\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 </Project>
