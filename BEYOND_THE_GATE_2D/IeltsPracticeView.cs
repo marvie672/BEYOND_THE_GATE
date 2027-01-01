@@ -46,8 +46,8 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private int _recordSeconds = 120;
     private int _listeningPlays;
     private string? _lastRecordingPath;
-    private readonly DateTime _readingStartedAt = DateTime.UtcNow;
-    private readonly DateTime _listeningStartedAt = DateTime.UtcNow;
+    private DateTime? _readingStartedAt;
+    private DateTime? _listeningStartedAt;
 
     private const string ReadingPassage = """
     A. Green roofs have moved from specialist architectural projects into ordinary city planning. A green roof is a building roof partly or completely covered with vegetation. Depending on its design, it can absorb rainwater, provide insulation and create habitats for insects. City planners increasingly view these roofs as one practical response to denser urban development, although their benefits depend on local conditions.
@@ -436,7 +436,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         ShowReview(_readingControls, _readingReview);
         _readingResult.Text = $"Reading result: {score}/{_readingControls.Count}. Review the evidence under each question.";
         SaveAttempt("Reading", "Green roofs mini practice", score, _readingControls.Count,
-            (int)(DateTime.UtcNow - _readingStartedAt).TotalSeconds);
+            (int)(DateTime.UtcNow - (_readingStartedAt ?? DateTime.UtcNow)).TotalSeconds);
     }
 
     private void SubmitListening(object sender, RoutedEventArgs e)
@@ -449,7 +449,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         _listeningReview.Children.Insert(0, Body("TRANSCRIPT: " + ListeningScript, 11, "#9DB0C6"));
         _listeningResult.Text = $"Listening result: {score}/{_listeningControls.Count}. Review the transcript and explanations.";
         SaveAttempt("Listening", "Campus welcome tour", score, _listeningControls.Count,
-            (int)(DateTime.UtcNow - _listeningStartedAt).TotalSeconds);
+            (int)(DateTime.UtcNow - (_listeningStartedAt ?? DateTime.UtcNow)).TotalSeconds);
     }
 
     private static int GradeQuestions(List<QuestionGroup> questions)
@@ -561,6 +561,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         if (_listeningPlays >= 2) { _listeningStatus.Text = "The two audio plays have been used. Submit your answers to view the transcript."; return; }
         try
         {
+            _listeningStartedAt ??= DateTime.UtcNow;
             _listeningPlays++;
             _listeningStatus.Text = $"Playing synthetic audio · play {_listeningPlays} of 2.";
             _speech.SpeakAsyncCancelAll();
@@ -700,5 +701,6 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         try { _waveWriter?.Dispose(); } catch { }
         try { _waveIn?.Dispose(); } catch { }
         _playback.Close();
+        // Let WaveInEvent raise RecordingStopped so its final buffered samples are flushed to the WAV file.
     }
 }
