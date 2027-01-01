@@ -71,6 +71,14 @@ jobs:
             throw "Could not verify release tag availability. GitHub returned HTTP $($response.StatusCode)."
           }
 
+      - name: Restore and run automated tests
+        shell: pwsh
+        run: |
+          dotnet restore BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj
+          if ($LASTEXITCODE -ne 0) { throw "Test restore failed." }
+          dotnet test BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj -c Release --no-restore
+          if ($LASTEXITCODE -ne 0) { throw "Automated tests failed. Release cancelled." }
+
       - name: Publish application
         shell: pwsh
         env:
