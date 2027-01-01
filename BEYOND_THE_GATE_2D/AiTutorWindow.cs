@@ -55,7 +55,7 @@ public sealed class AiTutorView : UserControl
     private readonly TextBlock _answer = new();
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(45) };
 
-    public AiTutorWindow()
+    public AiTutorView()
     {
         Background = new SolidColorBrush(Color.FromRgb(16, 26, 42));
         Foreground = new SolidColorBrush(Color.FromRgb(241, 238, 231));
