@@ -83,7 +83,7 @@ public sealed class AiTutorView : UserControl
         var save = MakeButton("Save settings", "#426BFF");
         save.Click += (_, _) => SaveSettings();
         var test = MakeButton("Test connection", "#315E5C");
-        test.Click += async (_, _) => { SaveSettings(); await SendAsync("Reply with exactly: Connection successful. Keep it brief.", true); };
+        test.Click += async (_, _) => { if (SaveSettings()) await SendAsync("Reply with exactly: Connection successful. Keep it brief.", true); };
         actions.Children.Add(save); actions.Children.Add(test); config.Children.Add(actions);
         settings.Child = config; root.Children.Add(settings);
 
@@ -115,7 +115,7 @@ public sealed class AiTutorView : UserControl
         _ = SendAsync(prompt, false);
     }
 
-    private void SaveSettings()
+    private bool SaveSettings()
     {
         _settings.Endpoint = _endpoint.Text.Trim();
         _settings.Model = _model.Text.Trim();
@@ -123,23 +123,31 @@ public sealed class AiTutorView : UserControl
         if (!Uri.TryCreate(_settings.Endpoint, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
         {
             _status.Text = "Enter a valid HTTPS endpoint.";
-            return;
+            return false;
         }
         if (_settings.Model.Length == 0 || _settings.ApiKey.Length == 0)
         {
             _status.Text = "Enter a model name and API key.";
-            return;
+            return false;
         }
         _settings.Save();
         _status.Text = "Settings saved securely for this Windows account.";
+        return true;
     }
+
+    private bool _isSending;
 
     private async Task SendAsync(string prompt, bool connectionTest)
     {
+        if (_isSending) { _status.Text = "Please wait for the current AI response."; return; }
+        if (!Uri.TryCreate(_settings.Endpoint, UriKind.Absolute, out var endpoint) || endpoint.Scheme != Uri.UriSchemeHttps)
+        { _status.Text = "A valid HTTPS endpoint is required."; return; }
+        if (string.IsNullOrWhiteSpace(_settings.Model)) { _status.Text = "A model name is required."; return; }
         if (string.IsNullOrWhiteSpace(_settings.ApiKey)) { _status.Text = "Save your API key first."; return; }
         if (string.IsNullOrWhiteSpace(prompt)) { _status.Text = "Write a question first."; return; }
         try
         {
+            _isSending = true;
             _status.Text = "AI is thinking…";
             var payload = new
             {
@@ -151,7 +159,7 @@ public sealed class AiTutorView : UserControl
                     new { role = "user", content = prompt }
                 }
             };
-            using var request = new HttpRequestMessage(HttpMethod.Post, _settings.Endpoint);
+            using var request = new HttpRequestMessage(HttpMethod.Post, endpoint);
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _settings.ApiKey);
             request.Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json");
             using var response = await _http.SendAsync(request);
@@ -163,6 +171,7 @@ public sealed class AiTutorView : UserControl
             _status.Text = connectionTest ? "Connection successful." : "Response received.";
         }
         catch (Exception ex) { _status.Text = "AI request failed: " + ex.Message; }
+        finally { _isSending = false; }
     }
 
     private static string TrimError(string json) => json.Length > 500 ? json[..500] : json;
