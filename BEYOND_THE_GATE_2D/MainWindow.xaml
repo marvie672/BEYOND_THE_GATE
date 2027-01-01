@@ -108,8 +108,9 @@
    </StackPanel>
   </Grid>
   <Grid Grid.Row="1">
+   <Grid.RowDefinitions><RowDefinition Height="*"/></Grid.RowDefinitions>
    <Grid.ColumnDefinitions><ColumnDefinition Width="258"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-  <Border Grid.Row="1" Background="#121F31" BorderBrush="#34435A" BorderThickness="0,0,1,0">
+  <Border Grid.Column="0" Background="#121F31" BorderBrush="#34435A" BorderThickness="0,0,1,0">
    <Grid Margin="21,25,19,21">
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <StackPanel>
@@ -149,7 +150,7 @@
     </Border>
    </Grid>
   </Border>
-  <Grid Grid.Row="1" Grid.Column="1" Margin="38,29,38,32">
+  <Grid Grid.Column="1" Margin="38,29,38,32">
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
    <Grid Margin="0,0,0,24">
     <StackPanel><TextBlock x:Name="HeaderTitle" Text="Discover more." FontSize="42" FontWeight="Bold" FontFamily="Georgia"/><TextBlock x:Name="HeaderSubtitle" Text="A wider world begins with what you learn today." Foreground="#91A2B8" FontSize="13" Margin="1,7,0,0"/></StackPanel>
@@ -255,5 +256,6 @@
     </Grid>
    </Grid>
   </Grid>
+ </Grid>
  </Grid>
 </Window>
