@@ -10,7 +10,7 @@ Build an English-learning companion that helps the learner understand, practise 
 
 ### Implemented in the 1.0 foundation branch
 
-- **AI Learning Coach:** an optional user-configured HTTPS Chat Completions endpoint, model name and API key. The key is protected with Windows DPAPI for the current Windows user. Requests have a timeout, response-size bound and response-shape validation.
+- **AI Learning Coach:** an optional user-configured HTTPS Chat Completions endpoint, model name and API key. The key is protected with Windows DPAPI for the current Windows user. Requests have a timeout, response-size bound and response-shape validation. Every request now opens a confirmation showing the destination, model, built-in tutor instructions and exact learner context before transmission; cancelling sends nothing. Learner context is limited to 20,000 characters.
 - **Vocabulary AI action:** sends the selected word, supplied meaning, example, level, synonyms and collocations as context. The prompt asks for learner-level explanations, examples, a common usage mistake and an active follow-up question.
 - **Grammar Path:** six deterministic locally checked topics. The AI Coach can answer learner-entered grammar questions, but the grammar quiz itself is not yet a dedicated adaptive AI tutor.
 - **IELTS Reading:** original passage and locally checked questions, with explanations and specific paragraph evidence.
@@ -22,7 +22,7 @@ Build an English-learning companion that helps the learner understand, practise 
 ### Current AI limitations
 
 - The current implementation uses a remote provider selected and configured by the learner. It does not include local-model inference or an offline AI mode.
-- Learner text included in an AI request is sent to the configured endpoint. Requests are user-initiated, but there is not yet a separate context-preview/consent screen before every request.
+- Learner text included in an AI request is sent to the configured endpoint only after the learner reviews the exact request context and explicitly confirms transmission. The configured API key is sent to that endpoint in the Authorization header. The provider's own retention and processing terms still apply.
 - There is no AI conversation-history manager, clear-history/export control, provider-neutral orchestration layer, or local opt-in telemetry.
 - There is no dedicated adaptive grammar diagnosis flow inside the Grammar Path.
 - No AI feature produces official IELTS scores, examiner decisions or validated pronunciation scores.
@@ -58,7 +58,7 @@ Keep requests asynchronous, cancellable, time-bounded and context-bounded. API k
 - Complete human Windows acceptance testing for normal launch, progress persistence, map loading, microphone access, speech synthesis and transcription.
 - Test the full update, startup-health check and rollback cycle on a Windows machine.
 - Keep CI tests for malformed AI responses, invalid endpoints, local data migration and recovery.
-- Make remote-AI data transmission and provider responsibility clear in the interface before final release.
+- Verify the per-request disclosure flow during human Windows acceptance testing, including that Cancel sends no request and the displayed destination/context match the outgoing request.
 
 ### Priority 2 — Dedicated Grammar Tutor
 
@@ -93,6 +93,7 @@ Keep requests asynchronous, cancellable, time-bounded and context-bounded. API k
 
 - Every AI feature has a deterministic fallback.
 - Requests are user-initiated, cancellable and time-bounded.
+- Every remote-AI request shows its destination, model and exact system/user text and requires explicit consent; learner context is limited to 20,000 characters.
 - Remote endpoint URLs must use HTTPS and API keys must remain outside the executable.
 - Responses are size-bounded and malformed provider payloads fail safely.
 - AI cannot award XP or change local exercise correctness.
