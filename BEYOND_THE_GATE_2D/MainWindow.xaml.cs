@@ -37,7 +37,7 @@ public partial class MainWindow : Window
         _store.Load();
         GrammarList.ItemsSource = _topics.Select(t => new GrammarRow {
             Id=t.Id, Title=t.Title, Description=t.Description,
-            ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Completed ✓" : "Complete topic"
+            ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Completed ✓" : "Start assessment"
         }).ToList();
         Loaded += async (_, _) => await LoadWorldMapAsync();
         RefreshStats();
@@ -295,10 +295,21 @@ public partial class MainWindow : Window
     private void ShowCard()
     {
         if(_store.Data.Words.Count==0) return;
-        _cardIndex=Math.Clamp(_cardIndex,0,_store.Data.Words.Count-1);
+        var now = DateTime.UtcNow;
+        var due = _store.Data.Words
+            .Select((word, index) => (word, index))
+            .Where(x => x.word.NextReviewAt is null || x.word.NextReviewAt <= now)
+            .OrderBy(x => x.word.NextReviewAt ?? DateTime.MinValue)
+            .FirstOrDefault();
+        _cardIndex = due.word is not null ? due.index : _store.Data.Words
+            .Select((word, index) => (word, index))
+            .OrderBy(x => x.word.NextReviewAt)
+            .First().index;
         var c=_store.Data.Words[_cardIndex];
         StudyWord.Text=c.Word; StudyExample.Text=c.Example;
-        StudyPrompt.Text="Type the Russian meaning of this word.";
+        StudyPrompt.Text = c.NextReviewAt is null || c.NextReviewAt <= now
+            ? "DUE FOR REVIEW  ·  Type the Russian meaning."
+            : $"NEXT REVIEW  ·  {c.NextReviewAt.Value.ToLocalTime():dd MMM yyyy}";
         StudyAnswer.Text=""; StudyFeedback.Text=""; _answered=false;
     }
     private void CheckAnswer_Click(object s,RoutedEventArgs e)
@@ -312,12 +323,16 @@ public partial class MainWindow : Window
         if(correct)
         {
             c.CorrectReviews++; c.LastReviewed=DateTime.UtcNow;
+            c.ReviewIntervalDays = c.ReviewIntervalDays switch { 0 => 1, 1 => 3, 3 => 7, 7 => 14, _ => Math.Min(30, c.ReviewIntervalDays * 2) };
+            c.NextReviewAt = DateTime.UtcNow.AddDays(c.ReviewIntervalDays);
             _store.Data.Xp+=5; _store.Data.Tiles+=1;
-            StudyFeedback.Text=$"Correct! +5 XP · +1 map tile\n{c.Word} — {c.Meaning}";
+            StudyFeedback.Text=$"Correct! +5 XP · +1 map tile\nNext review in {c.ReviewIntervalDays} day(s).\n{c.Word} — {c.Meaning}";
         }
         else
         {
-            StudyFeedback.Text=$"Not quite. Meaning: {c.Meaning}\nExample: {c.Example}";
+            c.ReviewIntervalDays = 0;
+            c.NextReviewAt = DateTime.UtcNow.AddDays(1);
+            StudyFeedback.Text=$"Not quite. Meaning: {c.Meaning}\nThis word returns to review tomorrow.\nExample: {c.Example}";
         }
         _answered=true; _store.Save(); RefreshStats();
     }
@@ -341,10 +356,11 @@ public partial class MainWindow : Window
         if(s is not Button b || b.Tag is not string id)return;
         if(_store.Data.CompletedGrammar.Contains(id)) { MessageBox.Show("This topic is already completed."); return; }
         var topic=_topics.First(t=>t.Id==id);
-        var result=MessageBox.Show($"{topic.Title}\n\nRead the explanation and practise this topic independently. Mark it complete when you can use it confidently.\n\nComplete this topic and claim +20 XP and +5 map tiles?","Grammar milestone",MessageBoxButton.YesNo,MessageBoxImage.Information);
-        if(result!=MessageBoxResult.Yes)return;
+        var quiz = new GrammarQuizWindow(topic.Id, topic.Title) { Owner = this };
+        quiz.ShowDialog();
+        if (!quiz.Passed) return;
         _store.Data.CompletedGrammar.Add(id);_store.Data.Xp+=20;_store.Data.Tiles+=5;_store.Save();
-        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Completed ✓":"Complete topic"}).ToList();
+        GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Completed ✓":"Start assessment"}).ToList();
         RefreshStats();
     }
 }

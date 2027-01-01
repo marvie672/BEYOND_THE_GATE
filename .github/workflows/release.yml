@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (for example v0.4.7)'
+        description: 'Release tag (for example v0.5.0)'
         required: true
-        default: 'v0.4.7'
+        default: 'v0.5.0'
 
 permissions:
   contents: write
@@ -50,7 +50,7 @@ jobs:
       - name: Create latest release metadata
         shell: pwsh
         run: |
-          $tag = "${{ github.event_name == 'push' && 'v0.4.7' || inputs.release_tag || github.ref_name }}"
+          $tag = "${{ github.event_name == 'push' && 'v0.5.0' || inputs.release_tag || github.ref_name }}"
           $version = $tag.TrimStart('v','V')
           $metadata = @{
             tag_name = $tag
@@ -66,9 +66,9 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.event_name == 'push' && 'v0.4.7' || inputs.release_tag || github.ref_name }}
+          tag_name: ${{ github.event_name == 'push' && 'v0.5.0' || inputs.release_tag || github.ref_name }}
           target_commitish: ${{ github.sha }}
-          name: BEYOND THE GATE ${{ github.event_name == 'push' && 'v0.4.7' || inputs.release_tag || github.ref_name }}
+          name: BEYOND THE GATE ${{ github.event_name == 'push' && 'v0.5.0' || inputs.release_tag || github.ref_name }}
           generate_release_notes: true
           files: |
             artifacts/BeyondTheGate-win-x64.zip

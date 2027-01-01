@@ -6,6 +6,8 @@ public sealed class WordCard
     public string Example { get; set; } = "";
     public int CorrectReviews { get; set; }
     public DateTime? LastReviewed { get; set; }
+    public DateTime? NextReviewAt { get; set; }
+    public int ReviewIntervalDays { get; set; }
 }
 public sealed class ProgressData
 {
