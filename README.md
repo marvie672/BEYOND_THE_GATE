@@ -1,23 +1,77 @@
 # BEYOND THE GATE
 
-Windows WPF IELTS learning application and its self-updater.
+A Windows desktop workspace for English learning and IELTS-focused practice. The current development line is the **0.9.9 preview / 1.0 foundation** branch; the stable GitHub Release remains **v0.9.2** until the 1.0 release gates are complete.
 
-## Projects
-- `BEYOND_THE_GATE_2D/` — WPF desktop app (.NET 9)
-- `BEYOND_THE_GATE_2D_Updater/` — separate Windows x64 updater
-- `.github/workflows/release.yml` — GitHub Actions release pipeline
+## What is included
 
-## First setup
-The updater checks the latest GitHub Release at `marvie672/BEYOND_THE_GATE`.
-Create a version tag (`v1.0.0`) after committing this source. GitHub Actions builds a self-contained app package and SHA-256 file and attaches both to the Release.
+- **World Atlas** — interactive country map with progress-based discovery. Geographic data is downloaded on first use and cached locally.
+- **Vocabulary** — nine bundled thematic JSON packs, a personal collection, category filters, search, examples, synonyms and collocations. Review progress is stored separately from the curated vocabulary content.
+- **Grammar Path** — six focused topics: Present Simple, Past Simple, Articles, Subject–verb agreement, Present Perfect and Passive Voice. Quiz answers are checked locally; first-time completion awards progress.
+- **IELTS Reading** — original practice passage, answer checking, explanations and paragraph-level evidence.
+- **IELTS Listening** — original practice script played through an installed Windows English speech voice. This is synthetic practice audio, not an official IELTS recording.
+- **IELTS Writing Academic** — Task 1 report and Task 2 essay practice, separate local drafts, word targets and timers. Optional AI feedback is learning guidance, not an official band score.
+- **IELTS Speaking** — Parts 1–3, preparation/recording timers, local audio recording and playback, plus optional local Windows speech recognition for transcription. Recognition depends on an English speech recognizer being installed.
+- **AI Learning Coach** — optional user-configured Chat Completions provider. Vocabulary and IELTS exercises can send contextual prompts for explanations or feedback.
 
-## Local build
-On Windows with .NET 9 SDK:
+## Platform and requirements
+
+- Windows desktop application built with WPF on **.NET 9**.
+- Release target: **Windows x64**, self-contained single-file application and a separate updater.
+- Core vocabulary, grammar checks, draft storage and progress tracking run locally.
+- Internet is needed for the initial World Atlas data download and for any remote AI request. The map data is cached after download.
+
+## AI provider and privacy
+
+AI is optional. The learner supplies the HTTPS Chat Completions endpoint, model name and API key in the AI Learning Coach settings.
+
+- The API key is protected for the current Windows user with Windows DPAPI; it is not embedded in the application.
+- Remote requests are user-initiated. The prompt text shown or submitted by the learner is sent to the configured provider. Do not send sensitive or unrelated personal information.
+- Provider responses are bounded to 1 MiB and checked for the expected Chat Completions response shape.
+- AI feedback is educational guidance. It does not issue official IELTS results or examiner-certified band scores.
+- The current implementation does not include local-model inference, an AI chat-history manager, or a provider-neutral orchestration layer.
+
+## Local data
+
+Application data is stored under:
+
+`%LOCALAPPDATA%\BeyondTheGate\`
+
+- `progress.json` — vocabulary, grammar, map and IELTS progress, drafts and practice history.
+- `progress.json.bak` — the previous valid progress profile, retained during normal saves.
+- `progress.json.corrupt-*` — preserved copies when a damaged profile is recovered.
+- `ai-settings.json` — endpoint/model settings and the DPAPI-protected API key.
+- `SpeakingRecordings\` — local WAV recordings.
+- `MapData\` — cached geographic data.
+- `update.log` — updater diagnostics.
+
+The updater does not package or intentionally replace the user's Local AppData data. It creates a separate file-level backup of the installation folder before copying an update.
+
+## Build and test on Windows
+
+Install the .NET 9 SDK, then build the application and updater:
+
 ```powershell
-dotnet build .\BEYOND_THE_GATE_2D\BEYOND_THE_GATE.csproj
-dotnet publish .\BEYOND_THE_GATE_2D\BEYOND_THE_GATE.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\artifacts\publish
-dotnet publish .\BEYOND_THE_GATE_2D_Updater\BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\artifacts\updater
-Copy-Item .\artifacts\updater\BeyondTheGate.Updater.exe .\artifacts\publish\
+dotnet restore .\BEYOND_THE_GATE_2D\BEYOND_THE_GATE.csproj
+dotnet build .\BEYOND_THE_GATE_2D\BEYOND_THE_GATE.csproj -c Release --no-restore
+dotnet restore .\BEYOND_THE_GATE_2D_Updater\BEYOND_THE_GATE.Updater.csproj
+dotnet build .\BEYOND_THE_GATE_2D_Updater\BEYOND_THE_GATE.Updater.csproj -c Release --no-restore
+dotnet test .\BEYOND_THE_GATE_2D.Tests\BEYOND_THE_GATE_2D.Tests.csproj -c Release
 ```
 
-The app's progress data remains under `%LOCALAPPDATA%\BeyondTheGate` and is not part of the update package.
+The automated test project covers progress-file migration/recovery, backup retention, vocabulary pack loading, AI endpoint validation and updater startup-health marker behavior.
+
+## CI, preview packages and releases
+
+The pull-request workflow restores and builds the app and updater, runs automated tests, publishes a Windows x64 preview ZIP, verifies its root executables, vocabulary assets and SHA-256 checksum, then uploads the preview artifact. Only the newest preview artifact is retained to keep Actions storage usage low.
+
+The stable release workflow:
+1. Accepts semantic version tags such as `v1.0.0`, or a manual release run dispatched from `main`.
+2. Rejects a tag unless its commit is reachable from `main`.
+3. Runs automated tests before publishing.
+4. Builds the self-contained app and updater, validates the ZIP and checksum, and publishes the release assets plus `latest.json`.
+
+A preview artifact is not a stable GitHub Release. Do not create the `v1.0.0` tag until the PR is reviewed and merged and the Windows installation/update checks have been completed.
+
+## Current release limitations
+
+The CI pipeline verifies compilation, automated tests and package assembly. It cannot replace a real Windows desktop acceptance test. Before 1.0.0 is declared ready, verify normal launch, microphone availability, speech synthesis/transcription, progress persistence, map behavior and a full update/rollback cycle on a Windows machine.
