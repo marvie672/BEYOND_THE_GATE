@@ -341,8 +341,9 @@ public partial class MainWindow : Window
         if(s is not Button b || b.Tag is not string id)return;
         if(_store.Data.CompletedGrammar.Contains(id)) { MessageBox.Show("This topic is already completed."); return; }
         var topic=_topics.First(t=>t.Id==id);
-        var result=MessageBox.Show($"{topic.Title}\n\nRead the explanation and practise this topic independently. Mark it complete when you can use it confidently.\n\nComplete this topic and claim +20 XP and +5 map tiles?","Grammar milestone",MessageBoxButton.YesNo,MessageBoxImage.Information);
-        if(result!=MessageBoxResult.Yes)return;
+        var quiz = new GrammarQuizWindow(topic.Id, topic.Title) { Owner = this };
+        quiz.ShowDialog();
+        if (!quiz.Passed) return;
         _store.Data.CompletedGrammar.Add(id);_store.Data.Xp+=20;_store.Data.Tiles+=5;_store.Save();
         GrammarList.ItemsSource=_topics.Select(t=>new GrammarRow{Id=t.Id,Title=t.Title,Description=t.Description,ButtonText=_store.Data.CompletedGrammar.Contains(t.Id)?"Completed ✓":"Complete topic"}).ToList();
         RefreshStats();
