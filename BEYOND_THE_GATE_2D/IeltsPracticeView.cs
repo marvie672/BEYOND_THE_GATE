@@ -518,13 +518,27 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         try
         {
             _speech = new SpeechSynthesizer();
-            foreach (var voice in _speech.GetInstalledVoices().Where(item => item.Enabled))
+            var englishVoices = _speech.GetInstalledVoices()
+                .Where(item => item.Enabled && item.VoiceInfo.Culture.Name.StartsWith("en", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            foreach (var voice in englishVoices)
                 _voicePicker.Items.Add($"{voice.VoiceInfo.Name} ({voice.VoiceInfo.Culture.Name})");
-            if (_voicePicker.Items.Count > 0) _voicePicker.SelectedIndex = 0;
+            if (englishVoices.Count > 0)
+            {
+                _voicePicker.SelectedIndex = 0;
+                _speech.SelectVoice(englishVoices[0].VoiceInfo.Name);
+            }
+            else
+            {
+                _voicePicker.IsEnabled = false;
+                _listeningStatus.Text = "No English Windows speech voice is installed. Synthetic Listening audio is unavailable on this device.";
+            }
             _voicePicker.SelectionChanged += (_, _) =>
             {
                 if (_speech is null || _voicePicker.SelectedIndex < 0) return;
-                var voices = _speech.GetInstalledVoices().Where(item => item.Enabled).ToList();
+                var voices = _speech.GetInstalledVoices()
+                    .Where(item => item.Enabled && item.VoiceInfo.Culture.Name.StartsWith("en", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
                 if (_voicePicker.SelectedIndex < voices.Count)
                     _speech.SelectVoice(voices[_voicePicker.SelectedIndex].VoiceInfo.Name);
             };
@@ -543,7 +557,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
 
     private void PlayListeningAudio(object sender, RoutedEventArgs e)
     {
-        if (_speech is null) { _listeningStatus.Text = "No Windows English speech voice is available on this computer."; return; }
+        if (_speech is null || _voicePicker.Items.Count == 0) { _listeningStatus.Text = "No Windows English speech voice is available on this computer."; return; }
         if (_listeningPlays >= 2) { _listeningStatus.Text = "The two audio plays have been used. Submit your answers to view the transcript."; return; }
         try
         {
@@ -594,6 +608,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         }
         _store.Data.IeltsDrafts["WritingTask2"] = _writingText.Text;
         _store.Save();
+        SaveAttempt("Writing", "Task 2 essay feedback request", 0, 0, 0);
         var prompt = "Please review this IELTS Academic Writing Task 2 practice essay. Do not assign an official IELTS band score. Give a clear learning-focused review under the four public assessment areas: Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy. Identify the three most important improvements, quote short phrases from my essay, explain why they need work, and show improved examples without rewriting the entire essay. End with one focused practice task.\n\nTask: " +
             "Some people believe that cities should invest more in public parks and green spaces than in new roads. To what extent do you agree or disagree?\n\nMy essay:\n" + _writingText.Text;
         AiFeedbackRequested?.Invoke(prompt);
@@ -623,7 +638,12 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
                         ? $"Recording saved locally: {Path.GetFileName(_lastRecordingPath)}"
                         : "Recording stopped: " + args.Exception.Message;
                     _store.Data.IeltsDrafts["LastSpeakingRecording"] = _lastRecordingPath ?? "";
-                    _store.Save();
+                    if (args.Exception is null)
+                    {
+                        var duration = Math.Clamp(120 - _recordSeconds, 0, 120);
+                        SaveAttempt("Speaking", "Part 2 recording", 0, 0, duration);
+                    }
+                    else _store.Save();
                 });
             };
             _recordSeconds = 120;
