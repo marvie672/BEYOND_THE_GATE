@@ -60,7 +60,10 @@ public partial class MainWindow : Window
                 var bytes = await http.GetByteArrayAsync(WorldDataUrl);
                 await File.WriteAllBytesAsync(geoPath, bytes);
             }
-            ParseWorldData(await File.ReadAllTextAsync(geoPath));
+            var geoJson = await File.ReadAllTextAsync(geoPath);
+            // GeoJSON parsing and geometry construction can be expensive. Keep it off
+            // the WPF dispatcher so Windows does not mark the window as unresponsive.
+            await Task.Run(() => ParseWorldData(geoJson));
             DrawMap();
             _mapReady = true;
             MapStatus.Text = $"{_countries.Count} COUNTRIES & TERRITORIES · SELECT A COUNTRY";
@@ -142,8 +145,8 @@ public partial class MainWindow : Window
             shape.MouseLeftButtonDown += Country_Click;
             WorldCanvas.Children.Add(shape);
         }
-        for (int y = 8; y < 435; y += 7)
-        for (int x = 3; x < 898; x += 7)
+        for (int y = 8; y < 435; y += 12)
+        for (int x = 3; x < 898; x += 12)
         {
             var point = new Point(x + 2, y + 2);
             if (_landGeometry.FillContains(point)) _mapTiles.Add(new Point(x, y));
@@ -154,7 +157,7 @@ public partial class MainWindow : Window
             var pt = _mapTiles[i];
             var rect = new Rectangle
             {
-                Width = 4.1, Height = 4.1, RadiusX = .7, RadiusY = .7,
+                Width = 7.0, Height = 7.0, RadiusX = 1.0, RadiusY = 1.0,
                 Fill = i < revealed ? new SolidColorBrush(Color.FromRgb(105,174,255)) : new SolidColorBrush(Color.FromRgb(55,91,105)),
                 Opacity = i < revealed ? .98 : .72,
                 IsHitTestVisible = false
