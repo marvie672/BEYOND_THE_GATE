@@ -429,7 +429,7 @@ public partial class MainWindow : Window
     {
         _aiTutorView ??= new AiTutorView();
         AiTutorHost.Content = _aiTutorView;
-        ShowPage(AiTutorPage, "AI Writing Feedback", "Feedback on your saved IELTS Task 2 draft.");
+        ShowPage(AiTutorPage, "AI Learning Coach", "Contextual guidance for your current learning task.");
         _aiTutorView.SubmitPrompt(prompt);
     }
 
