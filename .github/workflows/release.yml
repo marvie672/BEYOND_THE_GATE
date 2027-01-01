@@ -103,8 +103,11 @@ jobs:
 
       - name: Publish updater
         shell: pwsh
+        env:
+          APP_VERSION: ${{ steps.release.outputs.version }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: |
-          dotnet publish BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/updater
+          dotnet publish BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$env:APP_VERSION -p:FileVersion=$env:APP_VERSION -p:InformationalVersion=$env:RELEASE_TAG -o artifacts/updater
           if ($LASTEXITCODE -ne 0) { throw "Updater publish failed." }
 
       - name: Assemble package and checksum
@@ -127,6 +130,12 @@ jobs:
             if (-not (Test-Path (Join-Path "artifacts/publish" $file) -PathType Leaf)) {
               throw "Release package is missing required root file: $file"
             }
+          }
+
+          $vocabularyDir = Join-Path "artifacts/publish" "Content/Vocabulary"
+          $packs = @(Get-ChildItem $vocabularyDir -Filter "*.json" -File -ErrorAction Stop)
+          if ($packs.Count -lt 9) {
+            throw "Release package contains only $($packs.Count) vocabulary packs; expected at least 9."
           }
 
           $archive = "artifacts/BeyondTheGate-win-x64.zip"
@@ -171,6 +180,31 @@ jobs:
             )
           } | ConvertTo-Json -Depth 5
           Set-Content -Path artifacts/latest.json -Value $metadata -Encoding utf8
+
+      - name: Validate latest release metadata
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          $metadata = Get-Content "artifacts/latest.json" -Raw | ConvertFrom-Json
+          if ($metadata.tag_name -ne $env:RELEASE_TAG) {
+            throw "latest.json tag_name does not match the release tag."
+          }
+          $requiredAssets = @(
+            "BeyondTheGate-win-x64.zip",
+            "BeyondTheGate-win-x64.sha256",
+            "BeyondTheGate.Updater.exe"
+          )
+          foreach ($requiredName in $requiredAssets) {
+            $asset = $metadata.assets | Where-Object { $_.name -eq $requiredName } | Select-Object -First 1
+            if ($null -eq $asset -or [string]::IsNullOrWhiteSpace($asset.browser_download_url)) {
+              throw "latest.json is missing a download URL for $requiredName."
+            }
+            if (-not $asset.browser_download_url.StartsWith("https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$($env:RELEASE_TAG)/", [StringComparison]::OrdinalIgnoreCase)) {
+              throw "latest.json contains an unexpected download URL for $requiredName."
+            }
+          }
+          Write-Host "latest.json validated for $env:RELEASE_TAG."
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
