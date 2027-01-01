@@ -247,18 +247,33 @@ public partial class MainWindow : Window
                 MessageBox.Show($"BEYOND THE GATE is up to date.\nInstalled: {current}", "Updates", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
-            string? packageUrl = null, hashUrl = null;
+            string? packageUrl = null, hashUrl = null, updaterUrl = null;
             foreach (var asset in root.GetProperty("assets").EnumerateArray())
             {
                 var name = asset.GetProperty("name").GetString() ?? "";
                 if (name.Equals("BeyondTheGate-win-x64.zip", StringComparison.OrdinalIgnoreCase)) packageUrl = asset.GetProperty("browser_download_url").GetString();
                 if (name.Equals("BeyondTheGate-win-x64.sha256", StringComparison.OrdinalIgnoreCase)) hashUrl = asset.GetProperty("browser_download_url").GetString();
+                if (name.Equals("BeyondTheGate.Updater.exe", StringComparison.OrdinalIgnoreCase)) updaterUrl = asset.GetProperty("browser_download_url").GetString();
             }
-            if (packageUrl is null || hashUrl is null) throw new InvalidDataException("The release does not contain the Windows package and SHA-256 file.");
+            if (packageUrl is null || hashUrl is null || updaterUrl is null)
+                throw new InvalidDataException("The release is missing the Windows package, SHA-256 file, or updater executable.");
             var notes = root.TryGetProperty("body", out var body) ? body.GetString() : "";
             if (MessageBox.Show($"New version available: {latest}\nInstalled version: {current}\n\n{notes}\n\nInstall the update now?", "BEYOND THE GATE update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
-            var updater = System.IO.Path.Combine(AppContext.BaseDirectory, "BeyondTheGate.Updater.exe");
-            if (!System.IO.File.Exists(updater)) throw new FileNotFoundException("Updater executable was not found. Reinstall the application using the latest installer package.", updater);
+            // Bootstrap the updater outside the installation folder. This also repairs older
+            // installations that predate the bundled updater, without requiring manual reinstall.
+            var updaterDir = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "BeyondTheGate", "Updater");
+            Directory.CreateDirectory(updaterDir);
+            var updater = System.IO.Path.Combine(updaterDir, "BeyondTheGate.Updater.exe");
+            using (var updaterResponse = await http.GetAsync(updaterUrl, HttpCompletionOption.ResponseHeadersRead))
+            {
+                updaterResponse.EnsureSuccessStatusCode();
+                await using var updaterStream = await updaterResponse.Content.ReadAsStreamAsync();
+                await using var updaterFile = new FileStream(updater + ".download", FileMode.Create, FileAccess.Write, FileShare.None);
+                await updaterStream.CopyToAsync(updaterFile);
+            }
+            System.IO.File.Move(updater + ".download", updater, overwrite: true);
             var psi = new ProcessStartInfo(updater) { UseShellExecute = false, CreateNoWindow = true };
             psi.ArgumentList.Add("--install-dir"); psi.ArgumentList.Add(AppContext.BaseDirectory.TrimEnd(System.IO.Path.DirectorySeparatorChar));
             psi.ArgumentList.Add("--package-url"); psi.ArgumentList.Add(packageUrl);
