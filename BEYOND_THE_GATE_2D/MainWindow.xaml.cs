@@ -234,7 +234,7 @@ public partial class MainWindow : Window
             HeaderSubtitle.Text = "Checking GitHub for updates…";
             using var http = new HttpClient();
             http.DefaultRequestHeaders.UserAgent.ParseAdd("BeyondTheGate-Updater/1.0");
-            var json = await http.GetStringAsync("https://api.github.com/repos/marvie672/BEYOND_THE_GATE/releases/latest");
+            var json = await http.GetStringAsync("https://github.com/marvie672/BEYOND_THE_GATE/releases/latest/download/latest.json");
             using var doc = JsonDocument.Parse(json);
             var root = doc.RootElement;
             var tag = root.GetProperty("tag_name").GetString() ?? "v0.0.0";

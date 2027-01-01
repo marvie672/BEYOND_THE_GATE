@@ -2,10 +2,6 @@ name: Build and publish Windows release
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/release.yml'
     tags:
       - 'v*.*.*'
   workflow_dispatch:
@@ -47,6 +43,22 @@ jobs:
           $hash = (Get-FileHash artifacts/BeyondTheGate-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
           Set-Content -Path artifacts/BeyondTheGate-win-x64.sha256 -Value $hash -NoNewline
 
+      - name: Create latest release metadata
+        shell: pwsh
+        run: |
+          $tag = "${{ github.event_name == 'push' && 'v0.4.2' || inputs.release_tag || github.ref_name }}"
+          $version = $tag.TrimStart('v','V')
+          $metadata = @{
+            tag_name = $tag
+            body = "BEYOND THE GATE $tag"
+            assets = @(
+              @{ name = "BeyondTheGate-win-x64.zip"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate-win-x64.zip" },
+              @{ name = "BeyondTheGate-win-x64.sha256"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate-win-x64.sha256" },
+              @{ name = "BeyondTheGate.Updater.exe"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate.Updater.exe" }
+            )
+          } | ConvertTo-Json -Depth 5
+          Set-Content -Path artifacts/latest.json -Value $metadata -Encoding utf8
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
@@ -58,3 +70,4 @@ jobs:
             artifacts/BeyondTheGate-win-x64.zip
             artifacts/BeyondTheGate-win-x64.sha256
             artifacts/BeyondTheGate.Updater.exe
+            artifacts/latest.json
