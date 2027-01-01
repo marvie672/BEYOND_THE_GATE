@@ -18,7 +18,9 @@ public sealed class VocabularyCatalog
     private readonly List<string> _warnings = [];
     public IReadOnlyList<string> Warnings => _warnings;
 
-    public IReadOnlyList<WordCard> Load(IEnumerable<WordCard>? personalEntries = null)
+    public IReadOnlyList<WordCard> Load(
+        IEnumerable<WordCard>? personalEntries = null,
+        IEnumerable<string>? additionalPackDirectories = null)
     {
         _warnings.Clear();
         var entries = new Dictionary<string, WordCard>(StringComparer.OrdinalIgnoreCase);
@@ -27,7 +29,7 @@ public sealed class VocabularyCatalog
             Path.Combine(AppContext.BaseDirectory, "Content", "Vocabulary"),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "BeyondTheGate", "VocabularyPacks")
-        };
+        }.Concat(additionalPackDirectories ?? []).Distinct(StringComparer.OrdinalIgnoreCase);
 
         foreach (var directory in directories)
         {
