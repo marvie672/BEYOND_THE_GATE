@@ -79,11 +79,12 @@ try
     var stage = Path.Combine(work, "staged");
     Directory.CreateDirectory(stage);
     ZipFile.ExtractToDirectory(zip, stage, overwriteFiles: false);
-    var stagedFiles = Directory.GetFiles(stage, "*", SearchOption.AllDirectories);
-    if (!stagedFiles.Any(f => Path.GetFileName(f).Equals("BeyondTheGate.exe", StringComparison.OrdinalIgnoreCase)))
+    var stagedApp = Path.Combine(stage, "BeyondTheGate.exe");
+    var stagedUpdater = Path.Combine(stage, "BeyondTheGate.Updater.exe");
+    if (!File.Exists(stagedApp))
         throw new InvalidDataException("The update archive does not contain BeyondTheGate.exe at its root.");
-    if (!stagedFiles.Any(f => Path.GetFileName(f).Equals("BeyondTheGate.Updater.exe", StringComparison.OrdinalIgnoreCase)))
-        throw new InvalidDataException("The update archive does not contain the updater.");
+    if (!File.Exists(stagedUpdater))
+        throw new InvalidDataException("The update archive does not contain BeyondTheGate.Updater.exe at its root.");
 
     var backup = installDir + ".backup-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
     Log($"Creating file-level backup at '{backup}'.");
@@ -99,14 +100,42 @@ try
             CopyWithRetry(source, destination, overwrite: true, Log);
         }
         var exe = Path.Combine(installDir, "BeyondTheGate.exe");
-        Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = installDir });
+        var appProcess = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = installDir })
+            ?? throw new InvalidOperationException("Windows did not return a process handle for the updated application.");
+        await Task.Delay(TimeSpan.FromSeconds(2));
+        if (appProcess.HasExited)
+            throw new InvalidOperationException($"The updated application exited during startup (exit code {appProcess.ExitCode}). The previous version will be restored.");
+        Log($"Updated application process {appProcess.Id} remained running after startup verification.");
         Log($"Update installed successfully. File-level backup: {backup}");
-        MessageBox.Show("BEYOND THE GATE was updated successfully and has been restarted.", "Update complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        MessageBox.Show("BEYOND THE GATE was updated and its process remained running after startup verification.", "Update complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
     catch
     {
-        Log("Installation failed. Restoring files from backup.");
-        foreach (var source in Directory.GetFiles(backup, "*", SearchOption.AllDirectories))
+        Log("Installation failed. Removing files that did not exist in the previous installation, then restoring the backup.");
+        var backupFiles = Directory.GetFiles(backup, "*", SearchOption.AllDirectories);
+        var originalRelativePaths = backupFiles
+            .Select(source => Path.GetRelativePath(backup, source))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var destinationFile in Directory.GetFiles(installDir, "*", SearchOption.AllDirectories))
+        {
+            var relative = Path.GetRelativePath(installDir, destinationFile);
+            if (!originalRelativePaths.Contains(relative))
+            {
+                try
+                {
+                    File.Delete(destinationFile);
+                    Log($"Removed newly introduced file during rollback: '{relative}'.");
+                }
+                catch (Exception deleteError)
+                {
+                    Log($"Could not remove newly introduced file '{relative}': {deleteError.Message}");
+                    throw;
+                }
+            }
+        }
+
+        foreach (var source in backupFiles)
         {
             var relative = Path.GetRelativePath(backup, source);
             var destination = Path.Combine(installDir, relative);
