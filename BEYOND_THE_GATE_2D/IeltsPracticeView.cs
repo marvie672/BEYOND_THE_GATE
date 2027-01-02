@@ -49,6 +49,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
     private readonly DispatcherTimer _writingTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly DispatcherTimer _prepTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly DispatcherTimer _recordTimer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private readonly DispatcherTimer _transcriptAutosaveTimer = new() { Interval = TimeSpan.FromMilliseconds(900) };
     private SpeechSynthesizer? _speech;
     private WaveIn? _waveIn;
     private WaveFileWriter? _waveWriter;
@@ -145,6 +146,15 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
             _recordSeconds--;
             _recordTimerText.Text = $"Recording limit: {_recordSeconds / 60:00}:{_recordSeconds % 60:00}";
             if (_recordSeconds <= 0) StopRecording();
+        };
+        _transcriptAutosaveTimer.Tick += (_, _) =>
+        {
+            _transcriptAutosaveTimer.Stop();
+            try { _store.Save(); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _speakingStatus.Text = "Could not autosave the speaking transcript: " + ex.Message;
+            }
         };
         InitializeSpeech();
     }
@@ -502,9 +512,15 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         save.Click += (_, _) => { _store.Data.IeltsDrafts["SpeakingNotes"] = _speakingNotes.Text; _store.Save(); _speakingStatus.Text = "Speaking notes saved locally."; };
         stack.Children.Add(save);
 
-        stack.Children.Add(Eyebrow("LOCAL SPEECH-TO-TEXT"));
+        stack.Children.Add(Eyebrow("SPEAKING TRANSCRIPT · EDITABLE"));
         _speakingTranscript.AcceptsReturn = true;
-        _speakingTranscript.IsReadOnly = true;
+        _speakingTranscript.IsReadOnly = false;
+        _speakingTranscript.TextChanged += (_, _) =>
+        {
+            _store.Data.IeltsDrafts["SpeakingTranscript"] = _speakingTranscript.Text;
+            _transcriptAutosaveTimer.Stop();
+            _transcriptAutosaveTimer.Start();
+        };
         _speakingTranscript.TextWrapping = TextWrapping.Wrap;
         _speakingTranscript.MinHeight = 120;
         _speakingTranscript.Margin = new Thickness(0, 8, 0, 8);
@@ -522,7 +538,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         transcriptActions.Children.Add(transcribe);
         transcriptActions.Children.Add(feedback);
         stack.Children.Add(transcriptActions);
-        stack.Children.Add(Body("Transcription is processed locally when an English Windows speech recognizer is installed. The transcript may contain recognition errors. Pronunciation cannot be judged from text alone.", 10, "#8298B2"));
+        stack.Children.Add(Body("Speech recognition runs locally when an English Windows recognizer is installed. Its draft may contain errors: correct the text here or type a transcript yourself. Pronunciation cannot be judged from text alone.", 10, "#8298B2"));
         _speakingPartSelector.SelectionChanged += SpeakingPartSelector_Changed;
         UpdateSpeakingTaskUi();
         card.Child = stack;
@@ -1073,6 +1089,7 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
         _writingTimer.Stop();
         _prepTimer.Stop();
         _recordTimer.Stop();
+        _transcriptAutosaveTimer.Stop();
         try { _speech?.SpeakAsyncCancelAll(); _speech?.Dispose(); } catch { }
 
         var recorder = _waveIn;
