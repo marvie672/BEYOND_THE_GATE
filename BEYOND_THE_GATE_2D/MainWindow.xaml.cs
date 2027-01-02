@@ -75,7 +75,7 @@ public partial class MainWindow : Window
         Closed += (_, _) => _ieltsPracticeView?.Dispose();
         GrammarList.ItemsSource = _topics.Select(t => new GrammarRow {
             Id=t.Id, Title=t.Title, Description=t.Description,
-            ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Review / retake" : "Start assessment"
+            ButtonText=_store.Data.CompletedGrammar.Contains(t.Id) ? "Review lesson / practise" : "Study lesson  →"
         }).ToList();
         Loaded += async (_, _) => await LoadWorldMapAsync();
         RefreshStats();
@@ -860,7 +860,7 @@ public partial class MainWindow : Window
                 Id = t.Id,
                 Title = t.Title,
                 Description = t.Description,
-                ButtonText = _store.Data.CompletedGrammar.Contains(t.Id) ? "Review / retake" : "Start assessment"
+                ButtonText = _store.Data.CompletedGrammar.Contains(t.Id) ? "Review lesson / practise" : "Study lesson  →"
             }).ToList();
             RefreshStats();
             if (!firstCompletion)
