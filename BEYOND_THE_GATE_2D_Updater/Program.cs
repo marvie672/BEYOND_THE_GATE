@@ -98,29 +98,7 @@ try
 
     Log("Package checksum verified.");
     using (var archive = ZipFile.OpenRead(zip))
-    {
-        if (archive.Entries.Count == 0 || archive.Entries.Count > 2000)
-            throw new InvalidDataException("Update archive has an invalid number of entries.");
-
-        long totalUncompressedBytes = 0;
-        foreach (var entry in archive.Entries)
-        {
-            var normalizedName = entry.FullName.Replace('\\', '/');
-            var segments = normalizedName.Split('/');
-            if (normalizedName.StartsWith("/", StringComparison.Ordinal)
-                || normalizedName.Contains(':')
-                || segments.Any(segment => segment == ".."))
-                throw new InvalidDataException("Update archive contains an unsafe entry path.");
-
-            var unixFileType = (entry.ExternalAttributes >> 16) & 0xF000;
-            if (unixFileType == 0xA000)
-                throw new InvalidDataException("Symbolic links are not allowed in update archives.");
-
-            totalUncompressedBytes += entry.Length;
-            if (totalUncompressedBytes > 1024L * 1024 * 1024)
-                throw new InvalidDataException("Update archive exceeds the 1 GB extracted-size limit.");
-        }
-    }
+        UpdateArchiveValidator.Validate(archive);
 
     try
     {
