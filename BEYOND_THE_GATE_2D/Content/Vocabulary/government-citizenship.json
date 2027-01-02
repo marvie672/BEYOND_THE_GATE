@@ -342,21 +342,21 @@
     ]
   },
   {
-    "Word": "public consultation",
-    "Meaning": "общественные консультации",
-    "Example": "Public consultation gives residents an opportunity to comment on new plans.",
+    "Word": "public procurement",
+    "Meaning": "государственные закупки",
+    "Example": "Transparent public procurement can reduce waste and improve value for taxpayers.",
     "Category": "Government & Citizenship",
-    "Level": "B2",
+    "Level": "C1",
     "Synonyms": [
-      "community consultation",
-      "public feedback"
+      "government purchasing",
+      "public-sector procurement"
     ],
     "Collocations": [
-      "hold a public consultation",
-      "consultation process"
+      "public procurement process",
+      "transparent public procurement"
     ],
     "AcceptedAnswers": [
-      "общественные консультации"
+      "государственные закупки"
     ]
   }
 ]
