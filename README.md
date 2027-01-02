@@ -59,11 +59,11 @@ dotnet build .\BEYOND_THE_GATE_2D_Updater\BEYOND_THE_GATE.Updater.csproj -c Rele
 dotnet test .\BEYOND_THE_GATE_2D.Tests\BEYOND_THE_GATE_2D.Tests.csproj -c Release
 ```
 
-The automated test project covers progress-file migration/recovery, backup retention, vocabulary pack loading and content completeness, AI endpoint and request policies, release-version comparison, updater bootstrap checksums, archive validation and startup-health signalling.
+The automated test project currently contains 80 passing tests covering progress-file migration/recovery, backup retention, vocabulary pack loading and content completeness, AI endpoint and request policies, release-version comparison, release-asset URL validation, updater bootstrap checksums, archive validation and startup-health signalling.
 
 ## CI, preview packages and releases
 
-The pull-request workflow restores and builds the app and updater, runs automated tests, publishes a Windows x64 preview ZIP, verifies its root executables, vocabulary assets and SHA-256 checksum, then uploads the preview artifact. Only the newest preview artifact is retained to keep Actions storage usage low.
+The Windows CI workflow runs on pull requests and pushes to `main` or `feature/btg-1.0-foundation`. It restores and builds the app and updater, runs the automated tests, publishes a self-contained Windows x64 preview ZIP, verifies its root executables, nine vocabulary packs and SHA-256 checksum, then uploads the preview artifact. Only the newest preview artifact is retained to keep Actions storage usage low.
 
 The stable release workflow:
 1. Accepts semantic version tags such as `v1.0.0`, or a manual release run dispatched from `main`.
