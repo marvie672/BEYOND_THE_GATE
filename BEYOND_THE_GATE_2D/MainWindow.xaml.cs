@@ -19,7 +19,7 @@ public partial class MainWindow : Window
     private List<WordCard> _visibleVocabularyCards = [];
     private int _cardIndex;
     private bool _answered;
-    private const string WorldDataUrl = "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries-110m.geojson";
+    private const string WorldDataUrl = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson";
     private readonly List<(string Name, string Code, Geometry Geometry)> _countries = [];
     private readonly List<Point> _mapTiles = [];
     private readonly Dictionary<string, (int Start, int Count)> _countryTileRanges = new(StringComparer.OrdinalIgnoreCase);
@@ -110,11 +110,11 @@ public partial class MainWindow : Window
             MapStatus.Text = "LOADING GEOGRAPHIC DATA…";
             var dataDir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeyondTheGate", "MapData");
             Directory.CreateDirectory(dataDir);
-            var geoPath = System.IO.Path.Combine(dataDir, "countries-110m.geojson");
-            if (!File.Exists(geoPath) || new FileInfo(geoPath).Length < 100_000)
+            var geoPath = System.IO.Path.Combine(dataDir, "countries-50m-ne.geojson");
+            if (!File.Exists(geoPath) || new FileInfo(geoPath).Length < 1_000_000)
             {
                 using var http = new HttpClient();
-                http.DefaultRequestHeaders.UserAgent.ParseAdd("BeyondTheGate/0.2");
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("BeyondTheGate/1.0");
                 var bytes = await http.GetByteArrayAsync(WorldDataUrl);
                 await File.WriteAllBytesAsync(geoPath, bytes);
             }
@@ -134,6 +134,19 @@ public partial class MainWindow : Window
         }
     }
 
+    private static string ReadGeoProperty(JsonElement properties, string fallback, params string[] keys)
+    {
+        foreach (var key in keys)
+        {
+            if (properties.TryGetProperty(key, out var value) &&
+                value.ValueKind == JsonValueKind.String &&
+                !string.IsNullOrWhiteSpace(value.GetString()))
+                return value.GetString()!;
+        }
+
+        return fallback;
+    }
+
     private void ParseWorldData(string json)
     {
         _countries.Clear();
@@ -142,8 +155,8 @@ public partial class MainWindow : Window
         foreach (var feature in doc.RootElement.GetProperty("features").EnumerateArray())
         {
             var props = feature.GetProperty("properties");
-            var name = props.TryGetProperty("name", out var n) ? n.GetString() ?? "Unknown" : "Unknown";
-            var code = props.TryGetProperty("ISO3166-1-Alpha-3", out var c) ? c.GetString() ?? "" : "";
+            var name = ReadGeoProperty(props, "Unknown", "NAME", "ADMIN", "name");
+            var code = ReadGeoProperty(props, "", "ADM0_A3", "ISO_A3_EH", "ISO_A3", "ISO3166-1-Alpha-3");
             var geom = feature.GetProperty("geometry");
             var type = geom.GetProperty("type").GetString();
             var coords = geom.GetProperty("coordinates");
@@ -220,28 +233,60 @@ public partial class MainWindow : Window
         _renderedCountries.Clear();
         _countryPaths.Clear();
         _selectedCountryName = null;
-        // Clip every discovery overlay to land geometry. The sea stays untouched.
+        WorldCanvas.SnapsToDevicePixels = true;
+        RenderOptions.SetEdgeMode(WorldCanvas, EdgeMode.Unspecified);
+
+        // Keep all land fills below a dedicated boundary layer. This prevents
+        // neighbouring country fills from painting over the border of an earlier path.
         WorldCanvas.Clip = _landGeometry;
+        Color[] landPalette =
+        [
+            Color.FromRgb(36, 61, 78),
+            Color.FromRgb(39, 68, 80),
+            Color.FromRgb(37, 65, 87),
+            Color.FromRgb(42, 70, 87),
+            Color.FromRgb(34, 65, 72),
+            Color.FromRgb(43, 62, 82)
+        ];
+
         foreach (var country in _countries)
         {
+            var paletteKey = string.IsNullOrWhiteSpace(country.Code) ? country.Name : country.Code;
+            var paletteIndex = paletteKey.Sum(character => (int)character) % landPalette.Length;
             var shape = new System.Windows.Shapes.Path
             {
                 Data = country.Geometry,
-                Fill = new SolidColorBrush(Color.FromRgb(45,67,78)),
-                Stroke = new SolidColorBrush(Color.FromRgb(105,130,143)),
-                StrokeThickness = .65,
+                Fill = new SolidColorBrush(landPalette[paletteIndex]),
+                Stroke = new SolidColorBrush(Color.FromRgb(13, 27, 42)),
+                StrokeThickness = .35,
+                SnapsToDevicePixels = true,
                 Tag = country.Name,
                 ToolTip = $"{country.Name} · {country.Code}"
             };
             shape.MouseLeftButtonDown += Country_Click;
             shape.MouseEnter += Country_MouseEnter;
             shape.MouseLeave += Country_MouseLeave;
-            RegisterCountryShape(country.Name, shape);
             WorldCanvas.Children.Add(shape);
         }
+
+        foreach (var country in _countries)
+        {
+            var boundary = new System.Windows.Shapes.Path
+            {
+                Data = country.Geometry,
+                Fill = Brushes.Transparent,
+                Stroke = new SolidColorBrush(Color.FromRgb(143, 171, 194)),
+                StrokeThickness = .9,
+                SnapsToDevicePixels = true,
+                IsHitTestVisible = false,
+                Tag = country.Name
+            };
+            RegisterCountryShape(country.Name, boundary);
+            WorldCanvas.Children.Add(boundary);
+        }
+
         RefreshMapProgress();
     }
-
 
     private List<Point> GetRevealedMapPoints()
     {
@@ -322,24 +367,24 @@ public partial class MainWindow : Window
     {
         if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
         if (!string.Equals(_selectedCountryName, name, StringComparison.OrdinalIgnoreCase))
-            ApplyCountryStroke(name, new SolidColorBrush(Color.FromRgb(188, 218, 255)), 1.35);
+            ApplyCountryStroke(name, new SolidColorBrush(Color.FromRgb(220, 239, 255)), 1.55);
     }
 
     private void Country_MouseLeave(object sender, MouseEventArgs e)
     {
         if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
         if (!string.Equals(_selectedCountryName, name, StringComparison.OrdinalIgnoreCase))
-            ApplyCountryStroke(name, new SolidColorBrush(Color.FromRgb(105, 130, 143)), .65);
+            ApplyCountryStroke(name, new SolidColorBrush(Color.FromRgb(143, 171, 194)), .9);
     }
 
     private void Country_Click(object sender, MouseButtonEventArgs e)
     {
         if (sender is not System.Windows.Shapes.Path path || path.Tag is not string name) return;
         if (!string.IsNullOrWhiteSpace(_selectedCountryName))
-            ApplyCountryStroke(_selectedCountryName, new SolidColorBrush(Color.FromRgb(105, 130, 143)), .65);
+            ApplyCountryStroke(_selectedCountryName, new SolidColorBrush(Color.FromRgb(143, 171, 194)), .9);
 
         _selectedCountryName = name;
-        ApplyCountryStroke(name, new SolidColorBrush(Color.FromRgb(147, 195, 255)), 1.8);
+        ApplyCountryStroke(name, new SolidColorBrush(Color.FromRgb(187, 225, 255)), 2.25);
         if (_countryTileRanges.TryGetValue(name, out var range))
         {
             var revealed = Math.Clamp(_store.Data.Tiles - range.Start, 0, range.Count);
