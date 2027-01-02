@@ -5,7 +5,7 @@ A Windows desktop workspace for English learning and IELTS-focused practice. The
 ## What is included
 
 - **World Atlas** — interactive country map with progress-based discovery. Geographic data is downloaded on first use and cached locally.
-- **Vocabulary** — nine bundled thematic JSON packs, a personal collection, category filters, search, examples, synonyms and collocations. Review progress is stored separately from the curated vocabulary content.
+- **Vocabulary** — nineteen bundled thematic JSON packs with 300 unique curated entries, plus a personal collection, category filters, search, examples, synonyms and collocations. Review progress is stored separately from the curated vocabulary content.
 - **Grammar Path** — twelve focused topics: Present Simple, Past Simple, Articles, Subject–verb agreement, Present Perfect, Passive Voice, Future forms, Relative clauses, Complex sentences, Inversion, Singular and plural nouns, and Collocations. Quiz answers are checked locally; first-time completion awards progress.
 - **IELTS Reading** — original practice passage, answer checking, explanations and paragraph-level evidence.
 - **IELTS Listening** — original practice script played through an installed Windows English speech voice. This is synthetic practice audio, not an official IELTS recording.
@@ -63,7 +63,7 @@ The automated test project currently contains 80 passing tests covering progress
 
 ## CI, preview packages and releases
 
-The Windows CI workflow runs on pull requests and pushes to `main` or `feature/btg-1.0-foundation`. It restores and builds the app and updater, runs the automated tests, publishes a self-contained Windows x64 preview ZIP, verifies its root executables, nine vocabulary packs and SHA-256 checksum, then uploads the preview artifact. Only the newest preview artifact is retained to keep Actions storage usage low.
+The Windows CI workflow runs on pull requests and pushes to `main` or `feature/btg-1.0-foundation`. It restores and builds the app and updater, runs the automated tests, publishes a self-contained Windows x64 preview ZIP, verifies its root executables, nineteen vocabulary packs and SHA-256 checksum, then uploads the preview artifact. Only the newest push-built preview artifact is retained; pull-request validation does not publish or delete preview packages.
 
 The stable release workflow:
 1. Accepts semantic version tags such as `v1.0.0`, or a manual release run dispatched from `main`.
