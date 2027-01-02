@@ -24,7 +24,7 @@ Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log p
 - [ ] Confirm startup-health signalling does not delay or prevent a normal launch when the updater marker environment variable is absent.
 - [ ] With internet access, confirm the atlas downloads geographic data and renders countries. Restart and confirm the cached map loads.
 - [ ] With network access disabled after the initial map download, confirm cached map and local learning modules remain usable. A first launch without network may show an atlas data warning; it must not crash the app.
-- [ ] Confirm app data is under %LOCALAPPDATA%\\BeyondTheGate\\ and is separate from the installation folder.
+- [ ] Confirm app data is under %LOCALAPPDATA%\BeyondTheGate\ and is separate from the installation folder.
 
 ## 2. Vocabulary and Grammar Path
 
@@ -66,7 +66,7 @@ Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log p
 - [ ] Confirm the updated application renders its main window and remains running before the update is reported successful.
 - [ ] In a disposable test installation, simulate a failed startup after copying. Confirm rollback restores the previous executable and files.
 - [ ] Confirm a failed or mismatched checksum leaves the installation unchanged.
-- [ ] Confirm %LOCALAPPDATA%\\BeyondTheGate\\ progress, recordings and AI settings are not overwritten by the application update.
+- [ ] Confirm %LOCALAPPDATA%\BeyondTheGate\ progress, recordings and AI settings are not overwritten by the application update.
 
 ## 7. Release package and sign-off
 
