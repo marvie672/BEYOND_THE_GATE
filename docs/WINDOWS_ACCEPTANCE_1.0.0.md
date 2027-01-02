@@ -13,7 +13,7 @@ Do not mark this checklist complete from source inspection alone. Run it against
 | Windows edition / build | Windows 11 x64, build `10.0.26300` (edition not recorded). |
 | Device / architecture | Windows 11 desktop, x64 |
 | Tester / date | `marvie672` (user-confirmed desktop test) / 2027-01-02 |
-| Result | **PASS** — user confirmed completion of all Windows desktop acceptance checks on the v1.0.0 preview build. |
+| Result | PASS |
 
 Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log path.
 
