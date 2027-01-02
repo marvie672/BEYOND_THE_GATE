@@ -19,8 +19,7 @@ public static class IeltsFeedbackPromptBuilder
             organisation, vocabulary range and grammatical accuracy.
             Identify specific examples from the transcript and suggest more natural alternatives.
             Do not infer speaking fluency, pace, pauses, hesitation, pronunciation, intonation or
-            delivery from a text transcript. State clearly that these audio features cannot be
-            reliably assessed from text alone.
+            delivery from a text transcript. State clearly: these audio features cannot be reliably assessed from text alone.
             Give one short follow-up speaking task.
 
             Prompt:
