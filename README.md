@@ -6,7 +6,7 @@ A Windows desktop workspace for English learning and IELTS-focused practice. The
 
 - **World Atlas** — interactive country map with progress-based discovery. Geographic data is downloaded on first use and cached locally.
 - **Vocabulary** — nine bundled thematic JSON packs, a personal collection, category filters, search, examples, synonyms and collocations. Review progress is stored separately from the curated vocabulary content.
-- **Grammar Path** — ten focused topics: Present Simple, Past Simple, Articles, Subject–verb agreement, Present Perfect, Passive Voice, Future forms, Relative clauses, Complex sentences and Inversion. Quiz answers are checked locally; first-time completion awards progress.
+- **Grammar Path** — twelve focused topics: Present Simple, Past Simple, Articles, Subject–verb agreement, Present Perfect, Passive Voice, Future forms, Relative clauses, Complex sentences, Inversion, Singular and plural nouns, and Collocations. Quiz answers are checked locally; first-time completion awards progress.
 - **IELTS Reading** — original practice passage, answer checking, explanations and paragraph-level evidence.
 - **IELTS Listening** — original practice script played through an installed Windows English speech voice. This is synthetic practice audio, not an official IELTS recording.
 - **IELTS Writing Academic** — Task 1 report and Task 2 essay practice, separate local drafts, word targets and timers. Optional AI feedback is learning guidance, not an official band score.

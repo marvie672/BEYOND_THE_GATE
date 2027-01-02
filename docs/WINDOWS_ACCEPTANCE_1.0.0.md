@@ -1,0 +1,78 @@
+# Windows acceptance checklist — v1.0.0
+
+**Purpose:** record the real desktop checks that GitHub Actions cannot perform. A green CI run proves compilation, automated tests and package structure; it does not prove that the application behaves correctly on a user's Windows desktop.
+
+Do not mark this checklist complete from source inspection alone. Run it against the exact preview/release build on a disposable Windows test profile or virtual machine. Do not experiment with corruption or rollback against a user's only copy of their progress.
+
+## Test record
+
+| Field | Value |
+|---|---|
+| Build commit | |
+| Package version | |
+| Windows edition / build | |
+| Device / architecture | Windows x64 |
+| Tester / date | |
+| Result | Not run |
+
+Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log path.
+
+## 1. Installation and first launch
+
+- [ ] Extract the Windows x64 ZIP into a clean test folder. Confirm BeyondTheGate.exe and BeyondTheGate.Updater.exe are present at the package root.
+- [ ] Launch the application. Confirm the main window renders and navigation is responsive.
+- [ ] Confirm startup-health signalling does not delay or prevent a normal launch when the updater marker environment variable is absent.
+- [ ] With internet access, confirm the atlas downloads geographic data and renders countries. Restart and confirm the cached map loads.
+- [ ] With network access disabled after the initial map download, confirm cached map and local learning modules remain usable. A first launch without network may show an atlas data warning; it must not crash the app.
+- [ ] Confirm app data is under %LOCALAPPDATA%\\BeyondTheGate\\ and is separate from the installation folder.
+
+## 2. Vocabulary and Grammar Path
+
+- [ ] Open each of the nine bundled vocabulary packs. Check search, category filters, examples, synonyms and collocations.
+- [ ] Add a personal word, close and reopen the app, and confirm the word and its progress remain available.
+- [ ] Complete a vocabulary answer and confirm XP/progress changes once; repeat the same item and ensure the app follows its intended repeat-reward rule.
+- [ ] Open all twelve Grammar Path topics. Confirm each topic presents three questions with feedback and a final result.
+- [ ] Complete a topic for the first time, restart the app and confirm completion is retained. Retake it and confirm progress is not awarded twice.
+
+## 3. IELTS practice
+
+- [ ] Reading: answer all five questions, submit, verify the result, explanations and paragraph evidence. Confirm submit rejects an incomplete answer set. Confirm the timer starts on the first answer and resets on retry.
+- [ ] Listening: select an installed English Windows voice, play the synthetic audio, and answer all four questions. Confirm no more than two plays are allowed and the transcript unlocks on submission. Confirm the UI explains that this is synthetic practice, not an official IELTS recording.
+- [ ] Writing: switch between Academic Task 1 and Task 2. Confirm separate drafts, the 150/250 word targets, separate prompts and the 20/40 minute timers. Save, restart and verify both drafts.
+- [ ] Speaking: verify Parts 1, 2 and 3 show the correct prompt and time limits. Start and stop a microphone recording, play it back, transcribe when an English recognizer is installed, edit the transcript and restart the app to confirm autosave.
+- [ ] Verify missing microphone, voice or speech-recognition components produce a useful status message rather than a crash.
+
+## 4. AI privacy and failure handling
+
+- [ ] Configure an HTTPS Chat Completions endpoint, model and API key. Save and restart; confirm settings persist and the key is not stored as plaintext in ai-settings.json.
+- [ ] Confirm invalid HTTP URLs, URLs with embedded credentials and malformed endpoints are rejected.
+- [ ] Trigger a normal AI request. Confirm the review dialog shows the configured destination, model, system prompt and exact learner context before sending.
+- [ ] Select Cancel and verify the provider receives no request.
+- [ ] Confirm a request only reaches the configured provider after explicit approval. Verify error messages for timeout, invalid responses and missing configuration.
+- [ ] Confirm the user is not shown an official IELTS band score or a pronunciation judgement based only on transcript text.
+
+## 5. Progress persistence and recovery
+
+- [ ] Save vocabulary, grammar completion, IELTS drafts and practice history. Close and reopen; confirm the data is retained.
+- [ ] On a disposable test profile, simulate an invalid primary progress file with a valid .bak. Confirm the damaged file is preserved, the backup is restored and the app explains the recovery.
+- [ ] On a separate disposable profile, simulate invalid primary and backup files. Confirm the app starts with a new profile and preserves both original files for manual recovery.
+- [ ] Confirm the normal save path leaves no temporary .tmp files after a successful write.
+
+## 6. Updater and rollback
+
+- [ ] Install an older test build and update to the candidate build using the in-app update flow.
+- [ ] Confirm the updater verifies the package SHA-256 before modifying installation files.
+- [ ] Confirm the updater creates a separate file-level backup before copying the update.
+- [ ] Confirm the updated application renders its main window and remains running before the update is reported successful.
+- [ ] In a disposable test installation, simulate a failed startup after copying. Confirm rollback restores the previous executable and files.
+- [ ] Confirm a failed or mismatched checksum leaves the installation unchanged.
+- [ ] Confirm %LOCALAPPDATA%\\BeyondTheGate\\ progress, recordings and AI settings are not overwritten by the application update.
+
+## 7. Release package and sign-off
+
+- [ ] Confirm the ZIP contains both root executables and all nine vocabulary JSON packs.
+- [ ] Recalculate SHA-256 and compare it with the published .sha256 manifest.
+- [ ] Confirm release metadata points to the matching tag and assets.
+- [ ] Confirm all GitHub Actions build, test, publish and package-validation steps are green.
+
+**Release decision:** do not merge the 1.0 PR or publish the v1.0.0 tag until the automated gates and the relevant real-Windows checks above have been completed and recorded.

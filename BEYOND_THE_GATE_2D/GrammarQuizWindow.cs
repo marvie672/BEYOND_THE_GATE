@@ -94,10 +94,11 @@ public sealed class GrammarQuizView : UserControl
     [
         "present-simple", "past-simple", "articles", "subject-verb",
         "present-perfect", "passive", "future-simple", "relative-clauses",
-        "complex-sentences", "inversion"
+        "complex-sentences", "inversion", "singular-plural", "collocations"
     ];
 
-    public static IReadOnlyList<string> SupportedTopicIds => TopicIds;
+    private static readonly IReadOnlyList<string> ReadOnlyTopicIds = Array.AsReadOnly(TopicIds);
+    public static IReadOnlyList<string> SupportedTopicIds => ReadOnlyTopicIds;
 
     public static int GetQuestionCount(string topicId) => BuildQuestions(topicId).Length;
 
@@ -152,6 +153,16 @@ public sealed class GrammarQuizView : UserControl
             new("Rarely ___ such a useful explanation.", ["I have heard", "have I heard", "I heard"], 1, "Negative adverbials such as rarely at the beginning of a sentence require subject–auxiliary inversion."),
             new("Not only ___ the course, but she also received a scholarship.", ["she completed", "did she complete", "she did complete"], 1, "After not only at the beginning, invert the auxiliary and subject."),
             new("Under no circumstances ___ personal details with strangers.", ["you should share", "should you share", "you share"], 1, "Under no circumstances triggers inversion: modal verb before the subject.")
+        ],
+        "singular-plural" => [
+            new("A number of students ___ interested in the exchange programme.", ["is", "are", "be"], 1, "A number of + plural noun normally takes a plural verb: are."),
+            new("The information ___ available on the university website.", ["is", "are", "be"], 0, "Information is an uncountable noun and takes a singular verb."),
+            new("There are ___ reasons to improve public transport.", ["much", "many", "a little"], 1, "Use many with plural countable nouns such as reasons.")
+        ],
+        "collocations" => [
+            new("Which phrase is the natural collocation?", ["do a decision", "make a decision", "build a decision"], 1, "Make a decision is the standard verb–noun collocation."),
+            new("We should ___ attention to the main trend in the graph.", ["make", "do", "pay"], 2, "Pay attention is the natural collocation."),
+            new("The study provides ___ evidence of a link between sleep and concentration.", ["strong", "tall", "deep"], 0, "Strong evidence is a common adjective–noun collocation.")
         ],
         _ => throw new ArgumentOutOfRangeException(nameof(id), id, "Unsupported grammar topic.")
     };

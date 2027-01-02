@@ -47,7 +47,9 @@ public partial class MainWindow : Window
         ("future-simple","Future forms","Predictions, arrangements and future time clauses."),
         ("relative-clauses","Relative clauses","Adding precise information about people, places and things."),
         ("complex-sentences","Complex sentences","Connecting ideas with reasons, contrast and conditions."),
-        ("inversion","Inversion","Using advanced word order for emphasis.")
+        ("inversion","Inversion","Using advanced word order for emphasis."),
+        ("singular-plural","Singular and plural nouns","Countable and uncountable nouns and subject–verb agreement."),
+        ("collocations","Collocations","Choosing natural combinations of verbs, nouns and adjectives.")
     ];
 
     public MainWindow()
