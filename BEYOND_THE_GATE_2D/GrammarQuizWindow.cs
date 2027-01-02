@@ -418,7 +418,8 @@ public sealed class GrammarQuizView : UserControl
             ["Choose a natural verb for a noun: make a mistake, take action, pay attention.", "Choose precise adjectives: strong evidence, heavy traffic, major challenge.", "Learn common prepositions as part of the phrase: responsible for, interested in."],
             [new("Governments should take effective action to reduce pollution.", "Правительствам следует принять эффективные меры для снижения загрязнения."), new("The study provides strong evidence of a link.", "Исследование предоставляет убедительные доказательства связи."), new("Education can have a significant impact on employment.", "Образование может существенно повлиять на занятость.")],
             "Avoid translating word for word from Russian: do a decision is incorrect; make a decision is the natural collocation.",
-            "Collocations improve Lexical Resource in IELTS. Prefer accurate, topic-specific combinations over rare words used unnaturally.")
+            "Collocations improve Lexical Resource in IELTS. Prefer accurate, topic-specific combinations over rare words used unnaturally."),
+        _ => throw new ArgumentOutOfRangeException(nameof(topicId), topicId, "Unsupported grammar topic.")
     };
 
     private static Question[] BuildQuestions(string id) => id switch
