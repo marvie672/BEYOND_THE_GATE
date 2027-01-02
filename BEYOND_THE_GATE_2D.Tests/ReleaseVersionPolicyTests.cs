@@ -19,6 +19,12 @@ public sealed class ReleaseVersionPolicyTests
     }
 
     [TestMethod]
+    public void IsNewerRelease_AcceptsValidPreviewAndBuildMetadata()
+    {
+        Assert.IsTrue(ReleaseVersionPolicy.IsNewerRelease("v1.0.0", "1.0.0-preview+build.42"));
+    }
+
+    [TestMethod]
     public void IsNewerRelease_DoesNotOfferMatchingStableVersionAgain()
     {
         Assert.IsFalse(ReleaseVersionPolicy.IsNewerRelease("v1.0.0", "1.0.0"));
@@ -42,6 +48,9 @@ public sealed class ReleaseVersionPolicyTests
     [DataRow("1.0")]
     [DataRow("1.0.0-")]
     [DataRow("1.0.0-preview+")]
+    [DataRow("1.0.0+build..42")]
+    [DataRow("1.0.0-preview..1")]
+    [DataRow("1.0.0-preview.01")]
     [DataRow("")]
     public void IsNewerRelease_RejectsInvalidInstalledVersion(string installedVersion)
     {
