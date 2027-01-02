@@ -15,7 +15,7 @@ A Windows desktop workspace for English learning and IELTS-focused practice. The
 
 ## Platform and requirements
 
-- Windows desktop application built with WPF on **.NET 9**.
+- Windows desktop application built with WPF on **.NET 10**.
 - Release target: **Windows x64**, self-contained single-file application and a separate updater.
 - Core vocabulary, grammar checks, draft storage and progress tracking run locally.
 - Internet is needed for the initial World Atlas data download and for any remote AI request. The map data is cached after download.
@@ -48,7 +48,7 @@ The updater does not package or intentionally replace the user's Local AppData d
 
 ## Build and test on Windows
 
-Install the .NET 9 SDK, then build the application and updater:
+Install the .NET 10 SDK, then build the application and updater:
 
 ```powershell
 dotnet restore .\BEYOND_THE_GATE_2D\BEYOND_THE_GATE.csproj
