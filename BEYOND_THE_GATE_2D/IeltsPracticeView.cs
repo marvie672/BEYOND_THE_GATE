@@ -653,6 +653,13 @@ public sealed class IeltsPracticeView : UserControl, IDisposable
                 Padding = new Thickness(5, 2, 5, 2),
                 Tag = option
             };
+            radio.Checked += (_, _) =>
+            {
+                // Start Reading timing when the learner first interacts with an answer.
+                // Listening timing starts with the first audio play, not when questions are opened.
+                if (ReferenceEquals(destination, _readingControls))
+                    _readingStartedAt ??= DateTime.UtcNow;
+            };
             choices[option] = radio;
             group.Children.Add(radio);
         }
