@@ -63,7 +63,7 @@ The automated test project currently contains 80 passing tests covering progress
 
 ## CI, preview packages and releases
 
-The Windows CI workflow runs on pull requests and pushes to `main` or `feature/btg-1.0-foundation`. It restores and builds the app and updater, runs the automated tests, publishes a self-contained Windows x64 preview ZIP, verifies its root executables, nineteen vocabulary packs and SHA-256 checksum, then uploads the preview artifact. Only the newest push-built preview artifact is retained; pull-request validation does not publish or delete preview packages.
+The Windows CI workflow runs on pull requests and pushes to `main` or `feature/btg-1.0-foundation`. It restores and builds the app and updater, runs the automated tests, publishes a self-contained Windows x64 preview ZIP, verifies its root executables, nineteen vocabulary packs and SHA-256 checksum, then uploads the preview artifact. Each pull-request and feature-branch push creates a uniquely named preview artifact. This avoids concurrent runs overwriting or deleting one another's downloads; artifacts are retained for seven days.
 
 The stable release workflow:
 1. Accepts semantic version tags such as `v1.0.0`, or a manual release run dispatched from `main`.
