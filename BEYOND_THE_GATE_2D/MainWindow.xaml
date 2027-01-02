@@ -2,7 +2,7 @@
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
- Title="BEYOND THE GATE" Icon="Assets/BTG.ico" Width="1600" Height="1000" MinWidth="1180" MinHeight="760"
+ Title="BEYOND THE GATE" Width="1600" Height="1000" MinWidth="1180" MinHeight="760"
  WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen" Background="#101A2A" Foreground="#F1EEE7"
  FontFamily="Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
  <shell:WindowChrome.WindowChrome>
