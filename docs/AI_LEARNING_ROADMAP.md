@@ -12,7 +12,7 @@ Build an English-learning companion that helps the learner understand, practise 
 
 - **AI Learning Coach:** an optional user-configured HTTPS Chat Completions endpoint, model name and API key. The key is protected with Windows DPAPI for the current Windows user. Requests have a timeout, response-size bound and response-shape validation. Every request now opens a confirmation showing the destination, model, built-in tutor instructions and exact learner context before transmission; cancelling sends nothing. Learner context is limited to 20,000 characters.
 - **Vocabulary AI action:** sends the selected word, supplied meaning, example, level, synonyms and collocations as context. The prompt asks for learner-level explanations, examples, a common usage mistake and an active follow-up question.
-- **Grammar Path:** six deterministic locally checked topics. The AI Coach can answer learner-entered grammar questions, but the grammar quiz itself is not yet a dedicated adaptive AI tutor.
+- **Grammar Path:** ten deterministic locally checked topics covering Present Simple, Past Simple, articles, subject–verb agreement, Present Perfect, passive voice, future forms, relative clauses, complex sentences and inversion. The AI Coach can answer learner-entered grammar questions, but the grammar quiz itself is not yet a dedicated adaptive AI tutor.
 - **IELTS Reading:** original passage and locally checked questions, with explanations and specific paragraph evidence.
 - **IELTS Listening:** original listening script rendered through an installed Windows English speech voice. It is synthetic practice, not an official IELTS recording. It is not analysed by an audio-capable AI model.
 - **IELTS Writing Academic:** Task 1 and Task 2 prompts, separate local drafts, word targets, timers and optional user-triggered AI feedback. Feedback is for learning and does not assign an official IELTS band score.
@@ -77,7 +77,7 @@ Keep requests asynchronous, cancellable, time-bounded and context-bounded. API k
 
 ### Priority 4 — Privacy and local model
 
-- Add a context preview before sending learner text to a remote service.
+- Keep the per-request context preview and explicit consent flow covered by Windows acceptance tests; add clear-history and export controls if AI conversation history is introduced.
 - Add clear-history and export controls if AI conversation history is introduced.
 - Evaluate local models using a fixed benchmark for grammar explanations, vocabulary examples, IELTS feedback, evidence grounding, latency, memory use and Russian/English quality.
 - Compare privacy, cost, reliability and quality before adding more providers.
