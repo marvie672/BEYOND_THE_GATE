@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "cost of living",
+    "Meaning": "стоимость жизни",
+    "Example": "The cost of living has risen faster than wages in many urban areas.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "living expenses",
+      "everyday costs"
+    ],
+    "Collocations": [
+      "rising cost of living",
+      "cost-of-living crisis"
+    ],
+    "AcceptedAnswers": [
+      "стоимость жизни"
+    ]
+  },
+  {
+    "Word": "disposable income",
+    "Meaning": "располагаемый доход",
+    "Example": "Households with higher disposable income tend to spend more on leisure.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "after-tax income",
+      "spending power"
+    ],
+    "Collocations": [
+      "increase disposable income",
+      "disposable income levels"
+    ],
+    "AcceptedAnswers": [
+      "располагаемый доход"
+    ]
+  },
+  {
+    "Word": "economic disparity",
+    "Meaning": "экономическое неравенство",
+    "Example": "Economic disparity can limit access to education and housing.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "income gap",
+      "financial inequality"
+    ],
+    "Collocations": [
+      "widen economic disparities",
+      "regional economic disparity"
+    ],
+    "AcceptedAnswers": [
+      "экономическое неравенство"
+    ]
+  },
+  {
+    "Word": "financial literacy",
+    "Meaning": "финансовая грамотность",
+    "Example": "Financial literacy helps young adults manage savings and debt.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "money management skills",
+      "financial knowledge"
+    ],
+    "Collocations": [
+      "improve financial literacy",
+      "financial literacy education"
+    ],
+    "AcceptedAnswers": [
+      "финансовая грамотность"
+    ]
+  },
+  {
+    "Word": "household budget",
+    "Meaning": "бюджет домохозяйства",
+    "Example": "Rising energy bills put pressure on the household budget.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "family budget",
+      "domestic finances"
+    ],
+    "Collocations": [
+      "balance a household budget",
+      "household budget planning"
+    ],
+    "AcceptedAnswers": [
+      "бюджет домохозяйства"
+    ]
+  },
+  {
+    "Word": "living wage",
+    "Meaning": "прожиточный минимум; достойная зарплата",
+    "Example": "Campaigners argue that every worker should receive a living wage.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "minimum decent pay",
+      "adequate wage"
+    ],
+    "Collocations": [
+      "pay a living wage",
+      "living-wage policy"
+    ],
+    "AcceptedAnswers": [
+      "прожиточный минимум"
+    ]
+  },
+  {
+    "Word": "market demand",
+    "Meaning": "рыночный спрос",
+    "Example": "Market demand for electric vehicles has increased in recent years.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "consumer demand",
+      "market appetite"
+    ],
+    "Collocations": [
+      "meet market demand",
+      "increase in market demand"
+    ],
+    "AcceptedAnswers": [
+      "рыночный спрос"
+    ]
+  },
+  {
+    "Word": "purchasing power",
+    "Meaning": "покупательная способность",
+    "Example": "Inflation can reduce the purchasing power of ordinary households.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "buying power",
+      "consumer capacity"
+    ],
+    "Collocations": [
+      "loss of purchasing power",
+      "protect purchasing power"
+    ],
+    "AcceptedAnswers": [
+      "покупательная способность"
+    ]
+  },
+  {
+    "Word": "supply and demand",
+    "Meaning": "спрос и предложение",
+    "Example": "The relationship between supply and demand affects the price of goods.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "market forces",
+      "market balance"
+    ],
+    "Collocations": [
+      "law of supply and demand",
+      "changes in supply and demand"
+    ],
+    "AcceptedAnswers": [
+      "спрос и предложение"
+    ]
+  },
+  {
+    "Word": "trade deficit",
+    "Meaning": "дефицит торгового баланса",
+    "Example": "A trade deficit occurs when a country imports more than it exports.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "negative trade balance",
+      "import surplus"
+    ],
+    "Collocations": [
+      "record a trade deficit",
+      "reduce the trade deficit"
+    ],
+    "AcceptedAnswers": [
+      "дефицит торгового баланса"
+    ]
+  },
+  {
+    "Word": "trade surplus",
+    "Meaning": "положительное сальдо торгового баланса",
+    "Example": "A trade surplus means that the value of exports exceeds imports.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "positive trade balance",
+      "export surplus"
+    ],
+    "Collocations": [
+      "run a trade surplus",
+      "large trade surplus"
+    ],
+    "AcceptedAnswers": [
+      "положительное сальдо торгового баланса"
+    ]
+  },
+  {
+    "Word": "foreign investment",
+    "Meaning": "иностранные инвестиции",
+    "Example": "Foreign investment can create jobs and support infrastructure projects.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "overseas investment",
+      "international capital"
+    ],
+    "Collocations": [
+      "attract foreign investment",
+      "foreign investment flows"
+    ],
+    "AcceptedAnswers": [
+      "иностранные инвестиции"
+    ]
+  },
+  {
+    "Word": "gross domestic product",
+    "Meaning": "валовой внутренний продукт",
+    "Example": "Gross domestic product is commonly used to measure economic activity.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "GDP",
+      "national output"
+    ],
+    "Collocations": [
+      "GDP growth",
+      "gross domestic product per capita"
+    ],
+    "AcceptedAnswers": [
+      "валовой внутренний продукт"
+    ]
+  },
+  {
+    "Word": "interest rate",
+    "Meaning": "процентная ставка",
+    "Example": "A higher interest rate can make borrowing more expensive.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "borrowing rate",
+      "cost of credit"
+    ],
+    "Collocations": [
+      "raise interest rates",
+      "interest-rate policy"
+    ],
+    "AcceptedAnswers": [
+      "процентная ставка"
+    ]
+  },
+  {
+    "Word": "price volatility",
+    "Meaning": "нестабильность цен",
+    "Example": "Price volatility can make it difficult for businesses to plan ahead.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "price fluctuation",
+      "market instability"
+    ],
+    "Collocations": [
+      "high price volatility",
+      "reduce price volatility"
+    ],
+    "AcceptedAnswers": [
+      "нестабильность цен"
+    ]
+  },
+  {
+    "Word": "profit margin",
+    "Meaning": "рентабельность; маржа прибыли",
+    "Example": "A narrow profit margin can make small businesses vulnerable to rising costs.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "profit rate",
+      "margin"
+    ],
+    "Collocations": [
+      "increase profit margins",
+      "profit-margin pressure"
+    ],
+    "AcceptedAnswers": [
+      "рентабельность"
+    ]
+  },
+  {
+    "Word": "public debt",
+    "Meaning": "государственный долг",
+    "Example": "Governments may borrow money to finance major public projects.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "national debt",
+      "government borrowing"
+    ],
+    "Collocations": [
+      "reduce public debt",
+      "public-debt level"
+    ],
+    "AcceptedAnswers": [
+      "государственный долг"
+    ]
+  },
+  {
+    "Word": "standard of living",
+    "Meaning": "уровень жизни",
+    "Example": "Access to healthcare and education can improve the standard of living.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "living standard",
+      "material well-being"
+    ],
+    "Collocations": [
+      "raise the standard of living",
+      "high standard of living"
+    ],
+    "AcceptedAnswers": [
+      "уровень жизни"
+    ]
+  },
+  {
+    "Word": "consumer confidence",
+    "Meaning": "потребительская уверенность",
+    "Example": "Consumer confidence often falls during periods of economic uncertainty.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "C1",
+    "Synonyms": [
+      "consumer optimism",
+      "spending confidence"
+    ],
+    "Collocations": [
+      "boost consumer confidence",
+      "consumer confidence index"
+    ],
+    "AcceptedAnswers": [
+      "потребительская уверенность"
+    ]
+  },
+  {
+    "Word": "economic recovery",
+    "Meaning": "экономическое восстановление",
+    "Example": "Investment and employment growth can support economic recovery.",
+    "Category": "Economy, Finance & Markets",
+    "Level": "B2",
+    "Synonyms": [
+      "rebound",
+      "recovery"
+    ],
+    "Collocations": [
+      "support economic recovery",
+      "signs of economic recovery"
+    ],
+    "AcceptedAnswers": [
+      "экономическое восстановление"
+    ]
+  }
+]
