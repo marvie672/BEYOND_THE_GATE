@@ -23,8 +23,8 @@ public static class ReleaseVersionPolicy
 
         var numeric = value[1..];
         if (!TryParseNumericCore(numeric, allowFourParts: false, out var version)
-            || numeric.Contains('-', StringComparison.Ordinal)
-            || numeric.Contains('+', StringComparison.Ordinal))
+            || numeric.Contains('-')
+            || numeric.Contains('+'))
             throw new FormatException("Release tag must use the stable vMAJOR.MINOR.PATCH format.");
 
         return new ParsedVersion(version, IsPrerelease: false);
