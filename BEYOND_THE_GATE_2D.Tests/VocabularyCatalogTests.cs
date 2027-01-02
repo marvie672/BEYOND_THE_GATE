@@ -95,7 +95,7 @@ public sealed class VocabularyCatalogTests
     public void Load_ReadsAllBundledThematicPacksWithoutDuplicateWords()
     {
         var catalog = new VocabularyCatalog();
-        var result = catalog.Load();
+        var result = LoadBundledVocabulary(catalog);
 
         Assert.IsTrue(result.Count >= 140, $"Expected the bundled vocabulary packs to contain at least 140 entries, got {result.Count}.");
         Assert.IsTrue(result.Any(word => word.Category == "Academic Core"));
@@ -125,7 +125,7 @@ public sealed class VocabularyCatalogTests
     public void Load_BundledVocabularyEntriesHaveCompleteLearningContent()
     {
         var catalog = new VocabularyCatalog();
-        var result = catalog.Load();
+        var result = LoadBundledVocabulary(catalog);
 
         var incompleteWords = result
             .Where(entry =>
@@ -149,5 +149,10 @@ public sealed class VocabularyCatalogTests
             incompleteWords,
             $"Every bundled word must include a definition, example, category, level, synonyms, collocations and accepted answers. Incomplete entries: {string.Join(", ", incompleteWords)}");
     }
+
+    private static IReadOnlyList<WordCard> LoadBundledVocabulary(VocabularyCatalog catalog) =>
+        catalog.Load(
+            additionalPackDirectories: [Path.Combine(AppContext.BaseDirectory, "Content", "Vocabulary")],
+            includeBundledPackDirectories: false);
 
 }
