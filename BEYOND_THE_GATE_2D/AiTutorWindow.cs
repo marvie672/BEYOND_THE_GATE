@@ -382,8 +382,7 @@ public sealed class AiTutorView : UserControl
         _lastAnswer = markdown;
         _expandAnswerButton.IsEnabled = true;
         _answerContent.Children.Clear();
-        foreach (var element in BuildMarkdownContent(markdown).Children.Cast<UIElement>().ToArray())
-            _answerContent.Children.Add(element);
+        _answerContent.Children.Add(BuildMarkdownContent(markdown));
         _answerScroll.ScrollToTop();
     }
 
@@ -441,7 +440,7 @@ public sealed class AiTutorView : UserControl
 
         void AddCodeBlock()
         {
-            var border = new Border
+            result.Children.Add(new Border
             {
                 Background = Brush("#091421"),
                 BorderBrush = Brush("#2D435D"),
@@ -457,37 +456,33 @@ public sealed class AiTutorView : UserControl
                     Foreground = Brush("#C8D8EC"),
                     TextWrapping = TextWrapping.Wrap
                 }
-            };
-            result.Children.Add(border);
+            });
             codeLines.Clear();
         }
 
         foreach (var rawLine in markdown.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
         {
-            var line = rawLine.TrimEnd();
-            if (line.TrimStart().StartsWith("```", StringComparison.Ordinal))
+            var trimmed = rawLine.Trim();
+            if (trimmed.StartsWith("```", StringComparison.Ordinal))
             {
-                AddParagraph();
                 if (inCode) AddCodeBlock();
+                else AddParagraph();
                 inCode = !inCode;
                 continue;
             }
             if (inCode)
             {
-                codeLines.Add(line);
+                codeLines.Add(rawLine.TrimEnd());
                 continue;
             }
-
-            var trimmed = line.Trim();
             if (trimmed.Length == 0)
             {
                 AddParagraph();
                 continue;
             }
-
-            AddParagraph();
             if (trimmed is "---" or "***" or "___")
             {
+                AddParagraph();
                 result.Children.Add(new Border
                 {
                     Height = 1,
@@ -500,6 +495,7 @@ public sealed class AiTutorView : UserControl
             var heading = System.Text.RegularExpressions.Regex.Match(trimmed, @"^(#{1,3})\s+(.+)$");
             if (heading.Success)
             {
+                AddParagraph();
                 var level = heading.Groups[1].Value.Length;
                 var title = new TextBlock
                 {
@@ -518,32 +514,39 @@ public sealed class AiTutorView : UserControl
             var bullet = System.Text.RegularExpressions.Regex.Match(trimmed, @"^[-*+]\s+(.+)$");
             var numbered = System.Text.RegularExpressions.Regex.Match(trimmed, @"^(\d+[.)])\s+(.+)$");
             var quote = trimmed.StartsWith("> ", StringComparison.Ordinal);
-            var content = bullet.Success ? "•  " + bullet.Groups[1].Value
-                : numbered.Success ? numbered.Groups[1].Value + "  " + numbered.Groups[2].Value
-                : quote ? trimmed[2..] : trimmed;
-
-            var textBlock = new TextBlock
+            if (bullet.Success || numbered.Success || quote)
             {
-                FontFamily = new FontFamily("Segoe UI"),
-                FontSize = 14,
-                LineHeight = 22,
-                Foreground = quote ? Brush("#B8CAE0") : Brush("#E2EAF5"),
-                TextWrapping = TextWrapping.Wrap,
-                Margin = new Thickness(bullet.Success || numbered.Success ? 13 : quote ? 16 : 0, 1, 0, 7)
-            };
-            AddInlineMarkdown(textBlock, content);
-            if (quote)
-            {
-                result.Children.Add(new Border
+                AddParagraph();
+                var content = bullet.Success ? "•  " + bullet.Groups[1].Value
+                    : numbered.Success ? numbered.Groups[1].Value + "  " + numbered.Groups[2].Value
+                    : trimmed[2..];
+                var textBlock = new TextBlock
                 {
-                    BorderBrush = Brush("#6485B7"),
-                    BorderThickness = new Thickness(3, 0, 0, 0),
-                    Padding = new Thickness(12, 2, 0, 2),
-                    Margin = new Thickness(0, 2, 0, 8),
-                    Child = textBlock
-                });
+                    FontFamily = new FontFamily("Segoe UI"),
+                    FontSize = 14,
+                    LineHeight = 22,
+                    Foreground = quote ? Brush("#B8CAE0") : Brush("#E2EAF5"),
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(bullet.Success || numbered.Success ? 13 : 16, 1, 0, 7)
+                };
+                AddInlineMarkdown(textBlock, content);
+                if (quote)
+                {
+                    result.Children.Add(new Border
+                    {
+                        BorderBrush = Brush("#6485B7"),
+                        BorderThickness = new Thickness(3, 0, 0, 0),
+                        Padding = new Thickness(12, 2, 0, 2),
+                        Margin = new Thickness(0, 2, 0, 8),
+                        Child = textBlock
+                    });
+                }
+                else result.Children.Add(textBlock);
+                continue;
             }
-            else result.Children.Add(textBlock);
+
+            if (paragraph.Length > 0) paragraph.Append(' ');
+            paragraph.Append(trimmed);
         }
 
         AddParagraph();
