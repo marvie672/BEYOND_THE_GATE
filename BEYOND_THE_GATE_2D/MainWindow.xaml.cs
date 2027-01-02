@@ -209,8 +209,11 @@ public partial class MainWindow : Window
         for (int x = 3; x < 898; x += 12)
         {
             var sample = new Point(x + 2, y + 2);
-            if (!_landGeometry.FillContains(sample)) continue;
-            var owner = _countries.FirstOrDefault(country => country.Geometry.FillContains(sample));
+            // The higher-detail 1:50m data contains more polygon vertices. Test
+            // bounding boxes first so point-in-polygon checks only run on nearby countries.
+            var owner = _countries.FirstOrDefault(country =>
+                country.Geometry.Bounds.Contains(sample) &&
+                country.Geometry.FillContains(sample));
             if (owner.Name is null) continue;
             if (!cellsByCountry.TryGetValue(owner.Name, out var cells))
                 cellsByCountry[owner.Name] = cells = [];
