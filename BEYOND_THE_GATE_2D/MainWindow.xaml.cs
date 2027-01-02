@@ -490,10 +490,11 @@ public partial class MainWindow : Window
             using var doc = JsonDocument.Parse(json);
             var root = doc.RootElement;
             var tag = root.GetProperty("tag_name").GetString() ?? "v0.0.0";
-            var versionText = tag.TrimStart('v','V');
-            if (!Version.TryParse(versionText, out var latest)) throw new InvalidDataException("Invalid version tag in GitHub Release: " + tag);
-            var current = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1,0,0);
-            if (latest <= current)
+            var current = Assembly.GetExecutingAssembly()
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+                ?? Assembly.GetExecutingAssembly().GetName().Version?.ToString()
+                ?? "0.0.0";
+            if (!ReleaseVersionPolicy.IsNewerRelease(tag, current))
             {
                 HeaderSubtitle.Text = "You are using the latest version.";
                 MessageBox.Show($"BEYOND THE GATE is up to date.\\nInstalled: {current}", "Updates", MessageBoxButton.OK, MessageBoxImage.Information);
