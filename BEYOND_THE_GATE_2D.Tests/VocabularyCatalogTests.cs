@@ -121,4 +121,33 @@ public sealed class VocabularyCatalogTests
 
         CollectionAssert.AreEqual(new[] { "Education", "Technology" }, categories.ToArray());
     }
+    [TestMethod]
+    public void Load_BundledVocabularyEntriesHaveCompleteLearningContent()
+    {
+        var catalog = new VocabularyCatalog();
+        var result = catalog.Load();
+
+        var incompleteWords = result
+            .Where(entry =>
+                string.IsNullOrWhiteSpace(entry.Word) ||
+                string.IsNullOrWhiteSpace(entry.Meaning) ||
+                string.IsNullOrWhiteSpace(entry.Example) ||
+                string.IsNullOrWhiteSpace(entry.Category) ||
+                string.IsNullOrWhiteSpace(entry.Level) ||
+                entry.Synonyms is null || entry.Synonyms.Count == 0 ||
+                entry.Synonyms.Any(string.IsNullOrWhiteSpace) ||
+                entry.Collocations is null || entry.Collocations.Count == 0 ||
+                entry.Collocations.Any(string.IsNullOrWhiteSpace) ||
+                entry.AcceptedAnswers is null || entry.AcceptedAnswers.Count == 0 ||
+                entry.AcceptedAnswers.Any(string.IsNullOrWhiteSpace))
+            .Select(entry => entry.Word)
+            .ToArray();
+
+        Assert.AreEqual(0, catalog.Warnings.Count, "Bundled vocabulary packs should load without warnings.");
+        CollectionAssert.AreEqual(
+            Array.Empty<string>(),
+            incompleteWords,
+            $"Every bundled word must include a definition, example, category, level, synonyms, collocations and accepted answers. Incomplete entries: {string.Join(", ", incompleteWords)}");
+    }
+
 }
