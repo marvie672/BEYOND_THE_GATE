@@ -1,3 +1,4 @@
+using BeyondTheGate.Updater;
 using System.Diagnostics;
 using System.Security.Cryptography;
 using System.IO.Compression;
