@@ -25,14 +25,15 @@ public static class UpdateArchiveValidator
     public static void ValidateEntries(IEnumerable<UpdateArchiveEntryMetadata> entries)
     {
         ArgumentNullException.ThrowIfNull(entries);
-        var items = entries.ToArray();
 
-        if (items.Length == 0 || items.Length > MaximumEntries)
-            throw new InvalidDataException("Update archive has an invalid number of entries.");
-
+        var entryCount = 0;
         long totalUncompressedBytes = 0;
-        foreach (var entry in items)
+        foreach (var entry in entries)
         {
+            entryCount++;
+            if (entryCount > MaximumEntries)
+                throw new InvalidDataException("Update archive has an invalid number of entries.");
+
             if (string.IsNullOrWhiteSpace(entry.FullName) || entry.FullName.Contains('\0'))
                 throw new InvalidDataException("Update archive contains an invalid entry name.");
             if (entry.Length < 0)
@@ -53,5 +54,8 @@ public static class UpdateArchiveValidator
                 throw new InvalidDataException("Update archive exceeds the 1 GB extracted-size limit.");
             totalUncompressedBytes += entry.Length;
         }
+
+        if (entryCount == 0)
+            throw new InvalidDataException("Update archive has an invalid number of entries.");
     }
 }

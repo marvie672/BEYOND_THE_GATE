@@ -88,4 +88,25 @@ public sealed class UpdateArchiveValidatorTests
         Assert.ThrowsException<InvalidDataException>(
             () => UpdateArchiveValidator.ValidateEntries([Entry("invalid.bin", -1)]));
     }
+
+    [TestMethod]
+    public void ValidateEntries_StopsEnumerationAtTheFirstEntryBeyondLimit()
+    {
+        var visited = 0;
+
+        IEnumerable<UpdateArchiveEntryMetadata> Entries()
+        {
+            for (var index = 0; index < UpdateArchiveValidator.MaximumEntries + 10; index++)
+            {
+                visited++;
+                yield return Entry($"file-{index}.txt");
+            }
+        }
+
+        Assert.ThrowsException<InvalidDataException>(
+            () => UpdateArchiveValidator.ValidateEntries(Entries()));
+        Assert.AreEqual(UpdateArchiveValidator.MaximumEntries + 1, visited);
+    }
+
+
 }
