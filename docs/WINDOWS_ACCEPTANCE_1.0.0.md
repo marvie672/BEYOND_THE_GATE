@@ -29,6 +29,7 @@ Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log p
 ## 2. Vocabulary and Grammar Path
 
 - [ ] Open all 34 bundled vocabulary packs. Check search, category filters, examples, synonyms and collocations.
+- [ ] Confirm the 34 packs contain exactly 600 unique vocabulary entries, with no empty Word fields.
 - [ ] Add a personal word, close and reopen the app, and confirm the word and its progress remain available.
 - [ ] Complete a vocabulary answer and confirm XP/progress changes once; repeat the same item and ensure the app follows its intended repeat-reward rule.
 - [ ] Open all twelve Grammar Path topics. Confirm each begins with a rule explanation, form, usage notes, translated examples and common mistakes before the three-question check. Use Review rule during a quiz and confirm progress is retained correctly.
@@ -70,9 +71,10 @@ Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log p
 
 ## 7. Release package and sign-off
 
-- [ ] Confirm the ZIP contains both root executables and all 34 vocabulary JSON packs.
-- [ ] Recalculate SHA-256 and compare it with the published .sha256 manifest.
-- [ ] Confirm release metadata points to the matching tag and assets.
+- [ ] Confirm the ZIP contains both root executables, all 34 vocabulary JSON packs and exactly 600 unique vocabulary entries.
+- [ ] Recalculate SHA-256 for the ZIP and compare it with BeyondTheGate-win-x64.sha256.
+- [ ] Recalculate SHA-256 for BeyondTheGate.Updater.exe and compare it with BeyondTheGate.Updater.exe.sha256.
+- [ ] Confirm latest.json contains the matching tag and all four exact release asset URLs.
 - [ ] Confirm all GitHub Actions build, test, publish and package-validation steps are green.
 
 **Release decision:** do not merge the 1.0 PR or publish the v1.0.0 tag until the automated gates and the relevant real-Windows checks above have been completed and recorded.
