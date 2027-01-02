@@ -511,7 +511,7 @@ public partial class MainWindow : Window
             if (packageUrl is null || hashUrl is null || updaterUrl is null)
                 throw new InvalidDataException("The release is missing the Windows package, SHA-256 file, or updater executable.");
             var notes = root.TryGetProperty("body", out var body) ? body.GetString() : "";
-            if (MessageBox.Show($"New version available: {latest}\\nInstalled version: {current}\\n\\n{notes}\\n\\nInstall the update now?", "BEYOND THE GATE update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
+            if (MessageBox.Show($"New version available: {tag}\\nInstalled version: {current}\\n\\n{notes}\\n\\nInstall the update now?", "BEYOND THE GATE update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
             // Bootstrap the updater outside the installation folder. This also repairs older
             // installations that predate the bundled updater, without requiring manual reinstall.
             var updaterDir = System.IO.Path.Combine(
