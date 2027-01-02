@@ -90,6 +90,17 @@ public sealed class GrammarQuizView : UserControl
         _answers.Children.Add(next);
     }
 
+    private static readonly string[] TopicIds =
+    [
+        "present-simple", "past-simple", "articles", "subject-verb",
+        "present-perfect", "passive", "future-simple", "relative-clauses",
+        "complex-sentences", "inversion"
+    ];
+
+    public static IReadOnlyList<string> SupportedTopicIds => TopicIds;
+
+    public static int GetQuestionCount(string topicId) => BuildQuestions(topicId).Length;
+
     private static Question[] BuildQuestions(string id) => id switch
     {
         "present-simple" => [
@@ -121,6 +132,26 @@ public sealed class GrammarQuizView : UserControl
             new("The emails ___ every morning.", ["send", "are sent", "are sending"], 1, "Present Simple passive uses am/is/are + past participle."),
             new("The bridge was ___ in 1998.", ["build", "building", "built"], 2, "Was is followed by the past participle in the passive."),
             new("Choose the passive sentence.", ["Someone cleaned the room.", "The room was cleaned.", "Someone is cleaning the room."], 1, "The subject receives the action: was + cleaned.")
+        ],
+        "future-simple" => [
+            new("I think it ___ later, so take an umbrella.", ["rains", "will rain", "rained"], 1, "Use will + base verb for a prediction or decision about the future."),
+            new("We ___ our teacher after school tomorrow.", ["are meeting", "met", "have meet"], 0, "Present Continuous can describe a fixed personal arrangement in the near future."),
+            new("I'll send you a message when I ___ home.", ["will get", "got", "get"], 2, "After when in a future time clause, use Present Simple rather than will.")
+        ],
+        "relative-clauses" => [
+            new("The woman ___ lives next door is a doctor.", ["which", "who", "where"], 1, "Use who for people in defining relative clauses."),
+            new("This is the book ___ I mentioned yesterday.", ["where", "who", "that"], 2, "That can refer to a thing in a defining relative clause."),
+            new("The town ___ I grew up has changed a lot.", ["where", "which", "who"], 0, "Use where to introduce a relative clause about a place.")
+        ],
+        "complex-sentences" => [
+            new("___ it was raining, they continued the match.", ["Although", "Because of", "Despite"], 0, "Although introduces a subordinate clause with a subject and verb to show contrast."),
+            new("I stayed at home ___ I was feeling unwell.", ["although", "because", "however"], 1, "Because introduces the reason for an action."),
+            new("If people use public transport more often, traffic ___ lighter.", ["would be", "will be", "was"], 1, "The first conditional uses if + Present Simple, followed by will + base verb.")
+        ],
+        "inversion" => [
+            new("Rarely ___ such a useful explanation.", ["I have heard", "have I heard", "I heard"], 1, "Negative adverbials such as rarely at the beginning of a sentence require subject–auxiliary inversion."),
+            new("Not only ___ the course, but she also received a scholarship.", ["she completed", "did she complete", "she did complete"], 1, "After not only at the beginning, invert the auxiliary and subject."),
+            new("Under no circumstances ___ personal details with strangers.", ["you should share", "should you share", "you share"], 1, "Under no circumstances triggers inversion: modal verb before the subject.")
         ],
         _ => throw new ArgumentOutOfRangeException(nameof(id), id, "Unsupported grammar topic.")
     };
