@@ -8,18 +8,26 @@ Do not mark this checklist complete from source inspection alone. Run it against
 
 | Field | Value |
 |---|---|
-| Build commit | |
-| Package version | |
-| Windows edition / build | |
-| Device / architecture | Windows x64 |
-| Tester / date | |
-| Result | Not run |
+| Build commit | `17372edf00f4fa67c061fa22ccd03e1f580d7bb4` |
+| Package version | `1.0.0-preview` (CI candidate; not a stable release) |
+| Windows edition / build | GitHub Actions `windows-latest` runner; exact OS build not captured. No user-desktop acceptance performed. |
+| Device / architecture | Windows x64 (CI runner) |
+| Tester / date | Automated CI / 2027-01-02. Real desktop tester: not run. |
+| Result | **BLOCKED** — automated checks passed; real Windows desktop acceptance remains unperformed. |
 
 Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log path.
 
+### Automated CI evidence (2027-01-02)
+
+- PR workflow: https://github.com/marvie672/BEYOND_THE_GATE/actions/runs/53263599115 — success.
+- Build job: app and updater built successfully on Windows x64; 82 tests passed, 0 failed, 0 skipped.
+- Preview ZIP: https://github.com/marvie672/BEYOND_THE_GATE/actions/runs/53263599115/artifacts/18452260928 (temporary CI artifact, not a stable release).
+- Package validator extracted the ZIP, confirmed both root executables, 34 vocabulary packs and 600 unique non-empty words, and verified the preview ZIP SHA-256 manifest.
+- This evidence does not establish successful interactive desktop behavior. All unchecked desktop-only items below remain outstanding.
+
 ## 1. Installation and first launch
 
-- [ ] Extract the Windows x64 ZIP into a clean test folder. Confirm BeyondTheGate.exe and BeyondTheGate.Updater.exe are present at the package root.
+- [x] [CI PASS] Extracted the Windows x64 preview ZIP into a clean runner temp folder; confirmed BeyondTheGate.exe and BeyondTheGate.Updater.exe are present at the package root. This is package validation only, not a first-launch test.
 - [ ] Launch the application. Confirm the main window renders and navigation is responsive.
 - [ ] Confirm startup-health signalling does not delay or prevent a normal launch when the updater marker environment variable is absent.
 - [ ] With internet access, confirm the atlas downloads geographic data and renders countries. Restart and confirm the cached map loads with crisp 1:50m country boundaries.
@@ -71,10 +79,10 @@ Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log p
 
 ## 7. Release package and sign-off
 
-- [ ] Confirm the ZIP contains both root executables, all 34 vocabulary JSON packs and exactly 600 unique vocabulary entries.
-- [ ] Recalculate SHA-256 for the ZIP and compare it with BeyondTheGate-win-x64.sha256.
+- [x] [CI PASS] Confirmed the preview ZIP contains both root executables, 34 vocabulary JSON packs and exactly 600 unique vocabulary entries. The CI validator also rejected empty Word fields and duplicate words.
+- [x] [CI PASS] Recalculated SHA-256 for the preview ZIP and matched it against its preview SHA-256 manifest. Hash: `eefc25b4a032fe8a8c4f1ca0759ce296b35d91a1dd8d6ee5c7a8391ecd638403`.
 - [ ] Recalculate SHA-256 for BeyondTheGate.Updater.exe and compare it with BeyondTheGate.Updater.exe.sha256.
 - [ ] Confirm latest.json contains the matching tag and all four exact release asset URLs.
-- [ ] Confirm all GitHub Actions build, test, publish and package-validation steps are green.
+- [x] [CI PASS] Latest PR workflow run #53263599115 completed successfully: app build, updater build, 82 automated tests, preview publish, ZIP extraction/package validation and artifact upload all succeeded. The stable-tag release workflow has not been run.
 
 **Release decision:** do not merge the 1.0 PR or publish the v1.0.0 tag until the automated gates and the relevant real-Windows checks above have been completed and recorded.
