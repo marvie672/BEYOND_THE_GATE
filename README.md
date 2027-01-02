@@ -1,16 +1,16 @@
 # BEYOND THE GATE
 
-A Windows desktop workspace for English learning and IELTS-focused practice. The current development line is the **0.9.9 preview / 1.0 foundation** branch; the stable GitHub Release remains **v0.9.2** until the 1.0 release gates are complete.
+A Windows desktop workspace for English learning and IELTS-focused practice. The current development line is the **1.0.0 preview / 1.0 foundation** branch; the stable GitHub Release remains **v0.9.2** until the 1.0 release gates are complete.
 
 ## What is included
 
 - **World Atlas** — interactive country map with progress-based discovery. Geographic data is downloaded on first use and cached locally.
 - **Vocabulary** — nine bundled thematic JSON packs, a personal collection, category filters, search, examples, synonyms and collocations. Review progress is stored separately from the curated vocabulary content.
-- **Grammar Path** — six focused topics: Present Simple, Past Simple, Articles, Subject–verb agreement, Present Perfect and Passive Voice. Quiz answers are checked locally; first-time completion awards progress.
+- **Grammar Path** — ten focused topics: Present Simple, Past Simple, Articles, Subject–verb agreement, Present Perfect, Passive Voice, Future forms, Relative clauses, Complex sentences and Inversion. Quiz answers are checked locally; first-time completion awards progress.
 - **IELTS Reading** — original practice passage, answer checking, explanations and paragraph-level evidence.
 - **IELTS Listening** — original practice script played through an installed Windows English speech voice. This is synthetic practice audio, not an official IELTS recording.
 - **IELTS Writing Academic** — Task 1 report and Task 2 essay practice, separate local drafts, word targets and timers. Optional AI feedback is learning guidance, not an official band score.
-- **IELTS Speaking** — Parts 1–3, preparation/recording timers, local audio recording and playback, plus optional local Windows speech recognition for transcription. Recognition depends on an English speech recognizer being installed.
+- **IELTS Speaking** — Parts 1–3, preparation/recording timers, local audio recording and playback, plus optional local Windows speech recognition. The generated transcript can be edited or entered manually before requesting feedback.
 - **AI Learning Coach** — optional user-configured Chat Completions provider. Vocabulary and IELTS exercises can send contextual prompts for explanations or feedback.
 
 ## Platform and requirements
@@ -58,7 +58,7 @@ dotnet build .\BEYOND_THE_GATE_2D_Updater\BEYOND_THE_GATE.Updater.csproj -c Rele
 dotnet test .\BEYOND_THE_GATE_2D.Tests\BEYOND_THE_GATE_2D.Tests.csproj -c Release
 ```
 
-The automated test project covers progress-file migration/recovery, backup retention, vocabulary pack loading, AI endpoint validation and updater startup-health marker behavior.
+The automated test project covers progress-file migration/recovery, backup retention, vocabulary pack loading and content completeness, AI endpoint validation and updater startup-health marker behavior.
 
 ## CI, preview packages and releases
 
