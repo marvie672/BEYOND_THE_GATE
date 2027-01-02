@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "machine learning",
+    "Meaning": "машинное обучение",
+    "Example": "Machine learning can identify patterns in large datasets.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "automated learning",
+      "statistical learning"
+    ],
+    "Collocations": [
+      "machine-learning model",
+      "apply machine learning"
+    ],
+    "AcceptedAnswers": [
+      "машинное обучение"
+    ]
+  },
+  {
+    "Word": "cloud computing",
+    "Meaning": "облачные вычисления",
+    "Example": "Cloud computing allows organisations to store data remotely.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "online computing",
+      "remote data services"
+    ],
+    "Collocations": [
+      "cloud-computing service",
+      "move to cloud computing"
+    ],
+    "AcceptedAnswers": [
+      "облачные вычисления"
+    ]
+  },
+  {
+    "Word": "data collection",
+    "Meaning": "сбор данных",
+    "Example": "Data collection must follow clear ethical and privacy standards.",
+    "Category": "Digital Society & Technology",
+    "Level": "B2",
+    "Synonyms": [
+      "information gathering",
+      "data gathering"
+    ],
+    "Collocations": [
+      "method of data collection",
+      "large-scale data collection"
+    ],
+    "AcceptedAnswers": [
+      "сбор данных"
+    ]
+  },
+  {
+    "Word": "data protection",
+    "Meaning": "защита данных",
+    "Example": "Data protection rules regulate how organisations use personal information.",
+    "Category": "Digital Society & Technology",
+    "Level": "B2",
+    "Synonyms": [
+      "information security",
+      "privacy safeguards"
+    ],
+    "Collocations": [
+      "data protection law",
+      "data protection policy"
+    ],
+    "AcceptedAnswers": [
+      "защита данных"
+    ]
+  },
+  {
+    "Word": "digital competence",
+    "Meaning": "цифровая компетентность",
+    "Example": "Digital competence is increasingly important in modern workplaces.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "digital skills",
+      "technology proficiency"
+    ],
+    "Collocations": [
+      "develop digital competence",
+      "digital competence framework"
+    ],
+    "AcceptedAnswers": [
+      "цифровая компетентность"
+    ]
+  },
+  {
+    "Word": "digital literacy",
+    "Meaning": "цифровая грамотность",
+    "Example": "Digital literacy enables people to assess online information and use software confidently.",
+    "Category": "Digital Society & Technology",
+    "Level": "B2",
+    "Synonyms": [
+      "digital skills",
+      "online literacy"
+    ],
+    "Collocations": [
+      "improve digital literacy",
+      "digital literacy programme"
+    ],
+    "AcceptedAnswers": [
+      "цифровая грамотность"
+    ]
+  },
+  {
+    "Word": "encryption",
+    "Meaning": "шифрование",
+    "Example": "Encryption helps protect sensitive information during online transactions.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "data encoding",
+      "cryptographic protection"
+    ],
+    "Collocations": [
+      "end-to-end encryption",
+      "encryption method"
+    ],
+    "AcceptedAnswers": [
+      "шифрование"
+    ]
+  },
+  {
+    "Word": "facial recognition",
+    "Meaning": "распознавание лиц",
+    "Example": "Facial recognition technology raises questions about privacy and consent.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "biometric identification",
+      "face detection"
+    ],
+    "Collocations": [
+      "facial recognition system",
+      "use facial recognition"
+    ],
+    "AcceptedAnswers": [
+      "распознавание лиц"
+    ]
+  },
+  {
+    "Word": "information overload",
+    "Meaning": "информационная перегрузка",
+    "Example": "Information overload can make it harder to identify reliable sources.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "excessive information",
+      "data overload"
+    ],
+    "Collocations": [
+      "experience information overload",
+      "reduce information overload"
+    ],
+    "AcceptedAnswers": [
+      "информационная перегрузка"
+    ]
+  },
+  {
+    "Word": "internet access",
+    "Meaning": "доступ к интернету",
+    "Example": "Reliable internet access is essential for many online services.",
+    "Category": "Digital Society & Technology",
+    "Level": "B2",
+    "Synonyms": [
+      "online connectivity",
+      "internet availability"
+    ],
+    "Collocations": [
+      "affordable internet access",
+      "limited internet access"
+    ],
+    "AcceptedAnswers": [
+      "доступ к интернету"
+    ]
+  },
+  {
+    "Word": "screen time",
+    "Meaning": "время перед экраном",
+    "Example": "Some schools encourage students to balance screen time with offline activities.",
+    "Category": "Digital Society & Technology",
+    "Level": "B2",
+    "Synonyms": [
+      "time spent on devices",
+      "device use"
+    ],
+    "Collocations": [
+      "limit screen time",
+      "daily screen time"
+    ],
+    "AcceptedAnswers": [
+      "время перед экраном"
+    ]
+  },
+  {
+    "Word": "technological dependence",
+    "Meaning": "технологическая зависимость",
+    "Example": "Technological dependence may make essential services vulnerable to outages.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "reliance on technology",
+      "digital dependence"
+    ],
+    "Collocations": [
+      "growing technological dependence",
+      "reduce dependence"
+    ],
+    "AcceptedAnswers": [
+      "технологическая зависимость"
+    ]
+  },
+  {
+    "Word": "user interface",
+    "Meaning": "пользовательский интерфейс",
+    "Example": "A clear user interface makes digital services easier to navigate.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "interface",
+      "user-facing design"
+    ],
+    "Collocations": [
+      "intuitive user interface",
+      "design a user interface"
+    ],
+    "AcceptedAnswers": [
+      "пользовательский интерфейс"
+    ]
+  },
+  {
+    "Word": "virtual classroom",
+    "Meaning": "виртуальный класс",
+    "Example": "A virtual classroom allows learners to communicate with teachers online.",
+    "Category": "Digital Society & Technology",
+    "Level": "B2",
+    "Synonyms": [
+      "online classroom",
+      "digital classroom"
+    ],
+    "Collocations": [
+      "participate in a virtual classroom",
+      "virtual-classroom platform"
+    ],
+    "AcceptedAnswers": [
+      "виртуальный класс"
+    ]
+  },
+  {
+    "Word": "wearable device",
+    "Meaning": "носимое устройство",
+    "Example": "A wearable device can monitor activity and provide health information.",
+    "Category": "Digital Society & Technology",
+    "Level": "B2",
+    "Synonyms": [
+      "wearable technology",
+      "smart wearable"
+    ],
+    "Collocations": [
+      "wearable device market",
+      "use a wearable device"
+    ],
+    "AcceptedAnswers": [
+      "носимое устройство"
+    ]
+  },
+  {
+    "Word": "automation bias",
+    "Meaning": "склонность чрезмерно доверять автоматизированным системам",
+    "Example": "Automation bias occurs when people rely too heavily on computer-generated advice.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "overreliance on automation",
+      "algorithmic trust"
+    ],
+    "Collocations": [
+      "reduce automation bias",
+      "automation-bias risk"
+    ],
+    "AcceptedAnswers": [
+      "склонность чрезмерно доверять автоматизированным системам"
+    ]
+  },
+  {
+    "Word": "digital transformation",
+    "Meaning": "цифровая трансформация",
+    "Example": "Digital transformation has changed how public services are delivered.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "digital change",
+      "technology-led transformation"
+    ],
+    "Collocations": [
+      "digital transformation strategy",
+      "undergo digital transformation"
+    ],
+    "AcceptedAnswers": [
+      "цифровая трансформация"
+    ]
+  },
+  {
+    "Word": "smart home",
+    "Meaning": "умный дом",
+    "Example": "A smart home uses connected devices to automate household tasks.",
+    "Category": "Digital Society & Technology",
+    "Level": "B2",
+    "Synonyms": [
+      "connected home",
+      "automated home"
+    ],
+    "Collocations": [
+      "smart-home technology",
+      "smart-home system"
+    ],
+    "AcceptedAnswers": [
+      "умный дом"
+    ]
+  },
+  {
+    "Word": "algorithmic bias",
+    "Meaning": "алгоритмическая предвзятость",
+    "Example": "Algorithmic bias can lead to unfair outcomes in automated decisions.",
+    "Category": "Digital Society & Technology",
+    "Level": "C1",
+    "Synonyms": [
+      "automated bias",
+      "systematic algorithmic unfairness"
+    ],
+    "Collocations": [
+      "detect algorithmic bias",
+      "reduce algorithmic bias"
+    ],
+    "AcceptedAnswers": [
+      "алгоритмическая предвзятость"
+    ]
+  },
+  {
+    "Word": "online safety",
+    "Meaning": "безопасность в интернете",
+    "Example": "Online safety education helps users recognise risks and protect personal information.",
+    "Category": "Digital Society & Technology",
+    "Level": "B2",
+    "Synonyms": [
+      "internet safety",
+      "digital safety"
+    ],
+    "Collocations": [
+      "promote online safety",
+      "online safety measures"
+    ],
+    "AcceptedAnswers": [
+      "безопасность в интернете"
+    ]
+  }
+]
