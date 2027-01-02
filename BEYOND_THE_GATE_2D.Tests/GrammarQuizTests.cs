@@ -23,6 +23,33 @@ public sealed class GrammarQuizTests
             Assert.AreEqual(3, GrammarQuizView.GetQuestionCount(topicId), $"Topic '{topicId}' should contain three questions.");
     }
 
+
+    [TestMethod]
+    public void EverySupportedTopicProvidesACompleteLessonBeforePractice()
+    {
+        foreach (var topicId in GrammarQuizView.SupportedTopicIds)
+        {
+            var lesson = GrammarQuizView.GetLesson(topicId);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(lesson.Rule), $"'{topicId}' is missing its rule.");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(lesson.Form), $"'{topicId}' is missing its form.");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(lesson.CommonMistake), $"'{topicId}' is missing a common mistake.");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(lesson.IeltsTip), $"'{topicId}' is missing an IELTS tip.");
+            Assert.IsTrue(lesson.Uses.Count >= 3, $"'{topicId}' should explain at least three uses.");
+            Assert.IsTrue(lesson.Examples.Count >= 2, $"'{topicId}' should include at least two examples.");
+            Assert.IsTrue(lesson.Examples.All(example =>
+                !string.IsNullOrWhiteSpace(example.English) &&
+                !string.IsNullOrWhiteSpace(example.Russian)),
+                $"'{topicId}' contains an incomplete example.");
+            Assert.AreEqual(3, GrammarQuizView.GetQuestionCount(topicId));
+        }
+    }
+
+    [TestMethod]
+    public void GetLesson_RejectsUnknownTopic()
+    {
+        Assert.ThrowsException<ArgumentOutOfRangeException>(() => GrammarQuizView.GetLesson("unknown-topic"));
+    }
+
     [TestMethod]
     public void GetQuestionCount_RejectsUnknownTopic()
     {
