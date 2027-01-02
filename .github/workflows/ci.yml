@@ -69,11 +69,25 @@ jobs:
 
           $vocabularyDir = Join-Path $verifyDir "Content/Vocabulary"
           $packs = @(Get-ChildItem $vocabularyDir -Filter "*.json" -File -ErrorAction Stop)
-          if ($packs.Count -lt 19) { throw "Preview ZIP contains only $($packs.Count) vocabulary packs; expected at least 19." }
+          if ($packs.Count -lt 34) { throw "Preview ZIP contains only $($packs.Count) vocabulary packs; expected at least 34." }
+
+          $wordList = [System.Collections.Generic.List[string]]::new()
+          foreach ($pack in $packs) {
+            $entries = @(Get-Content -Raw -LiteralPath $pack.FullName | ConvertFrom-Json)
+            foreach ($entry in $entries) {
+              if ([string]::IsNullOrWhiteSpace([string]$entry.Word)) {
+                throw "Vocabulary pack contains an entry without a word: $($pack.Name)"
+              }
+              $wordList.Add([string]$entry.Word)
+            }
+          }
+          if ($wordList.Count -ne 600) { throw "Preview ZIP contains $($wordList.Count) vocabulary entries; expected exactly 600." }
+          $uniqueWords = @($wordList | Sort-Object -Unique)
+          if ($uniqueWords.Count -ne $wordList.Count) { throw "Vocabulary source packs contain duplicate words." }
 
           $app = Get-Item (Join-Path $verifyDir "BeyondTheGate.exe")
           if ($app.Length -lt 1MB) { throw "Preview application executable is unexpectedly small." }
-          Write-Host "Preview ZIP verified. App: $($app.Length) bytes; vocabulary packs: $($packs.Count); SHA-256: $actualHash"
+          Write-Host "Preview ZIP verified. App: $($app.Length) bytes; vocabulary packs: $($packs.Count); unique words: $($wordList.Count); SHA-256: $actualHash"
 
       - name: Upload preview package
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feature/btg-1.0-foundation'
