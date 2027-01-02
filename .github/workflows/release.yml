@@ -4,8 +4,6 @@ on:
   push:
     tags:
       - 'v*.*.*'
-    branches:
-      - 'main'
   workflow_dispatch:
     inputs:
       release_tag:
@@ -24,7 +22,7 @@ concurrency:
 jobs:
   release:
     runs-on: windows-latest
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[publish-v1.0.0]'))
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,8 +58,6 @@ jobs:
               throw "Manual releases must be dispatched from the main branch."
             }
             $tag = $env:INPUT_RELEASE_TAG.Trim()
-          } elseif ($env:EVENT_NAME -eq "push" -and $env:REF_NAME -eq "main") {
-            $tag = "v1.0.0"
           } else {
             $tag = $env:REF_NAME
           }
@@ -75,7 +71,7 @@ jobs:
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Ensure manual release tag does not already exist
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == 'main')
+        if: github.event_name == 'workflow_dispatch'
         shell: pwsh
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
