@@ -126,8 +126,7 @@ jobs:
         run: |
           $required = @(
             "BeyondTheGate.exe",
-            "BeyondTheGate.Updater.exe",
-            "BeyondTheGate.Updater.exe.sha256"
+            "BeyondTheGate.Updater.exe"
           )
           foreach ($file in $required) {
             if (-not (Test-Path (Join-Path "artifacts/publish" $file) -PathType Leaf)) {
@@ -159,6 +158,75 @@ jobs:
           $manifestHash = (Get-Content "artifacts/BeyondTheGate-win-x64.sha256" -Raw).Trim()
           if ($actualHash -ne $manifestHash) {
             throw "Release ZIP checksum does not match its SHA-256 manifest."
+          }
+
+          $updaterHash = (Get-FileHash "artifacts/BeyondTheGate.Updater.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $updaterManifestHash = (Get-Content "artifacts/BeyondTheGate.Updater.exe.sha256" -Raw).Trim()
+          if ($updaterManifestHash -notmatch '^[0-9a-fA-F]{64}          if ($app.Length -lt 1MB) {
+            throw "Published application executable is unexpectedly small."
+          }
+          Write-Host "Release package validated. App size: $($app.Length) bytes; SHA-256: $actualHash"
+
+      - name: Create latest release metadata
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          $metadata = @{
+            tag_name = $tag
+            body = "BEYOND THE GATE $tag. See the GitHub Release page for full release notes."
+            assets = @(
+              @{ name = "BeyondTheGate-win-x64.zip"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate-win-x64.zip" },
+              @{ name = "BeyondTheGate-win-x64.sha256"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate-win-x64.sha256" },
+              @{ name = "BeyondTheGate.Updater.exe"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate.Updater.exe" },
+              @{ name = "BeyondTheGate.Updater.exe.sha256"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate.Updater.exe.sha256" }
+            )
+          } | ConvertTo-Json -Depth 5
+          Set-Content -Path artifacts/latest.json -Value $metadata -Encoding utf8
+
+      - name: Validate latest release metadata
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          $metadata = Get-Content "artifacts/latest.json" -Raw | ConvertFrom-Json
+          if ($metadata.tag_name -ne $env:RELEASE_TAG) {
+            throw "latest.json tag_name does not match the release tag."
+          }
+          $requiredAssets = @(
+            "BeyondTheGate-win-x64.zip",
+            "BeyondTheGate-win-x64.sha256",
+            "BeyondTheGate.Updater.exe",
+            "BeyondTheGate.Updater.exe.sha256"
+          )
+          foreach ($requiredName in $requiredAssets) {
+            $asset = $metadata.assets | Where-Object { $_.name -eq $requiredName } | Select-Object -First 1
+            if ($null -eq $asset -or [string]::IsNullOrWhiteSpace($asset.browser_download_url)) {
+              throw "latest.json is missing a download URL for $requiredName."
+            }
+            if (-not $asset.browser_download_url.StartsWith("https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$($env:RELEASE_TAG)/", [StringComparison]::OrdinalIgnoreCase)) {
+              throw "latest.json contains an unexpected download URL for $requiredName."
+            }
+          }
+          Write-Host "latest.json validated for $env:RELEASE_TAG."
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.release.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: BEYOND THE GATE ${{ steps.release.outputs.tag }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            artifacts/BeyondTheGate-win-x64.zip
+            artifacts/BeyondTheGate-win-x64.sha256
+            artifacts/BeyondTheGate.Updater.exe
+            artifacts/BeyondTheGate.Updater.exe.sha256
+            artifacts/latest.json
+ -or $updaterHash -ne $updaterManifestHash.ToLowerInvariant()) {
+            throw "Updater executable checksum does not match its SHA-256 manifest."
           }
 
           $app = Get-Item "artifacts/publish/BeyondTheGate.exe"
