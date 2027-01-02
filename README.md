@@ -4,9 +4,9 @@ A Windows desktop workspace for English learning and IELTS-focused practice. The
 
 ## What is included
 
-- **World Atlas** — interactive country map with progress-based discovery. Geographic data is downloaded on first use and cached locally.
-- **Vocabulary** — nineteen bundled thematic JSON packs with 300 unique curated entries, plus a personal collection, category filters, search, examples, synonyms and collocations. Review progress is stored separately from the curated vocabulary content.
-- **Grammar Path** — twelve focused topics: Present Simple, Past Simple, Articles, Subject–verb agreement, Present Perfect, Passive Voice, Future forms, Relative clauses, Complex sentences, Inversion, Singular and plural nouns, and Collocations. Quiz answers are checked locally; first-time completion awards progress.
+- **World Atlas** — interactive country map with progress-based discovery, higher-detail Natural Earth 1:50m country geometry and a separate crisp boundary layer. Geographic data is downloaded on first use and cached locally.
+- **Vocabulary** — 34 bundled thematic JSON packs with 600 unique curated entries, plus a personal collection, category filters, search, examples, synonyms and collocations. Review progress is stored separately from the curated vocabulary content.
+- **Grammar Path** — twelve rule-first lessons: Present Simple, Past Simple, Articles, Subject–verb agreement, Present Perfect, Passive Voice, Future forms, Relative clauses, Complex sentences, Inversion, Singular and plural nouns, and Collocations. Each lesson explains the rule and form, gives use cases and translated examples, highlights common mistakes, then opens a three-question knowledge check. Learners can return to the rule while practising.
 - **IELTS Reading** — original practice passage, answer checking, explanations and paragraph-level evidence.
 - **IELTS Listening** — original practice script played through an installed Windows English speech voice. This is synthetic practice audio, not an official IELTS recording.
 - **IELTS Writing Academic** — Task 1 report and Task 2 essay practice, separate local drafts, word targets and timers. Optional AI feedback is learning guidance, not an official band score.
@@ -59,11 +59,11 @@ dotnet build .\BEYOND_THE_GATE_2D_Updater\BEYOND_THE_GATE.Updater.csproj -c Rele
 dotnet test .\BEYOND_THE_GATE_2D.Tests\BEYOND_THE_GATE_2D.Tests.csproj -c Release
 ```
 
-The automated test project currently contains 80 passing tests covering progress-file migration/recovery, backup retention, vocabulary pack loading and content completeness, AI endpoint and request policies, release-version comparison, release-asset URL validation, updater bootstrap checksums, archive validation and startup-health signalling.
+The automated test project currently contains 82 passing tests covering progress-file migration/recovery, backup retention, vocabulary pack loading and content completeness, AI endpoint and request policies, release-version comparison, release-asset URL validation, updater bootstrap checksums, archive validation and startup-health signalling.
 
 ## CI, preview packages and releases
 
-The Windows CI workflow runs on pull requests and pushes to `main` or `feature/btg-1.0-foundation`. It restores and builds the app and updater, runs the automated tests, publishes a self-contained Windows x64 preview ZIP, verifies its root executables, nineteen vocabulary packs and SHA-256 checksum, then uploads the preview artifact. Each pull-request and feature-branch push creates a uniquely named preview artifact. This avoids concurrent runs overwriting or deleting one another's downloads; artifacts are retained for seven days.
+The Windows CI workflow runs on pull requests and pushes to `main` or `feature/btg-1.0-foundation`. It restores and builds the app and updater, runs the automated tests, publishes a self-contained Windows x64 preview ZIP, verifies its root executables, 34 vocabulary packs, 600 unique vocabulary entries and SHA-256 checksum, then uploads the preview artifact. Each pull-request and feature-branch push creates a uniquely named preview artifact. This avoids concurrent runs overwriting or deleting one another's downloads; artifacts are retained for seven days.
 
 The stable release workflow:
 1. Accepts semantic version tags such as `v1.0.0`, or a manual release run dispatched from `main`.
