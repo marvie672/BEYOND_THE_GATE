@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "advocate",
+    "Meaning": "выступать за",
+    "Example": "Many researchers advocate greater investment in public transport.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "B2",
+    "Synonyms": [
+      "support",
+      "recommend"
+    ],
+    "Collocations": [
+      "advocate a policy",
+      "strongly advocate"
+    ],
+    "AcceptedAnswers": [
+      "выступать за"
+    ]
+  },
+  {
+    "Word": "assert",
+    "Meaning": "утверждать",
+    "Example": "The author asserts that early education has long-term benefits.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "claim",
+      "state"
+    ],
+    "Collocations": [
+      "assert that",
+      "strongly assert"
+    ],
+    "AcceptedAnswers": [
+      "утверждать"
+    ]
+  },
+  {
+    "Word": "clarify",
+    "Meaning": "прояснять; уточнять",
+    "Example": "The introduction should clarify the purpose of the study.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "B2",
+    "Synonyms": [
+      "explain",
+      "make clear"
+    ],
+    "Collocations": [
+      "clarify a point",
+      "clarify the purpose"
+    ],
+    "AcceptedAnswers": [
+      "прояснять"
+    ]
+  },
+  {
+    "Word": "contend",
+    "Meaning": "утверждать; настаивать",
+    "Example": "Some economists contend that the policy may increase inequality.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "argue",
+      "maintain"
+    ],
+    "Collocations": [
+      "contend that",
+      "widely contend"
+    ],
+    "AcceptedAnswers": [
+      "утверждать"
+    ]
+  },
+  {
+    "Word": "contradict",
+    "Meaning": "противоречить",
+    "Example": "The second set of results appears to contradict the original hypothesis.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "B2",
+    "Synonyms": [
+      "conflict with",
+      "oppose"
+    ],
+    "Collocations": [
+      "directly contradict",
+      "contradict evidence"
+    ],
+    "AcceptedAnswers": [
+      "противоречить"
+    ]
+  },
+  {
+    "Word": "convey",
+    "Meaning": "передавать; выражать",
+    "Example": "The graph conveys a clear picture of changes in household spending.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "communicate",
+      "express"
+    ],
+    "Collocations": [
+      "convey a message",
+      "convey information"
+    ],
+    "AcceptedAnswers": [
+      "передавать"
+    ]
+  },
+  {
+    "Word": "derive",
+    "Meaning": "получать; выводить",
+    "Example": "The researchers derived useful conclusions from the survey data.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "obtain",
+      "draw"
+    ],
+    "Collocations": [
+      "derive from",
+      "derive a conclusion"
+    ],
+    "AcceptedAnswers": [
+      "получать"
+    ]
+  },
+  {
+    "Word": "emphasise",
+    "Meaning": "подчёркивать",
+    "Example": "The report emphasises the importance of reliable public services.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "B2",
+    "Synonyms": [
+      "highlight",
+      "stress"
+    ],
+    "Collocations": [
+      "emphasise the need",
+      "strongly emphasise"
+    ],
+    "AcceptedAnswers": [
+      "подчёркивать"
+    ]
+  },
+  {
+    "Word": "evaluate",
+    "Meaning": "оценивать",
+    "Example": "Students should evaluate the reliability of online sources.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "B2",
+    "Synonyms": [
+      "assess",
+      "judge"
+    ],
+    "Collocations": [
+      "evaluate effectiveness",
+      "critically evaluate"
+    ],
+    "AcceptedAnswers": [
+      "оценивать"
+    ]
+  },
+  {
+    "Word": "illustrate",
+    "Meaning": "иллюстрировать; показывать",
+    "Example": "The example illustrates how technology can improve access to education.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "B2",
+    "Synonyms": [
+      "demonstrate",
+      "exemplify"
+    ],
+    "Collocations": [
+      "clearly illustrate",
+      "illustrate a point"
+    ],
+    "AcceptedAnswers": [
+      "иллюстрировать"
+    ]
+  },
+  {
+    "Word": "imply",
+    "Meaning": "подразумевать; означать",
+    "Example": "A fall in sales does not necessarily imply a decline in quality.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "suggest",
+      "indicate"
+    ],
+    "Collocations": [
+      "implicitly imply",
+      "imply that"
+    ],
+    "AcceptedAnswers": [
+      "подразумевать"
+    ]
+  },
+  {
+    "Word": "perceive",
+    "Meaning": "воспринимать; считать",
+    "Example": "Young people may perceive public libraries as outdated institutions.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "regard",
+      "view"
+    ],
+    "Collocations": [
+      "be perceived as",
+      "widely perceived"
+    ],
+    "AcceptedAnswers": [
+      "воспринимать"
+    ]
+  },
+  {
+    "Word": "propose",
+    "Meaning": "предлагать",
+    "Example": "The committee proposed a new approach to urban planning.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "B2",
+    "Synonyms": [
+      "suggest",
+      "put forward"
+    ],
+    "Collocations": [
+      "propose a solution",
+      "propose changes"
+    ],
+    "AcceptedAnswers": [
+      "предлагать"
+    ]
+  },
+  {
+    "Word": "reinforce",
+    "Meaning": "укреплять; подкреплять",
+    "Example": "Regular feedback can reinforce students' understanding of grammar.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "strengthen",
+      "support"
+    ],
+    "Collocations": [
+      "reinforce an argument",
+      "reinforce learning"
+    ],
+    "AcceptedAnswers": [
+      "укреплять"
+    ]
+  },
+  {
+    "Word": "refute",
+    "Meaning": "опровергать",
+    "Example": "The latest evidence refutes the claim that the problem is insignificant.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "disprove",
+      "rebut"
+    ],
+    "Collocations": [
+      "refute an argument",
+      "refute a claim"
+    ],
+    "AcceptedAnswers": [
+      "опровергать"
+    ]
+  },
+  {
+    "Word": "substantiate",
+    "Meaning": "обосновывать фактами",
+    "Example": "Writers should substantiate their opinions with relevant examples.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "support",
+      "provide evidence for"
+    ],
+    "Collocations": [
+      "substantiate a claim",
+      "substantiate an argument"
+    ],
+    "AcceptedAnswers": [
+      "обосновывать фактами"
+    ]
+  },
+  {
+    "Word": "outline",
+    "Meaning": "кратко излагать; обозначать",
+    "Example": "The first paragraph outlines the main reasons for the change.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "B2",
+    "Synonyms": [
+      "summarise",
+      "set out"
+    ],
+    "Collocations": [
+      "outline an approach",
+      "outline the reasons"
+    ],
+    "AcceptedAnswers": [
+      "кратко излагать"
+    ]
+  },
+  {
+    "Word": "highlight",
+    "Meaning": "подчёркивать; выделять",
+    "Example": "The findings highlight the need for further research.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "B2",
+    "Synonyms": [
+      "emphasise",
+      "draw attention to"
+    ],
+    "Collocations": [
+      "highlight a problem",
+      "highlight the benefits"
+    ],
+    "AcceptedAnswers": [
+      "подчёркивать"
+    ]
+  },
+  {
+    "Word": "concur",
+    "Meaning": "соглашаться",
+    "Example": "Several experts concur that public transport needs long-term investment.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "agree",
+      "share an opinion"
+    ],
+    "Collocations": [
+      "concur with a view",
+      "generally concur"
+    ],
+    "AcceptedAnswers": [
+      "соглашаться"
+    ]
+  },
+  {
+    "Word": "concede",
+    "Meaning": "признавать; уступать",
+    "Example": "The writer concedes that the proposal may be expensive to implement.",
+    "Category": "Academic Writing & Argumentation",
+    "Level": "C1",
+    "Synonyms": [
+      "admit",
+      "accept"
+    ],
+    "Collocations": [
+      "concede a point",
+      "reluctantly concede"
+    ],
+    "AcceptedAnswers": [
+      "признавать"
+    ]
+  }
+]
