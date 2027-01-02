@@ -43,7 +43,11 @@ public partial class MainWindow : Window
         ("articles","Articles: a / an / the","Choosing articles accurately."),
         ("subject-verb","Subject–verb agreement","Matching the subject and verb."),
         ("present-perfect","Present Perfect","Experiences and unfinished time."),
-        ("passive","Passive Voice","Focusing on actions and results.")
+        ("passive","Passive Voice","Focusing on actions and results."),
+        ("future-simple","Future forms","Predictions, arrangements and future time clauses."),
+        ("relative-clauses","Relative clauses","Adding precise information about people, places and things."),
+        ("complex-sentences","Complex sentences","Connecting ideas with reasons, contrast and conditions."),
+        ("inversion","Inversion","Using advanced word order for emphasis.")
     ];
 
     public MainWindow()
