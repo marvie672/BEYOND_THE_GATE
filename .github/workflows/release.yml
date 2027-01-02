@@ -108,6 +108,34 @@ jobs:
           dotnet test BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj -c Release --no-restore
           if ($LASTEXITCODE -ne 0) { throw "Automated tests failed. Release cancelled." }
 
+      - name: Verify completed Windows desktop acceptance
+        shell: pwsh
+        run: |
+          $path = "docs/WINDOWS_ACCEPTANCE_1.0.0.md"
+          if (-not (Test-Path $path -PathType Leaf)) {
+            throw "Windows acceptance checklist is missing. Stable release cancelled."
+          }
+          $checklist = Get-Content $path -Raw
+
+          foreach ($field in @("Build commit", "Package version", "Windows edition / build", "Tester / date")) {
+            $pattern = "(?m)^\\|\\s*$([regex]::Escape($field))\\s*\\|\\s*[^|\\s][^|]*\\s*\\|"
+            if ($checklist -notmatch $pattern) {
+              throw "Windows acceptance record is missing a value for '$field'. Stable release cancelled."
+            }
+          }
+
+          if ($checklist -notmatch "(?im)^\\|\\s*Result\\s*\\|\\s*PASS\\s*\\|") {
+            throw "Windows acceptance result is not recorded as PASS. Stable release cancelled."
+          }
+
+          $unchecked = [regex]::Matches($checklist, "(?m)^\\s*-\\s*\\[\\s\\]").Count
+          $checked = [regex]::Matches($checklist, "(?im)^\\s*-\\s*\\[x\\]").Count
+          if ($unchecked -gt 0 -or $checked -eq 0) {
+            throw "Windows acceptance checklist still contains unchecked items ($unchecked unchecked, $checked checked). Stable release cancelled."
+          }
+
+          Write-Host "Windows desktop acceptance sign-off verified: $checked checks marked PASS."
+
       - name: Publish application
         shell: pwsh
         env:
