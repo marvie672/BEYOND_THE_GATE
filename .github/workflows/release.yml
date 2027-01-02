@@ -118,18 +118,18 @@ jobs:
           $checklist = Get-Content $path -Raw
 
           foreach ($field in @("Build commit", "Package version", "Windows edition / build", "Tester / date")) {
-            $pattern = "(?m)^\\|\\s*$([regex]::Escape($field))\\s*\\|\\s*[^|\\s][^|]*\\s*\\|"
+            $pattern = "(?m)^\|\s*$([regex]::Escape($field))\s*\|\s*[^|\s][^|]*\s*\|"
             if ($checklist -notmatch $pattern) {
               throw "Windows acceptance record is missing a value for '$field'. Stable release cancelled."
             }
           }
 
-          if ($checklist -notmatch "(?im)^\\|\\s*Result\\s*\\|\\s*PASS\\s*\\|") {
+          if ($checklist -notmatch "(?im)^\|\s*Result\s*\|\s*PASS\s*\|") {
             throw "Windows acceptance result is not recorded as PASS. Stable release cancelled."
           }
 
-          $unchecked = [regex]::Matches($checklist, "(?m)^\\s*-\\s*\\[\\s\\]").Count
-          $checked = [regex]::Matches($checklist, "(?im)^\\s*-\\s*\\[x\\]").Count
+          $unchecked = [regex]::Matches($checklist, "(?m)^\s*-\s*\[\s\]").Count
+          $checked = [regex]::Matches($checklist, "(?im)^\s*-\s*\[x\]").Count
           if ($unchecked -gt 0 -or $checked -eq 0) {
             throw "Windows acceptance checklist still contains unchecked items ($unchecked unchecked, $checked checked). Stable release cancelled."
           }
