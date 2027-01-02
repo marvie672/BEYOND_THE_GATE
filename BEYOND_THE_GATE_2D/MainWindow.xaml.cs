@@ -512,10 +512,10 @@ public partial class MainWindow : Window
             if (packageUrl is null || hashUrl is null || updaterUrl is null || updaterHashUrl is null)
                 throw new InvalidDataException("The release is missing the Windows package, package checksum, updater executable, or updater checksum.");
 
-            packageUrl = ValidateReleaseAssetUrl(packageUrl, tag, "BeyondTheGate-win-x64.zip").AbsoluteUri;
-            hashUrl = ValidateReleaseAssetUrl(hashUrl, tag, "BeyondTheGate-win-x64.sha256").AbsoluteUri;
-            updaterUrl = ValidateReleaseAssetUrl(updaterUrl, tag, "BeyondTheGate.Updater.exe").AbsoluteUri;
-            updaterHashUrl = ValidateReleaseAssetUrl(updaterHashUrl, tag, "BeyondTheGate.Updater.exe.sha256").AbsoluteUri;
+            packageUrl = ReleaseAssetUrlValidator.Validate(packageUrl, tag, "BeyondTheGate-win-x64.zip").AbsoluteUri;
+            hashUrl = ReleaseAssetUrlValidator.Validate(hashUrl, tag, "BeyondTheGate-win-x64.sha256").AbsoluteUri;
+            updaterUrl = ReleaseAssetUrlValidator.Validate(updaterUrl, tag, "BeyondTheGate.Updater.exe").AbsoluteUri;
+            updaterHashUrl = ReleaseAssetUrlValidator.Validate(updaterHashUrl, tag, "BeyondTheGate.Updater.exe.sha256").AbsoluteUri;
 
             var notes = root.TryGetProperty("body", out var body) ? body.GetString() : "";
             if (MessageBox.Show($"New version available: {tag}\\nInstalled version: {current}\\n\\n{notes}\\n\\nInstall the update now?", "BEYOND THE GATE update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
@@ -579,19 +579,6 @@ public partial class MainWindow : Window
             HeaderSubtitle.Text = "Update check failed.";
             MessageBox.Show("Could not check or install updates.\\n\\n" + ex.Message, "Update error", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
-    }
-
-    private static Uri ValidateReleaseAssetUrl(string value, string releaseTag, string assetName)
-    {
-        if (!Uri.TryCreate(value, UriKind.Absolute, out var uri)
-            || !uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)
-            || !uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase)
-            || !uri.AbsolutePath.Equals(
-                $"/marvie672/BEYOND_THE_GATE/releases/download/{Uri.EscapeDataString(releaseTag)}/{assetName}",
-                StringComparison.Ordinal))
-            throw new InvalidDataException($"The release contains an untrusted download URL for {assetName}.");
-
-        return uri;
     }
 
     private void PopulateVocabularyFilters()
