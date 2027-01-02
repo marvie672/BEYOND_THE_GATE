@@ -97,7 +97,7 @@ public sealed class VocabularyCatalogTests
         var catalog = new VocabularyCatalog();
         var result = LoadBundledVocabulary(catalog);
 
-        Assert.IsTrue(result.Count >= 300, $"Expected the bundled vocabulary packs to contain at least 300 unique entries, got {result.Count}.");
+        Assert.IsTrue(result.Count >= 600, $"Expected the bundled vocabulary packs to contain at least 600 unique entries, got {result.Count}.");
         Assert.IsTrue(result.Any(word => word.Category == "Academic Core"));
         Assert.IsTrue(result.Any(word => word.Category == "Education"));
         Assert.IsTrue(result.Any(word => word.Category == "Environment"));
@@ -112,6 +112,21 @@ public sealed class VocabularyCatalogTests
         Assert.IsTrue(result.Any(word => word.Category == "Business & Employment"));
         Assert.IsTrue(result.Any(word => word.Category == "Government & Public Policy"));
         Assert.IsTrue(result.Any(word => word.Category == "Community & Social Change"));
+        Assert.IsTrue(result.Any(word => word.Category == "Academic Writing & Argumentation"));
+        Assert.IsTrue(result.Any(word => word.Category == "Data, Trends & Statistics"));
+        Assert.IsTrue(result.Any(word => word.Category == "Environment & Climate Policy"));
+        Assert.IsTrue(result.Any(word => word.Category == "Education & Learning Methods"));
+        Assert.IsTrue(result.Any(word => word.Category == "Public Health & Well-being"));
+        Assert.IsTrue(result.Any(word => word.Category == "Economy, Finance & Markets"));
+        Assert.IsTrue(result.Any(word => word.Category == "Employment & Workplace"));
+        Assert.IsTrue(result.Any(word => word.Category == "Digital Society & Technology"));
+        Assert.IsTrue(result.Any(word => word.Category == "Population & Community"));
+        Assert.IsTrue(result.Any(word => word.Category == "Government & Citizenship"));
+        Assert.IsTrue(result.Any(word => word.Category == "Law, Justice & Courts"));
+        Assert.IsTrue(result.Any(word => word.Category == "Transport & Mobility"));
+        Assert.IsTrue(result.Any(word => word.Category == "Housing & Urban Development"));
+        Assert.IsTrue(result.Any(word => word.Category == "Travel, Tourism & Global Movement"));
+        Assert.IsTrue(result.Any(word => word.Category == "Media, Journalism & Public Debate"));
         Assert.AreEqual(result.Count, result.Select(word => VocabularyCatalog.Key(word.Word))
             .Distinct(StringComparer.OrdinalIgnoreCase).Count());
         Assert.AreEqual(0, catalog.Warnings.Count);
@@ -136,6 +151,14 @@ public sealed class VocabularyCatalogTests
     {
         var catalog = new VocabularyCatalog();
         var result = LoadBundledVocabulary(catalog);
+
+        var packDirectory = Path.Combine(AppContext.BaseDirectory, "Content", "Vocabulary");
+        var rawPackEntries = Directory.EnumerateFiles(packDirectory, "*.json")
+            .SelectMany(path => JsonSerializer.Deserialize<List<WordCard>>(File.ReadAllText(path)) ?? [])
+            .ToArray();
+        Assert.AreEqual(600, rawPackEntries.Length, "The bundled packs should contain exactly 600 source entries.");
+        Assert.AreEqual(rawPackEntries.Length, rawPackEntries.Select(entry => VocabularyCatalog.Key(entry.Word))
+            .Distinct(StringComparer.OrdinalIgnoreCase).Count(), "Source packs must not contain duplicate words.");
 
         var incompleteWords = result
             .Where(entry =>
