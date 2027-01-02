@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "congestion charge",
+    "Meaning": "плата за въезд в перегруженную зону",
+    "Example": "A congestion charge can discourage unnecessary car journeys in city centres.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "road-pricing fee",
+      "traffic charge"
+    ],
+    "Collocations": [
+      "introduce a congestion charge",
+      "pay a congestion charge"
+    ],
+    "AcceptedAnswers": [
+      "плата за въезд в перегруженную зону"
+    ]
+  },
+  {
+    "Word": "electric vehicle",
+    "Meaning": "электромобиль",
+    "Example": "Electric vehicles produce no exhaust emissions while being driven.",
+    "Category": "Transport & Mobility",
+    "Level": "B2",
+    "Synonyms": [
+      "battery-powered car",
+      "EV"
+    ],
+    "Collocations": [
+      "electric-vehicle charging",
+      "switch to electric vehicles"
+    ],
+    "AcceptedAnswers": [
+      "электромобиль"
+    ]
+  },
+  {
+    "Word": "freight transport",
+    "Meaning": "грузовые перевозки",
+    "Example": "Freight transport is essential for moving goods between regions.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "goods transport",
+      "cargo transport"
+    ],
+    "Collocations": [
+      "freight transport network",
+      "reduce freight transport costs"
+    ],
+    "AcceptedAnswers": [
+      "грузовые перевозки"
+    ]
+  },
+  {
+    "Word": "intercity rail",
+    "Meaning": "междугородное железнодорожное сообщение",
+    "Example": "Intercity rail can provide an alternative to short-haul flights.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "rail travel between cities",
+      "interurban railway"
+    ],
+    "Collocations": [
+      "invest in intercity rail",
+      "intercity rail service"
+    ],
+    "AcceptedAnswers": [
+      "междугородное железнодорожное сообщение"
+    ]
+  },
+  {
+    "Word": "last-mile connectivity",
+    "Meaning": "транспортная доступность последнего участка пути",
+    "Example": "Last-mile connectivity links major stations with homes and workplaces.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "final-leg access",
+      "local transport links"
+    ],
+    "Collocations": [
+      "improve last-mile connectivity",
+      "last-mile transport"
+    ],
+    "AcceptedAnswers": [
+      "транспортная доступность последнего участка пути"
+    ]
+  },
+  {
+    "Word": "road safety",
+    "Meaning": "безопасность дорожного движения",
+    "Example": "Road safety campaigns aim to reduce accidents and encourage responsible driving.",
+    "Category": "Transport & Mobility",
+    "Level": "B2",
+    "Synonyms": [
+      "traffic safety",
+      "safe-road conditions"
+    ],
+    "Collocations": [
+      "improve road safety",
+      "road-safety measures"
+    ],
+    "AcceptedAnswers": [
+      "безопасность дорожного движения"
+    ]
+  },
+  {
+    "Word": "rush-hour traffic",
+    "Meaning": "транспортный поток в часы пик",
+    "Example": "Rush-hour traffic can significantly increase commuting times.",
+    "Category": "Transport & Mobility",
+    "Level": "B2",
+    "Synonyms": [
+      "peak-hour traffic",
+      "commuter congestion"
+    ],
+    "Collocations": [
+      "avoid rush-hour traffic",
+      "heavy rush-hour traffic"
+    ],
+    "AcceptedAnswers": [
+      "транспортный поток в часы пик"
+    ]
+  },
+  {
+    "Word": "shared mobility",
+    "Meaning": "совместное использование транспорта",
+    "Example": "Shared mobility services allow several users to access the same vehicle.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "collaborative transport",
+      "shared transport"
+    ],
+    "Collocations": [
+      "shared mobility service",
+      "growth in shared mobility"
+    ],
+    "AcceptedAnswers": [
+      "совместное использование транспорта"
+    ]
+  },
+  {
+    "Word": "transport accessibility",
+    "Meaning": "доступность транспорта",
+    "Example": "Transport accessibility is important for older residents and people with disabilities.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "ease of transport access",
+      "inclusive mobility"
+    ],
+    "Collocations": [
+      "improve transport accessibility",
+      "accessible transport network"
+    ],
+    "AcceptedAnswers": [
+      "доступность транспорта"
+    ]
+  },
+  {
+    "Word": "transport network",
+    "Meaning": "транспортная сеть",
+    "Example": "A well-connected transport network can support regional development.",
+    "Category": "Transport & Mobility",
+    "Level": "B2",
+    "Synonyms": [
+      "transport system",
+      "mobility network"
+    ],
+    "Collocations": [
+      "expand the transport network",
+      "integrated transport network"
+    ],
+    "AcceptedAnswers": [
+      "транспортная сеть"
+    ]
+  },
+  {
+    "Word": "urban mobility",
+    "Meaning": "городская мобильность",
+    "Example": "Urban mobility plans often combine public transport, cycling and walking.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "city transport",
+      "urban movement"
+    ],
+    "Collocations": [
+      "sustainable urban mobility",
+      "urban mobility strategy"
+    ],
+    "AcceptedAnswers": [
+      "городская мобильность"
+    ]
+  },
+  {
+    "Word": "vehicle emissions",
+    "Meaning": "выбросы транспортных средств",
+    "Example": "Vehicle emissions contribute to poor air quality in busy cities.",
+    "Category": "Transport & Mobility",
+    "Level": "B2",
+    "Synonyms": [
+      "car emissions",
+      "transport emissions"
+    ],
+    "Collocations": [
+      "reduce vehicle emissions",
+      "vehicle-emission standards"
+    ],
+    "AcceptedAnswers": [
+      "выбросы транспортных средств"
+    ]
+  },
+  {
+    "Word": "walking distance",
+    "Meaning": "расстояние, которое можно пройти пешком",
+    "Example": "Schools should ideally be located within walking distance of residential areas.",
+    "Category": "Transport & Mobility",
+    "Level": "B2",
+    "Synonyms": [
+      "walkable distance",
+      "short walk"
+    ],
+    "Collocations": [
+      "within walking distance",
+      "reasonable walking distance"
+    ],
+    "AcceptedAnswers": [
+      "расстояние, которое можно пройти пешком"
+    ]
+  },
+  {
+    "Word": "cycle infrastructure",
+    "Meaning": "велосипедная инфраструктура",
+    "Example": "Safe cycle infrastructure can encourage more people to commute by bicycle.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "cycling facilities",
+      "bicycle infrastructure"
+    ],
+    "Collocations": [
+      "invest in cycle infrastructure",
+      "protected cycle infrastructure"
+    ],
+    "AcceptedAnswers": [
+      "велосипедная инфраструктура"
+    ]
+  },
+  {
+    "Word": "commuting pattern",
+    "Meaning": "характер поездок на работу",
+    "Example": "Remote work has changed commuting patterns in many cities.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "travel-to-work behaviour",
+      "commute habits"
+    ],
+    "Collocations": [
+      "changing commuting patterns",
+      "commuting-pattern data"
+    ],
+    "AcceptedAnswers": [
+      "характер поездок на работу"
+    ]
+  },
+  {
+    "Word": "public transit",
+    "Meaning": "общественный транспорт",
+    "Example": "Reliable public transit can reduce dependence on private cars.",
+    "Category": "Transport & Mobility",
+    "Level": "B2",
+    "Synonyms": [
+      "mass transit",
+      "public transportation"
+    ],
+    "Collocations": [
+      "use public transit",
+      "public-transit system"
+    ],
+    "AcceptedAnswers": [
+      "общественный транспорт"
+    ]
+  },
+  {
+    "Word": "passenger capacity",
+    "Meaning": "пассажировместимость",
+    "Example": "The passenger capacity of the new train is higher than that of the older model.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "carrying capacity",
+      "seat capacity"
+    ],
+    "Collocations": [
+      "increase passenger capacity",
+      "maximum passenger capacity"
+    ],
+    "AcceptedAnswers": [
+      "пассажировместимость"
+    ]
+  },
+  {
+    "Word": "traffic management",
+    "Meaning": "управление дорожным движением",
+    "Example": "Smart traffic management can reduce delays at busy junctions.",
+    "Category": "Transport & Mobility",
+    "Level": "C1",
+    "Synonyms": [
+      "traffic control",
+      "road-flow management"
+    ],
+    "Collocations": [
+      "traffic management system",
+      "improve traffic management"
+    ],
+    "AcceptedAnswers": [
+      "управление дорожным движением"
+    ]
+  },
+  {
+    "Word": "railway station",
+    "Meaning": "железнодорожная станция",
+    "Example": "The railway station is being upgraded to improve accessibility.",
+    "Category": "Transport & Mobility",
+    "Level": "B2",
+    "Synonyms": [
+      "train station",
+      "rail terminal"
+    ],
+    "Collocations": [
+      "modernise a railway station",
+      "railway-station facilities"
+    ],
+    "AcceptedAnswers": [
+      "железнодорожная станция"
+    ]
+  },
+  {
+    "Word": "pedestrian crossing",
+    "Meaning": "пешеходный переход",
+    "Example": "A well-marked pedestrian crossing can make busy roads safer.",
+    "Category": "Transport & Mobility",
+    "Level": "B2",
+    "Synonyms": [
+      "crosswalk",
+      "zebra crossing"
+    ],
+    "Collocations": [
+      "install a pedestrian crossing",
+      "use a pedestrian crossing"
+    ],
+    "AcceptedAnswers": [
+      "пешеходный переход"
+    ]
+  }
+]
