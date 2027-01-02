@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "air travel",
+    "Meaning": "авиаперелёты",
+    "Example": "Air travel remains important for long-distance international journeys.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "flying",
+      "air transport"
+    ],
+    "Collocations": [
+      "reduce air travel",
+      "air-travel demand"
+    ],
+    "AcceptedAnswers": [
+      "авиаперелёты"
+    ]
+  },
+  {
+    "Word": "carbon offset",
+    "Meaning": "компенсация выбросов углерода",
+    "Example": "Some airlines offer customers the option to purchase a carbon offset.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "C1",
+    "Synonyms": [
+      "emissions compensation",
+      "carbon credit"
+    ],
+    "Collocations": [
+      "purchase a carbon offset",
+      "carbon-offset scheme"
+    ],
+    "AcceptedAnswers": [
+      "компенсация выбросов углерода"
+    ]
+  },
+  {
+    "Word": "destination management",
+    "Meaning": "управление туристическим направлением",
+    "Example": "Destination management helps balance visitor numbers with residents' needs.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "C1",
+    "Synonyms": [
+      "tourism planning",
+      "visitor management"
+    ],
+    "Collocations": [
+      "destination management strategy",
+      "effective destination management"
+    ],
+    "AcceptedAnswers": [
+      "управление туристическим направлением"
+    ]
+  },
+  {
+    "Word": "domestic tourism",
+    "Meaning": "внутренний туризм",
+    "Example": "Domestic tourism can support businesses outside major international destinations.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "local tourism",
+      "in-country travel"
+    ],
+    "Collocations": [
+      "promote domestic tourism",
+      "domestic tourism market"
+    ],
+    "AcceptedAnswers": [
+      "внутренний туризм"
+    ]
+  },
+  {
+    "Word": "flight cancellation",
+    "Meaning": "отмена авиарейса",
+    "Example": "A flight cancellation can disrupt travel plans and accommodation bookings.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "cancelled flight",
+      "airline cancellation"
+    ],
+    "Collocations": [
+      "unexpected flight cancellation",
+      "compensation for cancellation"
+    ],
+    "AcceptedAnswers": [
+      "отмена авиарейса"
+    ]
+  },
+  {
+    "Word": "green travel",
+    "Meaning": "экологичные путешествия",
+    "Example": "Green travel encourages the use of lower-impact forms of transport.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "eco-friendly travel",
+      "sustainable journeys"
+    ],
+    "Collocations": [
+      "choose green travel",
+      "green-travel options"
+    ],
+    "AcceptedAnswers": [
+      "экологичные путешествия"
+    ]
+  },
+  {
+    "Word": "hostel accommodation",
+    "Meaning": "размещение в хостеле",
+    "Example": "Hostel accommodation is often chosen by travellers on a limited budget.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "budget lodging",
+      "shared accommodation"
+    ],
+    "Collocations": [
+      "low-cost hostel accommodation",
+      "book hostel accommodation"
+    ],
+    "AcceptedAnswers": [
+      "размещение в хостеле"
+    ]
+  },
+  {
+    "Word": "international visitor",
+    "Meaning": "иностранный посетитель",
+    "Example": "The city recorded a rise in international visitors last year.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "overseas tourist",
+      "foreign visitor"
+    ],
+    "Collocations": [
+      "welcome international visitors",
+      "international visitor numbers"
+    ],
+    "AcceptedAnswers": [
+      "иностранный посетитель"
+    ]
+  },
+  {
+    "Word": "low-cost airline",
+    "Meaning": "бюджетная авиакомпания",
+    "Example": "A low-cost airline may charge extra for luggage and seat selection.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "budget carrier",
+      "discount airline"
+    ],
+    "Collocations": [
+      "travel with a low-cost airline",
+      "low-cost airline ticket"
+    ],
+    "AcceptedAnswers": [
+      "бюджетная авиакомпания"
+    ]
+  },
+  {
+    "Word": "travel advisory",
+    "Meaning": "рекомендация для путешественников; предупреждение о поездках",
+    "Example": "Travellers should check the latest travel advisory before departure.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "C1",
+    "Synonyms": [
+      "official travel warning",
+      "travel notice"
+    ],
+    "Collocations": [
+      "issue a travel advisory",
+      "follow travel advice"
+    ],
+    "AcceptedAnswers": [
+      "рекомендация для путешественников"
+    ]
+  },
+  {
+    "Word": "tourism revenue",
+    "Meaning": "доходы от туризма",
+    "Example": "Tourism revenue can help fund the maintenance of historic sites.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "tourism income",
+      "visitor spending"
+    ],
+    "Collocations": [
+      "generate tourism revenue",
+      "increase tourism revenue"
+    ],
+    "AcceptedAnswers": [
+      "доходы от туризма"
+    ]
+  },
+  {
+    "Word": "visitor economy",
+    "Meaning": "экономика, связанная с расходами посетителей",
+    "Example": "The visitor economy supports hotels, restaurants and cultural attractions.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "C1",
+    "Synonyms": [
+      "tourism economy",
+      "visitor spending sector"
+    ],
+    "Collocations": [
+      "grow the visitor economy",
+      "visitor-economy strategy"
+    ],
+    "AcceptedAnswers": [
+      "экономика, связанная с расходами посетителей"
+    ]
+  },
+  {
+    "Word": "wildlife tourism",
+    "Meaning": "туризм, связанный с наблюдением за животными",
+    "Example": "Wildlife tourism should be managed to avoid disturbing natural habitats.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "C1",
+    "Synonyms": [
+      "nature-based tourism",
+      "animal-watching tourism"
+    ],
+    "Collocations": [
+      "responsible wildlife tourism",
+      "wildlife tourism industry"
+    ],
+    "AcceptedAnswers": [
+      "туризм, связанный с наблюдением за животными"
+    ]
+  },
+  {
+    "Word": "travel restrictions",
+    "Meaning": "ограничения на поездки",
+    "Example": "Travel restrictions can affect international education and business.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "limits on travel",
+      "entry restrictions"
+    ],
+    "Collocations": [
+      "introduce travel restrictions",
+      "lift travel restrictions"
+    ],
+    "AcceptedAnswers": [
+      "ограничения на поездки"
+    ]
+  },
+  {
+    "Word": "seasonal employment",
+    "Meaning": "сезонная занятость",
+    "Example": "Tourism creates seasonal employment in many coastal communities.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "temporary seasonal work",
+      "seasonal jobs"
+    ],
+    "Collocations": [
+      "offer seasonal employment",
+      "seasonal employment opportunities"
+    ],
+    "AcceptedAnswers": [
+      "сезонная занятость"
+    ]
+  },
+  {
+    "Word": "tourism infrastructure",
+    "Meaning": "туристическая инфраструктура",
+    "Example": "Tourism infrastructure includes transport, accommodation and visitor facilities.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "C1",
+    "Synonyms": [
+      "visitor facilities",
+      "tourism services"
+    ],
+    "Collocations": [
+      "invest in tourism infrastructure",
+      "develop tourism infrastructure"
+    ],
+    "AcceptedAnswers": [
+      "туристическая инфраструктура"
+    ]
+  },
+  {
+    "Word": "tourist spending",
+    "Meaning": "расходы туристов",
+    "Example": "Tourist spending often benefits small shops and local restaurants.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "visitor expenditure",
+      "travel spending"
+    ],
+    "Collocations": [
+      "increase tourist spending",
+      "average tourist spending"
+    ],
+    "AcceptedAnswers": [
+      "расходы туристов"
+    ]
+  },
+  {
+    "Word": "volunteer tourism",
+    "Meaning": "волонтёрский туризм",
+    "Example": "Volunteer tourism should be organised in ways that genuinely benefit local communities.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "C1",
+    "Synonyms": [
+      "volunteer travel",
+      "service tourism"
+    ],
+    "Collocations": [
+      "responsible volunteer tourism",
+      "volunteer-tourism project"
+    ],
+    "AcceptedAnswers": [
+      "волонтёрский туризм"
+    ]
+  },
+  {
+    "Word": "working holiday",
+    "Meaning": "рабочая поездка с целью путешествия",
+    "Example": "A working holiday allows visitors to combine temporary employment with travel.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "work-and-travel stay",
+      "temporary work trip"
+    ],
+    "Collocations": [
+      "take a working holiday",
+      "working-holiday programme"
+    ],
+    "AcceptedAnswers": [
+      "рабочая поездка с целью путешествия"
+    ]
+  },
+  {
+    "Word": "travel insurance",
+    "Meaning": "страхование путешествий",
+    "Example": "Travel insurance can cover certain unexpected medical and travel costs.",
+    "Category": "Travel, Tourism & Global Movement",
+    "Level": "B2",
+    "Synonyms": [
+      "holiday insurance",
+      "trip cover"
+    ],
+    "Collocations": [
+      "purchase travel insurance",
+      "travel insurance policy"
+    ],
+    "AcceptedAnswers": [
+      "страхование путешествий"
+    ]
+  }
+]
