@@ -41,7 +41,13 @@ public static class ReleaseVersionPolicy
 
         var metadataIndex = normalized.IndexOf('+');
         if (metadataIndex >= 0)
+        {
+            var buildMetadata = normalized[(metadataIndex + 1)..];
+            if (!HasValidIdentifiers(buildMetadata))
+                throw new FormatException("Installed application version has invalid build metadata.");
+
             normalized = normalized[..metadataIndex];
+        }
 
         var prereleaseIndex = normalized.IndexOf('-');
         var isPrerelease = prereleaseIndex >= 0;
@@ -50,9 +56,15 @@ public static class ReleaseVersionPolicy
         if (isPrerelease)
         {
             var label = normalized[(prereleaseIndex + 1)..];
-            if (label.Length == 0 || label.Any(character =>
-                    !(char.IsAsciiLetterOrDigit(character) || character is '.' or '-')))
+            if (!HasValidIdentifiers(label))
                 throw new FormatException("Installed application version has an invalid prerelease label.");
+
+            var identifiers = label.Split('.');
+            if (identifiers.Any(identifier =>
+                    identifier.Length > 1
+                    && identifier.All(char.IsAsciiDigit)
+                    && identifier[0] == '0'))
+                throw new FormatException("Numeric prerelease identifiers must not contain leading zeroes.");
         }
 
         if (!TryParseNumericCore(core, allowFourParts: true, out var version))
@@ -60,6 +72,13 @@ public static class ReleaseVersionPolicy
 
         return new ParsedVersion(version, isPrerelease);
     }
+
+    private static bool HasValidIdentifiers(string value) =>
+        value.Length > 0
+        && value.Split('.').All(identifier =>
+            identifier.Length > 0
+            && identifier.All(character =>
+                char.IsAsciiLetterOrDigit(character) || character == '-'));
 
     private static bool TryParseNumericCore(string value, bool allowFourParts, out Version version)
     {
