@@ -76,7 +76,7 @@ jobs:
           Write-Host "Preview ZIP verified. App: $($app.Length) bytes; vocabulary packs: $($packs.Count); SHA-256: $actualHash"
 
       - name: Upload preview package
-        if: github.ref == 'refs/heads/feature/btg-1.0-foundation'
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feature/btg-1.0-foundation'
         uses: actions/upload-artifact@v4
         with:
           name: BEYOND-THE-GATE-1.0.0-preview-win-x64-${{ github.run_id }}
