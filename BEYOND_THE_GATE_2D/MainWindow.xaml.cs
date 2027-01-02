@@ -500,33 +500,72 @@ public partial class MainWindow : Window
                 MessageBox.Show($"BEYOND THE GATE is up to date.\\nInstalled: {current}", "Updates", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
-            string? packageUrl = null, hashUrl = null, updaterUrl = null;
+            string? packageUrl = null, hashUrl = null, updaterUrl = null, updaterHashUrl = null;
             foreach (var asset in root.GetProperty("assets").EnumerateArray())
             {
                 var name = asset.GetProperty("name").GetString() ?? "";
                 if (name.Equals("BeyondTheGate-win-x64.zip", StringComparison.OrdinalIgnoreCase)) packageUrl = asset.GetProperty("browser_download_url").GetString();
                 if (name.Equals("BeyondTheGate-win-x64.sha256", StringComparison.OrdinalIgnoreCase)) hashUrl = asset.GetProperty("browser_download_url").GetString();
                 if (name.Equals("BeyondTheGate.Updater.exe", StringComparison.OrdinalIgnoreCase)) updaterUrl = asset.GetProperty("browser_download_url").GetString();
+                if (name.Equals("BeyondTheGate.Updater.exe.sha256", StringComparison.OrdinalIgnoreCase)) updaterHashUrl = asset.GetProperty("browser_download_url").GetString();
             }
-            if (packageUrl is null || hashUrl is null || updaterUrl is null)
-                throw new InvalidDataException("The release is missing the Windows package, SHA-256 file, or updater executable.");
+            if (packageUrl is null || hashUrl is null || updaterUrl is null || updaterHashUrl is null)
+                throw new InvalidDataException("The release is missing the Windows package, package checksum, updater executable, or updater checksum.");
+
+            packageUrl = ValidateReleaseAssetUrl(packageUrl, tag, "BeyondTheGate-win-x64.zip").AbsoluteUri;
+            hashUrl = ValidateReleaseAssetUrl(hashUrl, tag, "BeyondTheGate-win-x64.sha256").AbsoluteUri;
+            updaterUrl = ValidateReleaseAssetUrl(updaterUrl, tag, "BeyondTheGate.Updater.exe").AbsoluteUri;
+            updaterHashUrl = ValidateReleaseAssetUrl(updaterHashUrl, tag, "BeyondTheGate.Updater.exe.sha256").AbsoluteUri;
+
             var notes = root.TryGetProperty("body", out var body) ? body.GetString() : "";
             if (MessageBox.Show($"New version available: {tag}\\nInstalled version: {current}\\n\\n{notes}\\n\\nInstall the update now?", "BEYOND THE GATE update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
-            // Bootstrap the updater outside the installation folder. This also repairs older
-            // installations that predate the bundled updater, without requiring manual reinstall.
+
+            // Bootstrap outside the installation folder, but verify the executable itself
+            // before replacing or launching it. The hash file is published beside the binary.
             var updaterDir = System.IO.Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "BeyondTheGate", "Updater");
             Directory.CreateDirectory(updaterDir);
             var updater = System.IO.Path.Combine(updaterDir, "BeyondTheGate.Updater.exe");
-            using (var updaterResponse = await http.GetAsync(updaterUrl, HttpCompletionOption.ResponseHeadersRead))
+            var updaterDownload = updater + ".download";
+            try
             {
-                updaterResponse.EnsureSuccessStatusCode();
-                await using var updaterStream = await updaterResponse.Content.ReadAsStreamAsync();
-                await using var updaterFile = new FileStream(updater + ".download", FileMode.Create, FileAccess.Write, FileShare.None);
-                await updaterStream.CopyToAsync(updaterFile);
+                var expectedUpdaterHash = await http.GetStringAsync(updaterHashUrl);
+                using (var updaterResponse = await http.GetAsync(updaterUrl, HttpCompletionOption.ResponseHeadersRead))
+                {
+                    updaterResponse.EnsureSuccessStatusCode();
+                    const long maximumUpdaterBytes = 256L * 1024 * 1024;
+                    if (updaterResponse.Content.Headers.ContentLength is long updaterLength && updaterLength > maximumUpdaterBytes)
+                        throw new InvalidDataException("Updater executable exceeds the 256 MB download limit.");
+
+                    await using var updaterStream = await updaterResponse.Content.ReadAsStreamAsync();
+                    await using var updaterFile = new FileStream(updaterDownload, FileMode.Create, FileAccess.Write, FileShare.None);
+                    var buffer = new byte[64 * 1024];
+                    long downloaded = 0;
+                    while (true)
+                    {
+                        var bytesRead = await updaterStream.ReadAsync(buffer.AsMemory());
+                        if (bytesRead == 0) break;
+                        downloaded += bytesRead;
+                        if (downloaded > maximumUpdaterBytes)
+                            throw new InvalidDataException("Updater executable exceeded the 256 MB download limit.");
+                        await updaterFile.WriteAsync(buffer.AsMemory(0, bytesRead));
+                    }
+                }
+
+                await using (var updaterFile = File.OpenRead(updaterDownload))
+                {
+                    var actualHash = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(updaterFile));
+                    if (!UpdaterBootstrapIntegrity.MatchesSha256(expectedUpdaterHash, actualHash))
+                        throw new InvalidDataException("Updater executable SHA-256 mismatch. The existing updater was not replaced.");
+                }
+
+                System.IO.File.Move(updaterDownload, updater, overwrite: true);
             }
-            System.IO.File.Move(updater + ".download", updater, overwrite: true);
+            finally
+            {
+                if (File.Exists(updaterDownload)) File.Delete(updaterDownload);
+            }
             var psi = new ProcessStartInfo(updater) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = updaterDir };
             psi.ArgumentList.Add("--install-dir"); psi.ArgumentList.Add(AppContext.BaseDirectory.TrimEnd(System.IO.Path.DirectorySeparatorChar));
             psi.ArgumentList.Add("--package-url"); psi.ArgumentList.Add(packageUrl);
@@ -540,6 +579,19 @@ public partial class MainWindow : Window
             HeaderSubtitle.Text = "Update check failed.";
             MessageBox.Show("Could not check or install updates.\\n\\n" + ex.Message, "Update error", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
+    }
+
+    private static Uri ValidateReleaseAssetUrl(string value, string releaseTag, string assetName)
+    {
+        if (!Uri.TryCreate(value, UriKind.Absolute, out var uri)
+            || !uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)
+            || !uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase)
+            || !uri.AbsolutePath.Equals(
+                $"/marvie672/BEYOND_THE_GATE/releases/download/{Uri.EscapeDataString(releaseTag)}/{assetName}",
+                StringComparison.Ordinal))
+            throw new InvalidDataException($"The release contains an untrusted download URL for {assetName}.");
+
+        return uri;
     }
 
     private void PopulateVocabularyFilters()
