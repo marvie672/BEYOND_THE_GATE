@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "academic integrity",
+    "Meaning": "академическая честность",
+    "Example": "Academic integrity requires students to acknowledge the sources they use.",
+    "Category": "Education & Learning Methods",
+    "Level": "C1",
+    "Synonyms": [
+      "academic honesty",
+      "scholarly integrity"
+    ],
+    "Collocations": [
+      "maintain academic integrity",
+      "academic integrity policy"
+    ],
+    "AcceptedAnswers": [
+      "академическая честность"
+    ]
+  },
+  {
+    "Word": "apprenticeship",
+    "Meaning": "ученичество; обучение на рабочем месте",
+    "Example": "An apprenticeship combines practical work with structured training.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "traineeship",
+      "work-based training"
+    ],
+    "Collocations": [
+      "complete an apprenticeship",
+      "apprenticeship scheme"
+    ],
+    "AcceptedAnswers": [
+      "ученичество"
+    ]
+  },
+  {
+    "Word": "assessment criteria",
+    "Meaning": "критерии оценивания",
+    "Example": "Clear assessment criteria help students understand how their work is judged.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "marking standards",
+      "evaluation criteria"
+    ],
+    "Collocations": [
+      "meet assessment criteria",
+      "transparent assessment criteria"
+    ],
+    "AcceptedAnswers": [
+      "критерии оценивания"
+    ]
+  },
+  {
+    "Word": "distance learning",
+    "Meaning": "дистанционное обучение",
+    "Example": "Distance learning allows students to study without attending a campus.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "online education",
+      "remote learning"
+    ],
+    "Collocations": [
+      "distance-learning course",
+      "access distance learning"
+    ],
+    "AcceptedAnswers": [
+      "дистанционное обучение"
+    ]
+  },
+  {
+    "Word": "extracurricular activities",
+    "Meaning": "внеклассные занятия",
+    "Example": "Extracurricular activities can help students develop teamwork skills.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "after-school activities",
+      "outside-class activities"
+    ],
+    "Collocations": [
+      "participate in extracurricular activities",
+      "range of activities"
+    ],
+    "AcceptedAnswers": [
+      "внеклассные занятия"
+    ]
+  },
+  {
+    "Word": "higher education",
+    "Meaning": "высшее образование",
+    "Example": "Higher education can improve employment opportunities in some sectors.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "tertiary education",
+      "university education"
+    ],
+    "Collocations": [
+      "access to higher education",
+      "higher education institution"
+    ],
+    "AcceptedAnswers": [
+      "высшее образование"
+    ]
+  },
+  {
+    "Word": "learning outcome",
+    "Meaning": "результат обучения",
+    "Example": "Each lesson should have a clear learning outcome.",
+    "Category": "Education & Learning Methods",
+    "Level": "C1",
+    "Synonyms": [
+      "educational result",
+      "learning objective"
+    ],
+    "Collocations": [
+      "achieve a learning outcome",
+      "measurable learning outcomes"
+    ],
+    "AcceptedAnswers": [
+      "результат обучения"
+    ]
+  },
+  {
+    "Word": "lifelong learning",
+    "Meaning": "обучение на протяжении всей жизни",
+    "Example": "Lifelong learning helps workers adapt to changing industries.",
+    "Category": "Education & Learning Methods",
+    "Level": "C1",
+    "Synonyms": [
+      "continuing education",
+      "ongoing learning"
+    ],
+    "Collocations": [
+      "promote lifelong learning",
+      "lifelong learning opportunities"
+    ],
+    "AcceptedAnswers": [
+      "обучение на протяжении всей жизни"
+    ]
+  },
+  {
+    "Word": "mandatory subject",
+    "Meaning": "обязательный предмет",
+    "Example": "Some people believe that financial education should be a mandatory subject.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "compulsory course",
+      "required subject"
+    ],
+    "Collocations": [
+      "make a mandatory subject",
+      "mandatory school subject"
+    ],
+    "AcceptedAnswers": [
+      "обязательный предмет"
+    ]
+  },
+  {
+    "Word": "scholarly journal",
+    "Meaning": "научный журнал",
+    "Example": "Researchers publish their findings in a scholarly journal.",
+    "Category": "Education & Learning Methods",
+    "Level": "C1",
+    "Synonyms": [
+      "academic journal",
+      "research publication"
+    ],
+    "Collocations": [
+      "peer-reviewed scholarly journal",
+      "publish in a journal"
+    ],
+    "AcceptedAnswers": [
+      "научный журнал"
+    ]
+  },
+  {
+    "Word": "student retention",
+    "Meaning": "удержание студентов в учебной программе",
+    "Example": "Student retention may improve when institutions offer academic support.",
+    "Category": "Education & Learning Methods",
+    "Level": "C1",
+    "Synonyms": [
+      "learner persistence",
+      "continued enrolment"
+    ],
+    "Collocations": [
+      "improve student retention",
+      "student retention rate"
+    ],
+    "AcceptedAnswers": [
+      "удержание студентов в учебной программе"
+    ]
+  },
+  {
+    "Word": "undergraduate degree",
+    "Meaning": "степень бакалавра",
+    "Example": "She plans to complete an undergraduate degree in engineering.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "bachelor's degree",
+      "first degree"
+    ],
+    "Collocations": [
+      "obtain an undergraduate degree",
+      "undergraduate degree programme"
+    ],
+    "AcceptedAnswers": [
+      "степень бакалавра"
+    ]
+  },
+  {
+    "Word": "postgraduate study",
+    "Meaning": "послевузовское обучение",
+    "Example": "Postgraduate study often requires independent research.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "advanced study",
+      "graduate education"
+    ],
+    "Collocations": [
+      "pursue postgraduate study",
+      "postgraduate study programme"
+    ],
+    "AcceptedAnswers": [
+      "послевузовское обучение"
+    ]
+  },
+  {
+    "Word": "work placement",
+    "Meaning": "производственная практика; стажировка",
+    "Example": "A work placement gives students experience in a professional environment.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "internship",
+      "work experience"
+    ],
+    "Collocations": [
+      "complete a work placement",
+      "work-placement scheme"
+    ],
+    "AcceptedAnswers": [
+      "производственная практика"
+    ]
+  },
+  {
+    "Word": "coursework",
+    "Meaning": "учебные задания; курсовые работы",
+    "Example": "Coursework allows students to demonstrate their understanding over time.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "ongoing assignments",
+      "assessed work"
+    ],
+    "Collocations": [
+      "submit coursework",
+      "coursework assessment"
+    ],
+    "AcceptedAnswers": [
+      "учебные задания"
+    ]
+  },
+  {
+    "Word": "educational attainment",
+    "Meaning": "уровень полученного образования",
+    "Example": "Parental income can influence educational attainment.",
+    "Category": "Education & Learning Methods",
+    "Level": "C1",
+    "Synonyms": [
+      "academic achievement",
+      "education level"
+    ],
+    "Collocations": [
+      "improve educational attainment",
+      "level of attainment"
+    ],
+    "AcceptedAnswers": [
+      "уровень полученного образования"
+    ]
+  },
+  {
+    "Word": "learning environment",
+    "Meaning": "образовательная среда",
+    "Example": "A supportive learning environment encourages students to ask questions.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "study environment",
+      "classroom atmosphere"
+    ],
+    "Collocations": [
+      "create a learning environment",
+      "positive learning environment"
+    ],
+    "AcceptedAnswers": [
+      "образовательная среда"
+    ]
+  },
+  {
+    "Word": "literacy rate",
+    "Meaning": "уровень грамотности",
+    "Example": "The literacy rate has increased significantly over the past generation.",
+    "Category": "Education & Learning Methods",
+    "Level": "B2",
+    "Synonyms": [
+      "reading ability rate",
+      "basic literacy level"
+    ],
+    "Collocations": [
+      "high literacy rate",
+      "improve the literacy rate"
+    ],
+    "AcceptedAnswers": [
+      "уровень грамотности"
+    ]
+  },
+  {
+    "Word": "blended learning",
+    "Meaning": "смешанное обучение",
+    "Example": "Blended learning combines classroom teaching with online resources.",
+    "Category": "Education & Learning Methods",
+    "Level": "C1",
+    "Synonyms": [
+      "hybrid learning",
+      "combined instruction"
+    ],
+    "Collocations": [
+      "blended learning model",
+      "adopt blended learning"
+    ],
+    "AcceptedAnswers": [
+      "смешанное обучение"
+    ]
+  },
+  {
+    "Word": "formative assessment",
+    "Meaning": "формирующее оценивание",
+    "Example": "Formative assessment gives learners feedback while they are still studying a topic.",
+    "Category": "Education & Learning Methods",
+    "Level": "C1",
+    "Synonyms": [
+      "ongoing assessment",
+      "developmental assessment"
+    ],
+    "Collocations": [
+      "use formative assessment",
+      "formative assessment strategy"
+    ],
+    "AcceptedAnswers": [
+      "формирующее оценивание"
+    ]
+  }
+]

@@ -2,23 +2,22 @@ name: Build and publish Windows release
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/release.yml'
-      - 'BEYOND_THE_GATE_2D/**'
-      - 'BEYOND_THE_GATE_2D_Updater/**'
     tags:
       - 'v*.*.*'
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (for example v0.9.2)'
+        description: 'Release tag (for example v1.0.0)'
         required: true
-        default: 'v0.9.2'
+        default: 'v1.0.0'
+        type: string
 
 permissions:
   contents: write
+
+concurrency:
+  group: btg-release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -27,21 +26,135 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Setup .NET 9
+      - name: Ensure tagged commit is part of main
+        if: github.event_name == 'push'
+        shell: pwsh
+        run: |
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          if ($LASTEXITCODE -ne 0) { throw "Could not fetch main to validate the release tag." }
+          git merge-base --is-ancestor $env:GITHUB_SHA origin/main
+          if ($LASTEXITCODE -ne 0) {
+            throw "Release tags must point to a commit reachable from main. Merge the reviewed PR before publishing."
+          }
+
+      - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
+
+      - name: Resolve and validate release version
+        id: release
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if ($env:EVENT_NAME -eq "workflow_dispatch") {
+            if ($env:REF_NAME -ne "main") {
+              throw "Manual releases must be dispatched from the main branch."
+            }
+            $tag = $env:INPUT_RELEASE_TAG.Trim()
+          } else {
+            $tag = $env:REF_NAME
+          }
+
+          if ($tag -notmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+            throw "Release tag must use semantic version format vMAJOR.MINOR.PATCH (received: $tag)."
+          }
+
+          $version = $tag.Substring(1)
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Ensure manual release tag does not already exist
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          $existingTag = git ls-remote --tags origin "refs/tags/$env:RELEASE_TAG"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not verify whether tag $env:RELEASE_TAG already exists."
+          }
+          if (-not [string]::IsNullOrWhiteSpace(($existingTag | Out-String).Trim())) {
+            throw "Tag $env:RELEASE_TAG already exists. Refusing to publish from a manual run; use the validated tag-push workflow instead."
+          }
+
+      - name: Ensure release does not already exist
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = "application/vnd.github+json" }
+          $uri = "https://api.github.com/repos/marvie672/BEYOND_THE_GATE/releases/tags/$([uri]::EscapeDataString($env:RELEASE_TAG))"
+          $response = Invoke-WebRequest -Uri $uri -Headers $headers -Method Get -SkipHttpErrorCheck
+          if ($response.StatusCode -eq 200) {
+            throw "Release $env:RELEASE_TAG already exists. Refusing to overwrite an existing release."
+          }
+          if ($response.StatusCode -ne 404) {
+            throw "Could not verify release tag availability. GitHub returned HTTP $($response.StatusCode)."
+          }
+
+      - name: Restore and run automated tests
+        shell: pwsh
+        run: |
+          dotnet restore BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj
+          if ($LASTEXITCODE -ne 0) { throw "Test restore failed." }
+          dotnet test BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj -c Release --no-restore
+          if ($LASTEXITCODE -ne 0) { throw "Automated tests failed. Release cancelled." }
+
+      - name: Verify completed Windows desktop acceptance
+        shell: pwsh
+        run: |
+          $path = "docs/WINDOWS_ACCEPTANCE_1.0.0.md"
+          if (-not (Test-Path $path -PathType Leaf)) {
+            throw "Windows acceptance checklist is missing. Stable release cancelled."
+          }
+          $checklist = Get-Content $path -Raw
+
+          foreach ($field in @("Build commit", "Package version", "Windows edition / build", "Tester / date")) {
+            $pattern = "(?m)^\|\s*$([regex]::Escape($field))\s*\|\s*[^|\s][^|]*\s*\|"
+            if ($checklist -notmatch $pattern) {
+              throw "Windows acceptance record is missing a value for '$field'. Stable release cancelled."
+            }
+          }
+
+          if ($checklist -notmatch "(?im)^\|\s*Result\s*\|\s*PASS\s*\|") {
+            throw "Windows acceptance result is not recorded as PASS. Stable release cancelled."
+          }
+
+          $unchecked = [regex]::Matches($checklist, "(?m)^\s*-\s*\[\s\]").Count
+          $checked = [regex]::Matches($checklist, "(?im)^\s*-\s*\[x\]").Count
+          if ($unchecked -gt 0 -or $checked -eq 0) {
+            throw "Windows acceptance checklist still contains unchecked items ($unchecked unchecked, $checked checked). Stable release cancelled."
+          }
+
+          Write-Host "Windows desktop acceptance sign-off verified: $checked checks marked PASS."
 
       - name: Publish application
         shell: pwsh
-        run: dotnet publish BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/publish
+        env:
+          APP_VERSION: ${{ steps.release.outputs.version }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          dotnet publish BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$env:APP_VERSION -p:FileVersion=$env:APP_VERSION -p:InformationalVersion=$env:RELEASE_TAG -o artifacts/publish
+          if ($LASTEXITCODE -ne 0) { throw "Application publish failed." }
 
       - name: Publish updater
         shell: pwsh
-        run: dotnet publish BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/updater
+        env:
+          APP_VERSION: ${{ steps.release.outputs.version }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          dotnet publish BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$env:APP_VERSION -p:FileVersion=$env:APP_VERSION -p:InformationalVersion=$env:RELEASE_TAG -o artifacts/updater
+          if ($LASTEXITCODE -ne 0) { throw "Updater publish failed." }
 
-      - name: Assemble package and checksum
+      - name: Assemble package and checksums
         shell: pwsh
         run: |
           Copy-Item artifacts/updater/BeyondTheGate.Updater.exe artifacts/publish/BeyondTheGate.Updater.exe
@@ -49,32 +162,154 @@ jobs:
           Copy-Item artifacts/updater/BeyondTheGate.Updater.exe artifacts/BeyondTheGate.Updater.exe
           $hash = (Get-FileHash artifacts/BeyondTheGate-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
           Set-Content -Path artifacts/BeyondTheGate-win-x64.sha256 -Value $hash -NoNewline
+          $updaterHash = (Get-FileHash artifacts/BeyondTheGate.Updater.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path artifacts/BeyondTheGate.Updater.exe.sha256 -Value $updaterHash -NoNewline
+
+      - name: Validate packaged release
+        shell: pwsh
+        run: |
+          function Test-VocabularyPayload([string]$root) {
+            $vocabularyDir = Join-Path $root "Content/Vocabulary"
+            if (-not (Test-Path $vocabularyDir -PathType Container)) {
+              throw "Release package is missing Content/Vocabulary."
+            }
+
+            $packs = @(Get-ChildItem $vocabularyDir -Filter "*.json" -File -ErrorAction Stop)
+            if ($packs.Count -ne 34) {
+              throw "Release package contains $($packs.Count) vocabulary packs; expected exactly 34."
+            }
+
+            $wordList = [System.Collections.Generic.List[string]]::new()
+            foreach ($pack in $packs) {
+              try {
+                $entries = @(Get-Content -Raw -LiteralPath $pack.FullName | ConvertFrom-Json -ErrorAction Stop)
+              }
+              catch {
+                throw "Vocabulary pack is not valid JSON: $($pack.Name). $($_.Exception.Message)"
+              }
+
+              if ($entries.Count -eq 0) {
+                throw "Vocabulary pack is empty: $($pack.Name)"
+              }
+
+              foreach ($entry in $entries) {
+                $word = ([string]$entry.Word).Trim()
+                if ([string]::IsNullOrWhiteSpace($word)) {
+                  throw "Vocabulary pack contains an entry without a word: $($pack.Name)"
+                }
+                $wordList.Add($word)
+              }
+            }
+
+            if ($wordList.Count -ne 600) {
+              throw "Release package contains $($wordList.Count) vocabulary entries; expected exactly 600."
+            }
+            $uniqueWords = @($wordList | Sort-Object -Unique)
+            if ($uniqueWords.Count -ne $wordList.Count) {
+              throw "Vocabulary source packs contain duplicate words."
+            }
+            Write-Host "Vocabulary verified: $($packs.Count) packs, $($wordList.Count) unique entries."
+          }
+
+          $required = @("BeyondTheGate.exe", "BeyondTheGate.Updater.exe")
+          foreach ($file in $required) {
+            if (-not (Test-Path (Join-Path "artifacts/publish" $file) -PathType Leaf)) {
+              throw "Release package is missing required root file: $file"
+            }
+          }
+          Test-VocabularyPayload "artifacts/publish"
+
+          $archive = "artifacts/BeyondTheGate-win-x64.zip"
+          if (-not (Test-Path $archive -PathType Leaf)) {
+            throw "Release ZIP was not created."
+          }
+
+          $verifyDir = Join-Path $env:RUNNER_TEMP "btg-release-verify"
+          if (Test-Path $verifyDir) { Remove-Item $verifyDir -Recurse -Force }
+          Expand-Archive -Path $archive -DestinationPath $verifyDir
+          foreach ($file in $required) {
+            if (-not (Test-Path (Join-Path $verifyDir $file) -PathType Leaf)) {
+              throw "Release ZIP is missing required root file: $file"
+            }
+          }
+          Test-VocabularyPayload $verifyDir
+
+          $actualHash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          $manifestHash = (Get-Content "artifacts/BeyondTheGate-win-x64.sha256" -Raw).Trim()
+          if ($manifestHash -notmatch '^[0-9a-f]{64}$' -or $actualHash -ne $manifestHash) {
+            throw "Release ZIP checksum is missing, malformed or does not match its SHA-256 manifest."
+          }
+
+          $updaterHash = (Get-FileHash "artifacts/BeyondTheGate.Updater.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $updaterManifestHash = (Get-Content "artifacts/BeyondTheGate.Updater.exe.sha256" -Raw).Trim()
+          if ($updaterManifestHash -notmatch '^[0-9a-f]{64}$' -or $updaterHash -ne $updaterManifestHash) {
+            throw "Updater executable checksum is missing, malformed or does not match its SHA-256 manifest."
+          }
+
+          $app = Get-Item "artifacts/publish/BeyondTheGate.exe"
+          $updater = Get-Item "artifacts/BeyondTheGate.Updater.exe"
+          if ($app.Length -lt 1MB) { throw "Published application executable is unexpectedly small." }
+          if ($updater.Length -lt 1MB) { throw "Published updater executable is unexpectedly small." }
+          Write-Host "Release package validated. App: $($app.Length) bytes; updater: $($updater.Length) bytes; SHA-256: $actualHash"
 
       - name: Create latest release metadata
         shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: |
-          $tag = "${{ github.event_name == 'push' && 'v0.9.2' || inputs.release_tag || github.ref_name }}"
-          $version = $tag.TrimStart('v','V')
+          $tag = $env:RELEASE_TAG
+          $baseUrl = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag"
           $metadata = @{
             tag_name = $tag
-            body = "BEYOND THE GATE $tag"
+            body = "BEYOND THE GATE $tag. See the GitHub Release page for full release notes."
             assets = @(
-              @{ name = "BeyondTheGate-win-x64.zip"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate-win-x64.zip" },
-              @{ name = "BeyondTheGate-win-x64.sha256"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate-win-x64.sha256" },
-              @{ name = "BeyondTheGate.Updater.exe"; browser_download_url = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$tag/BeyondTheGate.Updater.exe" }
+              @{ name = "BeyondTheGate-win-x64.zip"; browser_download_url = "$baseUrl/BeyondTheGate-win-x64.zip" },
+              @{ name = "BeyondTheGate-win-x64.sha256"; browser_download_url = "$baseUrl/BeyondTheGate-win-x64.sha256" },
+              @{ name = "BeyondTheGate.Updater.exe"; browser_download_url = "$baseUrl/BeyondTheGate.Updater.exe" },
+              @{ name = "BeyondTheGate.Updater.exe.sha256"; browser_download_url = "$baseUrl/BeyondTheGate.Updater.exe.sha256" }
             )
           } | ConvertTo-Json -Depth 5
           Set-Content -Path artifacts/latest.json -Value $metadata -Encoding utf8
 
+      - name: Validate latest release metadata
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          $metadata = Get-Content "artifacts/latest.json" -Raw | ConvertFrom-Json
+          if ($metadata.tag_name -ne $env:RELEASE_TAG) {
+            throw "latest.json tag_name does not match the release tag."
+          }
+          $requiredAssets = @(
+            "BeyondTheGate-win-x64.zip",
+            "BeyondTheGate-win-x64.sha256",
+            "BeyondTheGate.Updater.exe",
+            "BeyondTheGate.Updater.exe.sha256"
+          )
+          $baseUrl = "https://github.com/marvie672/BEYOND_THE_GATE/releases/download/$($env:RELEASE_TAG)"
+          foreach ($requiredName in $requiredAssets) {
+            $matches = @($metadata.assets | Where-Object { $_.name -eq $requiredName })
+            if ($matches.Count -ne 1) {
+              throw "latest.json must contain exactly one entry for $requiredName."
+            }
+            $expectedUrl = "$baseUrl/$requiredName"
+            if ($matches[0].browser_download_url -ne $expectedUrl) {
+              throw "latest.json contains an unexpected download URL for $requiredName."
+            }
+          }
+          Write-Host "latest.json validated for $env:RELEASE_TAG."
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.event_name == 'push' && 'v0.9.2' || inputs.release_tag || github.ref_name }}
+          tag_name: ${{ steps.release.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: BEYOND THE GATE ${{ github.event_name == 'push' && 'v0.9.2' || inputs.release_tag || github.ref_name }}
+          name: BEYOND THE GATE ${{ steps.release.outputs.tag }}
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: |
             artifacts/BeyondTheGate-win-x64.zip
             artifacts/BeyondTheGate-win-x64.sha256
             artifacts/BeyondTheGate.Updater.exe
+            artifacts/BeyondTheGate.Updater.exe.sha256
             artifacts/latest.json

@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "birth rate",
+    "Meaning": "уровень рождаемости",
+    "Example": "The birth rate has declined in several developed countries.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "fertility rate",
+      "number of births"
+    ],
+    "Collocations": [
+      "falling birth rate",
+      "birth-rate trends"
+    ],
+    "AcceptedAnswers": [
+      "уровень рождаемости"
+    ]
+  },
+  {
+    "Word": "death rate",
+    "Meaning": "уровень смертности",
+    "Example": "Improved healthcare has contributed to a lower death rate.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "mortality rate",
+      "rate of deaths"
+    ],
+    "Collocations": [
+      "reduce the death rate",
+      "death-rate statistics"
+    ],
+    "AcceptedAnswers": [
+      "уровень смертности"
+    ]
+  },
+  {
+    "Word": "demographic change",
+    "Meaning": "демографические изменения",
+    "Example": "Demographic change can affect demand for schools and hospitals.",
+    "Category": "Population & Community",
+    "Level": "C1",
+    "Synonyms": [
+      "population change",
+      "demographic shift"
+    ],
+    "Collocations": [
+      "respond to demographic change",
+      "rapid demographic change"
+    ],
+    "AcceptedAnswers": [
+      "демографические изменения"
+    ]
+  },
+  {
+    "Word": "dependency ratio",
+    "Meaning": "коэффициент демографической нагрузки",
+    "Example": "A higher dependency ratio can increase pressure on public finances.",
+    "Category": "Population & Community",
+    "Level": "C1",
+    "Synonyms": [
+      "support ratio",
+      "dependent-age ratio"
+    ],
+    "Collocations": [
+      "rising dependency ratio",
+      "dependency-ratio trends"
+    ],
+    "AcceptedAnswers": [
+      "коэффициент демографической нагрузки"
+    ]
+  },
+  {
+    "Word": "family structure",
+    "Meaning": "структура семьи",
+    "Example": "Family structure has become more varied in many societies.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "family composition",
+      "household arrangement"
+    ],
+    "Collocations": [
+      "changing family structure",
+      "traditional family structure"
+    ],
+    "AcceptedAnswers": [
+      "структура семьи"
+    ]
+  },
+  {
+    "Word": "generation gap",
+    "Meaning": "разрыв между поколениями",
+    "Example": "The generation gap can influence attitudes towards technology.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "age gap",
+      "generational divide"
+    ],
+    "Collocations": [
+      "bridge the generation gap",
+      "widening generation gap"
+    ],
+    "AcceptedAnswers": [
+      "разрыв между поколениями"
+    ]
+  },
+  {
+    "Word": "household composition",
+    "Meaning": "состав домохозяйства",
+    "Example": "Household composition influences demand for housing and public services.",
+    "Category": "Population & Community",
+    "Level": "C1",
+    "Synonyms": [
+      "household structure",
+      "family make-up"
+    ],
+    "Collocations": [
+      "changes in household composition",
+      "household-composition data"
+    ],
+    "AcceptedAnswers": [
+      "состав домохозяйства"
+    ]
+  },
+  {
+    "Word": "life course",
+    "Meaning": "жизненный путь; этапы жизни",
+    "Example": "Education and employment opportunities can shape a person's life course.",
+    "Category": "Population & Community",
+    "Level": "C1",
+    "Synonyms": [
+      "life trajectory",
+      "individual development"
+    ],
+    "Collocations": [
+      "life-course approach",
+      "across the life course"
+    ],
+    "AcceptedAnswers": [
+      "жизненный путь"
+    ]
+  },
+  {
+    "Word": "marriage rate",
+    "Meaning": "уровень брачности",
+    "Example": "The marriage rate has changed alongside wider social trends.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "rate of marriage",
+      "marriage frequency"
+    ],
+    "Collocations": [
+      "declining marriage rate",
+      "marriage-rate statistics"
+    ],
+    "AcceptedAnswers": [
+      "уровень брачности"
+    ]
+  },
+  {
+    "Word": "nuclear family",
+    "Meaning": "нуклеарная семья",
+    "Example": "The nuclear family is only one of several common household structures.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "immediate family",
+      "two-generation family"
+    ],
+    "Collocations": [
+      "nuclear family model",
+      "traditional nuclear family"
+    ],
+    "AcceptedAnswers": [
+      "нуклеарная семья"
+    ]
+  },
+  {
+    "Word": "parental leave",
+    "Meaning": "родительский отпуск",
+    "Example": "Paid parental leave can allow both parents to care for a newborn child.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "family leave",
+      "childcare leave"
+    ],
+    "Collocations": [
+      "take parental leave",
+      "paid parental leave"
+    ],
+    "AcceptedAnswers": [
+      "родительский отпуск"
+    ]
+  },
+  {
+    "Word": "population density",
+    "Meaning": "плотность населения",
+    "Example": "High population density can increase pressure on local transport.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "people per area",
+      "population concentration"
+    ],
+    "Collocations": [
+      "high population density",
+      "population-density levels"
+    ],
+    "AcceptedAnswers": [
+      "плотность населения"
+    ]
+  },
+  {
+    "Word": "population growth",
+    "Meaning": "рост населения",
+    "Example": "Rapid population growth can create demand for additional housing.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "population increase",
+      "demographic expansion"
+    ],
+    "Collocations": [
+      "manage population growth",
+      "population-growth rate"
+    ],
+    "AcceptedAnswers": [
+      "рост населения"
+    ]
+  },
+  {
+    "Word": "population shift",
+    "Meaning": "изменение распределения населения",
+    "Example": "A population shift from rural to urban areas can affect regional economies.",
+    "Category": "Population & Community",
+    "Level": "C1",
+    "Synonyms": [
+      "population movement",
+      "demographic redistribution"
+    ],
+    "Collocations": [
+      "major population shift",
+      "population shift towards cities"
+    ],
+    "AcceptedAnswers": [
+      "изменение распределения населения"
+    ]
+  },
+  {
+    "Word": "single-parent household",
+    "Meaning": "домохозяйство с одним родителем",
+    "Example": "Single-parent households may face additional childcare costs.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "one-parent family",
+      "single-parent family"
+    ],
+    "Collocations": [
+      "support single-parent households",
+      "single-parent household income"
+    ],
+    "AcceptedAnswers": [
+      "домохозяйство с одним родителем"
+    ]
+  },
+  {
+    "Word": "social responsibility",
+    "Meaning": "социальная ответственность",
+    "Example": "Businesses are increasingly expected to demonstrate social responsibility.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "civic responsibility",
+      "public accountability"
+    ],
+    "Collocations": [
+      "corporate social responsibility",
+      "act with social responsibility"
+    ],
+    "AcceptedAnswers": [
+      "социальная ответственность"
+    ]
+  },
+  {
+    "Word": "ageing society",
+    "Meaning": "стареющее общество",
+    "Example": "An ageing society may require more accessible transport and healthcare.",
+    "Category": "Population & Community",
+    "Level": "C1",
+    "Synonyms": [
+      "ageing population",
+      "older society"
+    ],
+    "Collocations": [
+      "prepare for an ageing society",
+      "challenges of an ageing society"
+    ],
+    "AcceptedAnswers": [
+      "стареющее общество"
+    ]
+  },
+  {
+    "Word": "urban population",
+    "Meaning": "городское население",
+    "Example": "The urban population is expected to grow over the next two decades.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "city residents",
+      "urban residents"
+    ],
+    "Collocations": [
+      "growing urban population",
+      "share of the urban population"
+    ],
+    "AcceptedAnswers": [
+      "городское население"
+    ]
+  },
+  {
+    "Word": "youth unemployment",
+    "Meaning": "молодёжная безработица",
+    "Example": "Youth unemployment can be reduced through training and apprenticeships.",
+    "Category": "Population & Community",
+    "Level": "B2",
+    "Synonyms": [
+      "unemployment among young people",
+      "young joblessness"
+    ],
+    "Collocations": [
+      "tackle youth unemployment",
+      "high youth unemployment"
+    ],
+    "AcceptedAnswers": [
+      "молодёжная безработица"
+    ]
+  },
+  {
+    "Word": "intergenerational support",
+    "Meaning": "поддержка между поколениями",
+    "Example": "Intergenerational support can strengthen family and community relationships.",
+    "Category": "Population & Community",
+    "Level": "C1",
+    "Synonyms": [
+      "support between generations",
+      "cross-generational help"
+    ],
+    "Collocations": [
+      "provide intergenerational support",
+      "intergenerational support networks"
+    ],
+    "AcceptedAnswers": [
+      "поддержка между поколениями"
+    ]
+  }
+]

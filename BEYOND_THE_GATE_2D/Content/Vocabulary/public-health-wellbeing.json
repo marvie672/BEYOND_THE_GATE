@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "health inequality",
+    "Meaning": "неравенство в сфере здравоохранения",
+    "Example": "Health inequality can be reduced by improving access to local clinics.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "health disparity",
+      "unequal health outcomes"
+    ],
+    "Collocations": [
+      "reduce health inequality",
+      "persistent health inequality"
+    ],
+    "AcceptedAnswers": [
+      "неравенство в сфере здравоохранения"
+    ]
+  },
+  {
+    "Word": "healthcare accessibility",
+    "Meaning": "доступность медицинской помощи",
+    "Example": "Healthcare accessibility is often lower in remote communities.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "access to healthcare",
+      "medical-service access"
+    ],
+    "Collocations": [
+      "improve healthcare accessibility",
+      "barriers to accessibility"
+    ],
+    "AcceptedAnswers": [
+      "доступность медицинской помощи"
+    ]
+  },
+  {
+    "Word": "mental well-being",
+    "Meaning": "психологическое благополучие",
+    "Example": "Regular social contact can support mental well-being.",
+    "Category": "Public Health & Well-being",
+    "Level": "B2",
+    "Synonyms": [
+      "psychological well-being",
+      "emotional health"
+    ],
+    "Collocations": [
+      "support mental well-being",
+      "protect mental well-being"
+    ],
+    "AcceptedAnswers": [
+      "психологическое благополучие"
+    ]
+  },
+  {
+    "Word": "nutritional deficiency",
+    "Meaning": "дефицит питательных веществ",
+    "Example": "A nutritional deficiency can affect concentration and general health.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "nutrient deficiency",
+      "lack of nutrients"
+    ],
+    "Collocations": [
+      "prevent nutritional deficiency",
+      "common nutritional deficiency"
+    ],
+    "AcceptedAnswers": [
+      "дефицит питательных веществ"
+    ]
+  },
+  {
+    "Word": "preventive measure",
+    "Meaning": "профилактическая мера",
+    "Example": "Vaccination is one preventive measure used to reduce the spread of disease.",
+    "Category": "Public Health & Well-being",
+    "Level": "B2",
+    "Synonyms": [
+      "precaution",
+      "preventive action"
+    ],
+    "Collocations": [
+      "take preventive measures",
+      "effective preventive measure"
+    ],
+    "AcceptedAnswers": [
+      "профилактическая мера"
+    ]
+  },
+  {
+    "Word": "public health campaign",
+    "Meaning": "кампания по охране общественного здоровья",
+    "Example": "A public health campaign can raise awareness of the benefits of exercise.",
+    "Category": "Public Health & Well-being",
+    "Level": "B2",
+    "Synonyms": [
+      "health-awareness campaign",
+      "public-health initiative"
+    ],
+    "Collocations": [
+      "launch a public health campaign",
+      "campaign message"
+    ],
+    "AcceptedAnswers": [
+      "кампания по охране общественного здоровья"
+    ]
+  },
+  {
+    "Word": "quality of care",
+    "Meaning": "качество медицинской помощи",
+    "Example": "The quality of care should be monitored in all healthcare facilities.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "standard of care",
+      "care quality"
+    ],
+    "Collocations": [
+      "improve quality of care",
+      "high-quality care"
+    ],
+    "AcceptedAnswers": [
+      "качество медицинской помощи"
+    ]
+  },
+  {
+    "Word": "risk factor",
+    "Meaning": "фактор риска",
+    "Example": "Smoking is a recognised risk factor for several diseases.",
+    "Category": "Public Health & Well-being",
+    "Level": "B2",
+    "Synonyms": [
+      "contributing factor",
+      "health risk"
+    ],
+    "Collocations": [
+      "major risk factor",
+      "reduce risk factors"
+    ],
+    "AcceptedAnswers": [
+      "фактор риска"
+    ]
+  },
+  {
+    "Word": "sleep deprivation",
+    "Meaning": "недостаток сна",
+    "Example": "Sleep deprivation can affect memory and academic performance.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "lack of sleep",
+      "insufficient sleep"
+    ],
+    "Collocations": [
+      "chronic sleep deprivation",
+      "effects of sleep deprivation"
+    ],
+    "AcceptedAnswers": [
+      "недостаток сна"
+    ]
+  },
+  {
+    "Word": "stress management",
+    "Meaning": "управление стрессом",
+    "Example": "Schools can teach students basic stress-management techniques.",
+    "Category": "Public Health & Well-being",
+    "Level": "B2",
+    "Synonyms": [
+      "stress control",
+      "coping strategies"
+    ],
+    "Collocations": [
+      "stress-management skills",
+      "effective stress management"
+    ],
+    "AcceptedAnswers": [
+      "управление стрессом"
+    ]
+  },
+  {
+    "Word": "vaccination programme",
+    "Meaning": "программа вакцинации",
+    "Example": "A national vaccination programme can protect vulnerable groups.",
+    "Category": "Public Health & Well-being",
+    "Level": "B2",
+    "Synonyms": [
+      "immunisation programme",
+      "vaccine campaign"
+    ],
+    "Collocations": [
+      "run a vaccination programme",
+      "childhood vaccination programme"
+    ],
+    "AcceptedAnswers": [
+      "программа вакцинации"
+    ]
+  },
+  {
+    "Word": "chronic disease",
+    "Meaning": "хроническое заболевание",
+    "Example": "Early support can help people manage a chronic disease.",
+    "Category": "Public Health & Well-being",
+    "Level": "B2",
+    "Synonyms": [
+      "long-term illness",
+      "persistent condition"
+    ],
+    "Collocations": [
+      "manage a chronic disease",
+      "chronic disease prevention"
+    ],
+    "AcceptedAnswers": [
+      "хроническое заболевание"
+    ]
+  },
+  {
+    "Word": "health outcome",
+    "Meaning": "результат для здоровья",
+    "Example": "Income and education can influence health outcomes.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "health result",
+      "medical outcome"
+    ],
+    "Collocations": [
+      "improve health outcomes",
+      "long-term health outcomes"
+    ],
+    "AcceptedAnswers": [
+      "результат для здоровья"
+    ]
+  },
+  {
+    "Word": "medical intervention",
+    "Meaning": "медицинское вмешательство",
+    "Example": "The study examined whether early medical intervention improved recovery.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "medical treatment",
+      "clinical action"
+    ],
+    "Collocations": [
+      "early medical intervention",
+      "require medical intervention"
+    ],
+    "AcceptedAnswers": [
+      "медицинское вмешательство"
+    ]
+  },
+  {
+    "Word": "physical inactivity",
+    "Meaning": "недостаточная физическая активность",
+    "Example": "Physical inactivity is associated with a higher risk of certain illnesses.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "lack of exercise",
+      "sedentary behaviour"
+    ],
+    "Collocations": [
+      "reduce physical inactivity",
+      "levels of physical inactivity"
+    ],
+    "AcceptedAnswers": [
+      "недостаточная физическая активность"
+    ]
+  },
+  {
+    "Word": "healthcare workforce",
+    "Meaning": "кадры системы здравоохранения",
+    "Example": "An ageing population may increase pressure on the healthcare workforce.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "medical staff",
+      "health personnel"
+    ],
+    "Collocations": [
+      "shortage in the healthcare workforce",
+      "train the healthcare workforce"
+    ],
+    "AcceptedAnswers": [
+      "кадры системы здравоохранения"
+    ]
+  },
+  {
+    "Word": "primary care",
+    "Meaning": "первичная медицинская помощь",
+    "Example": "Primary care services are often the first point of contact for patients.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "first-line healthcare",
+      "basic medical care"
+    ],
+    "Collocations": [
+      "access to primary care",
+      "primary care provider"
+    ],
+    "AcceptedAnswers": [
+      "первичная медицинская помощь"
+    ]
+  },
+  {
+    "Word": "health screening",
+    "Meaning": "медицинское обследование; скрининг",
+    "Example": "Health screening can identify some conditions at an early stage.",
+    "Category": "Public Health & Well-being",
+    "Level": "B2",
+    "Synonyms": [
+      "medical check-up",
+      "screening test"
+    ],
+    "Collocations": [
+      "routine health screening",
+      "offer health screening"
+    ],
+    "AcceptedAnswers": [
+      "медицинское обследование"
+    ]
+  },
+  {
+    "Word": "caregiver",
+    "Meaning": "человек, осуществляющий уход",
+    "Example": "Caregivers may need training and practical support.",
+    "Category": "Public Health & Well-being",
+    "Level": "B2",
+    "Synonyms": [
+      "carer",
+      "support worker"
+    ],
+    "Collocations": [
+      "informal caregiver",
+      "caregiver support"
+    ],
+    "AcceptedAnswers": [
+      "человек, осуществляющий уход"
+    ]
+  },
+  {
+    "Word": "health literacy",
+    "Meaning": "грамотность в вопросах здоровья",
+    "Example": "Health literacy helps people make informed decisions about treatment and prevention.",
+    "Category": "Public Health & Well-being",
+    "Level": "C1",
+    "Synonyms": [
+      "medical literacy",
+      "health knowledge"
+    ],
+    "Collocations": [
+      "improve health literacy",
+      "health literacy skills"
+    ],
+    "AcceptedAnswers": [
+      "грамотность в вопросах здоровья"
+    ]
+  }
+]

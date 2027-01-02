@@ -1,0 +1,272 @@
+[
+  {
+    "Word": "disinformation",
+    "Meaning": "дезинформация; намеренно ложная информация",
+    "Example": "Disinformation is often created to influence public opinion.",
+    "Category": "Media & Communication",
+    "Level": "C1",
+    "Synonyms": [
+      "deliberate deception",
+      "false propaganda"
+    ],
+    "Collocations": [
+      "spread disinformation",
+      "disinformation campaign"
+    ],
+    "AcceptedAnswers": [
+      "дезинформация"
+    ]
+  },
+  {
+    "Word": "reliable source",
+    "Meaning": "надёжный источник",
+    "Example": "Students should use a reliable source when researching controversial issues.",
+    "Category": "Media & Communication",
+    "Level": "B2",
+    "Synonyms": [
+      "trustworthy source",
+      "credible reference"
+    ],
+    "Collocations": [
+      "consult a reliable source",
+      "reliable source of information"
+    ],
+    "AcceptedAnswers": [
+      "надёжный источник"
+    ]
+  },
+  {
+    "Word": "media literacy",
+    "Meaning": "медиаграмотность",
+    "Example": "Media literacy helps people assess the credibility of online content.",
+    "Category": "Media & Communication",
+    "Level": "C1",
+    "Synonyms": [
+      "media awareness",
+      "critical media skills"
+    ],
+    "Collocations": [
+      "improve media literacy",
+      "media literacy education"
+    ],
+    "AcceptedAnswers": [
+      "медиаграмотность"
+    ]
+  },
+  {
+    "Word": "editorial independence",
+    "Meaning": "редакционная независимость",
+    "Example": "Editorial independence allows journalists to report without political pressure.",
+    "Category": "Media & Communication",
+    "Level": "C1",
+    "Synonyms": [
+      "journalistic autonomy",
+      "editorial freedom"
+    ],
+    "Collocations": [
+      "protect editorial independence",
+      "maintain editorial independence"
+    ],
+    "AcceptedAnswers": [
+      "редакционная независимость"
+    ]
+  },
+  {
+    "Word": "freedom of speech",
+    "Meaning": "свобода слова",
+    "Example": "Freedom of speech is an important principle in democratic societies.",
+    "Category": "Media & Communication",
+    "Level": "B2",
+    "Synonyms": [
+      "free expression",
+      "freedom of expression"
+    ],
+    "Collocations": [
+      "protect freedom of speech",
+      "limits on freedom of speech"
+    ],
+    "AcceptedAnswers": [
+      "свобода слова"
+    ]
+  },
+  {
+    "Word": "public broadcasting",
+    "Meaning": "общественное вещание",
+    "Example": "Public broadcasting can provide educational programmes to a wide audience.",
+    "Category": "Media & Communication",
+    "Level": "C1",
+    "Synonyms": [
+      "public-service media",
+      "state-funded broadcasting"
+    ],
+    "Collocations": [
+      "public broadcasting service",
+      "fund public broadcasting"
+    ],
+    "AcceptedAnswers": [
+      "общественное вещание"
+    ]
+  },
+  {
+    "Word": "social media platform",
+    "Meaning": "платформа социальных сетей",
+    "Example": "A social media platform can connect users across national borders.",
+    "Category": "Media & Communication",
+    "Level": "B2",
+    "Synonyms": [
+      "social network",
+      "online platform"
+    ],
+    "Collocations": [
+      "use a social media platform",
+      "major social media platforms"
+    ],
+    "AcceptedAnswers": [
+      "платформа социальных сетей"
+    ]
+  },
+  {
+    "Word": "digital footprint",
+    "Meaning": "цифровой след",
+    "Example": "People should understand that online activity creates a digital footprint.",
+    "Category": "Media & Communication",
+    "Level": "C1",
+    "Synonyms": [
+      "online trace",
+      "digital record"
+    ],
+    "Collocations": [
+      "leave a digital footprint",
+      "manage your digital footprint"
+    ],
+    "AcceptedAnswers": [
+      "цифровой след"
+    ]
+  },
+  {
+    "Word": "online privacy",
+    "Meaning": "конфиденциальность в интернете",
+    "Example": "Online privacy has become a major concern for internet users.",
+    "Category": "Media & Communication",
+    "Level": "B2",
+    "Synonyms": [
+      "internet privacy",
+      "digital privacy"
+    ],
+    "Collocations": [
+      "protect online privacy",
+      "online privacy settings"
+    ],
+    "AcceptedAnswers": [
+      "конфиденциальность в интернете"
+    ]
+  },
+  {
+    "Word": "targeted advertising",
+    "Meaning": "таргетированная реклама",
+    "Example": "Targeted advertising uses information about users' interests.",
+    "Category": "Media & Communication",
+    "Level": "C1",
+    "Synonyms": [
+      "personalised advertising",
+      "behavioural advertising"
+    ],
+    "Collocations": [
+      "targeted advertising campaign",
+      "regulate targeted advertising"
+    ],
+    "AcceptedAnswers": [
+      "таргетированная реклама"
+    ]
+  },
+  {
+    "Word": "news coverage",
+    "Meaning": "освещение новостей; новостное освещение",
+    "Example": "The event received extensive news coverage around the world.",
+    "Category": "Media & Communication",
+    "Level": "B2",
+    "Synonyms": [
+      "media reporting",
+      "press coverage"
+    ],
+    "Collocations": [
+      "extensive news coverage",
+      "balanced news coverage"
+    ],
+    "AcceptedAnswers": [
+      "освещение новостей"
+    ]
+  },
+  {
+    "Word": "viral content",
+    "Meaning": "вирусный контент",
+    "Example": "Viral content can reach millions of users within a short period.",
+    "Category": "Media & Communication",
+    "Level": "B2",
+    "Synonyms": [
+      "widely shared content",
+      "trending media"
+    ],
+    "Collocations": [
+      "create viral content",
+      "viral content online"
+    ],
+    "AcceptedAnswers": [
+      "вирусный контент"
+    ]
+  },
+  {
+    "Word": "audience engagement",
+    "Meaning": "вовлечённость аудитории",
+    "Example": "Interactive formats can increase audience engagement.",
+    "Category": "Media & Communication",
+    "Level": "C1",
+    "Synonyms": [
+      "audience participation",
+      "viewer involvement"
+    ],
+    "Collocations": [
+      "increase audience engagement",
+      "measure audience engagement"
+    ],
+    "AcceptedAnswers": [
+      "вовлечённость аудитории"
+    ]
+  },
+  {
+    "Word": "press freedom",
+    "Meaning": "свобода прессы",
+    "Example": "Press freedom enables journalists to investigate matters of public interest.",
+    "Category": "Media & Communication",
+    "Level": "C1",
+    "Synonyms": [
+      "media freedom",
+      "journalistic freedom"
+    ],
+    "Collocations": [
+      "defend press freedom",
+      "restrictions on press freedom"
+    ],
+    "AcceptedAnswers": [
+      "свобода прессы"
+    ]
+  },
+  {
+    "Word": "biased reporting",
+    "Meaning": "предвзятое освещение событий",
+    "Example": "Biased reporting can create a misleading picture of an issue.",
+    "Category": "Media & Communication",
+    "Level": "C1",
+    "Synonyms": [
+      "one-sided coverage",
+      "partial reporting"
+    ],
+    "Collocations": [
+      "avoid biased reporting",
+      "accuse a source of biased reporting"
+    ],
+    "AcceptedAnswers": [
+      "предвзятое освещение событий"
+    ]
+  }
+]

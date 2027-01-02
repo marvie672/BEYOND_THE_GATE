@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "broadcast media",
+    "Meaning": "вещательные СМИ",
+    "Example": "Broadcast media can reach audiences across large geographic areas.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "radio and television",
+      "broadcast outlets"
+    ],
+    "Collocations": [
+      "broadcast-media coverage",
+      "public broadcast media"
+    ],
+    "AcceptedAnswers": [
+      "вещательные СМИ"
+    ]
+  },
+  {
+    "Word": "citizen journalism",
+    "Meaning": "гражданская журналистика",
+    "Example": "Citizen journalism allows members of the public to report local events.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "public reporting",
+      "community journalism"
+    ],
+    "Collocations": [
+      "citizen-journalism platform",
+      "rise of citizen journalism"
+    ],
+    "AcceptedAnswers": [
+      "гражданская журналистика"
+    ]
+  },
+  {
+    "Word": "content moderation",
+    "Meaning": "модерация контента",
+    "Example": "Content moderation helps online platforms apply their community standards.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "online moderation",
+      "content review"
+    ],
+    "Collocations": [
+      "content moderation policy",
+      "automated content moderation"
+    ],
+    "AcceptedAnswers": [
+      "модерация контента"
+    ]
+  },
+  {
+    "Word": "digital journalism",
+    "Meaning": "цифровая журналистика",
+    "Example": "Digital journalism has changed how readers access breaking news.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "online journalism",
+      "web-based reporting"
+    ],
+    "Collocations": [
+      "digital journalism platform",
+      "digital journalism skills"
+    ],
+    "AcceptedAnswers": [
+      "цифровая журналистика"
+    ]
+  },
+  {
+    "Word": "editorial bias",
+    "Meaning": "редакционная предвзятость",
+    "Example": "Editorial bias can affect how an issue is presented to the public.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "media bias",
+      "one-sided editing"
+    ],
+    "Collocations": [
+      "accuse a source of editorial bias",
+      "reduce editorial bias"
+    ],
+    "AcceptedAnswers": [
+      "редакционная предвзятость"
+    ]
+  },
+  {
+    "Word": "fake news",
+    "Meaning": "фальшивые новости",
+    "Example": "Fake news can spread quickly when users share unverified stories.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "false reporting",
+      "fabricated news"
+    ],
+    "Collocations": [
+      "identify fake news",
+      "spread fake news"
+    ],
+    "AcceptedAnswers": [
+      "фальшивые новости"
+    ]
+  },
+  {
+    "Word": "information source",
+    "Meaning": "источник информации",
+    "Example": "Readers should check whether an information source is reliable.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "source of information",
+      "reference source"
+    ],
+    "Collocations": [
+      "credible information source",
+      "verify an information source"
+    ],
+    "AcceptedAnswers": [
+      "источник информации"
+    ]
+  },
+  {
+    "Word": "investigative journalism",
+    "Meaning": "журналистские расследования",
+    "Example": "Investigative journalism can reveal problems that might otherwise remain hidden.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "in-depth reporting",
+      "exposé journalism"
+    ],
+    "Collocations": [
+      "support investigative journalism",
+      "investigative journalism report"
+    ],
+    "AcceptedAnswers": [
+      "журналистские расследования"
+    ]
+  },
+  {
+    "Word": "mass communication",
+    "Meaning": "массовая коммуникация",
+    "Example": "Mass communication influences how information reaches large audiences.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "public communication",
+      "large-scale communication"
+    ],
+    "Collocations": [
+      "mass-communication channels",
+      "theory of mass communication"
+    ],
+    "AcceptedAnswers": [
+      "массовая коммуникация"
+    ]
+  },
+  {
+    "Word": "news outlet",
+    "Meaning": "новостное издание; СМИ",
+    "Example": "A local news outlet reported on the proposed transport changes.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "news organisation",
+      "media outlet"
+    ],
+    "Collocations": [
+      "independent news outlet",
+      "online news outlet"
+    ],
+    "AcceptedAnswers": [
+      "новостное издание"
+    ]
+  },
+  {
+    "Word": "online harassment",
+    "Meaning": "травля и преследование в интернете",
+    "Example": "Schools increasingly discuss how to prevent online harassment.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "digital harassment",
+      "internet abuse"
+    ],
+    "Collocations": [
+      "report online harassment",
+      "prevent online harassment"
+    ],
+    "AcceptedAnswers": [
+      "травля и преследование в интернете"
+    ]
+  },
+  {
+    "Word": "press release",
+    "Meaning": "пресс-релиз",
+    "Example": "The organisation issued a press release explaining the new policy.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "official statement",
+      "media announcement"
+    ],
+    "Collocations": [
+      "issue a press release",
+      "prepare a press release"
+    ],
+    "AcceptedAnswers": [
+      "пресс-релиз"
+    ]
+  },
+  {
+    "Word": "public debate",
+    "Meaning": "общественная дискуссия",
+    "Example": "Public debate can help people understand different views on an issue.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "national discussion",
+      "public discussion"
+    ],
+    "Collocations": [
+      "encourage public debate",
+      "contribute to public debate"
+    ],
+    "AcceptedAnswers": [
+      "общественная дискуссия"
+    ]
+  },
+  {
+    "Word": "public opinion",
+    "Meaning": "общественное мнение",
+    "Example": "Public opinion may influence decisions about transport and taxation.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "popular view",
+      "public sentiment"
+    ],
+    "Collocations": [
+      "shape public opinion",
+      "public-opinion survey"
+    ],
+    "AcceptedAnswers": [
+      "общественное мнение"
+    ]
+  },
+  {
+    "Word": "social networking",
+    "Meaning": "общение и взаимодействие в социальных сетях",
+    "Example": "Social networking allows people to maintain relationships over long distances.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "online networking",
+      "social connection"
+    ],
+    "Collocations": [
+      "social-networking site",
+      "use social networking"
+    ],
+    "AcceptedAnswers": [
+      "общение и взаимодействие в социальных сетях"
+    ]
+  },
+  {
+    "Word": "sponsored content",
+    "Meaning": "рекламный материал под видом редакционного контента",
+    "Example": "Sponsored content should be clearly identified so readers can recognise advertising.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "paid editorial",
+      "advertorial material"
+    ],
+    "Collocations": [
+      "label sponsored content",
+      "publish sponsored content"
+    ],
+    "AcceptedAnswers": [
+      "рекламный материал под видом редакционного контента"
+    ]
+  },
+  {
+    "Word": "television audience",
+    "Meaning": "телевизионная аудитория",
+    "Example": "The television audience was smaller than the online audience.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "B2",
+    "Synonyms": [
+      "TV viewers",
+      "broadcast audience"
+    ],
+    "Collocations": [
+      "reach a television audience",
+      "television audience figures"
+    ],
+    "AcceptedAnswers": [
+      "телевизионная аудитория"
+    ]
+  },
+  {
+    "Word": "media ownership",
+    "Meaning": "собственность на СМИ",
+    "Example": "Media ownership can influence the range of views represented in news coverage.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "ownership of media",
+      "media control"
+    ],
+    "Collocations": [
+      "concentrated media ownership",
+      "media-ownership rules"
+    ],
+    "AcceptedAnswers": [
+      "собственность на СМИ"
+    ]
+  },
+  {
+    "Word": "media regulation",
+    "Meaning": "регулирование средств массовой информации",
+    "Example": "Media regulation aims to balance freedom of expression with public protection.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "media oversight",
+      "broadcast regulation"
+    ],
+    "Collocations": [
+      "media regulation framework",
+      "introduce media regulation"
+    ],
+    "AcceptedAnswers": [
+      "регулирование средств массовой информации"
+    ]
+  },
+  {
+    "Word": "freedom of information",
+    "Meaning": "свобода доступа к информации",
+    "Example": "Freedom of information laws allow citizens to request certain public records.",
+    "Category": "Media, Journalism & Public Debate",
+    "Level": "C1",
+    "Synonyms": [
+      "right to information",
+      "public information access"
+    ],
+    "Collocations": [
+      "freedom-of-information request",
+      "protect freedom of information"
+    ],
+    "AcceptedAnswers": [
+      "свобода доступа к информации"
+    ]
+  }
+]

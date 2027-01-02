@@ -1,0 +1,100 @@
+name: Build and verify
+on:
+  push:
+    branches: ["main", "feature/btg-1.0-foundation"]
+  pull_request:
+    branches: ["main"]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: btg-ci-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore app
+        run: dotnet restore BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj
+      - name: Build app
+        run: dotnet build BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj --configuration Release --no-restore
+      - name: Restore updater
+        run: dotnet restore BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj
+      - name: Build updater
+        run: dotnet build BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj --configuration Release --no-restore
+      - name: Restore tests
+        run: dotnet restore BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj
+      - name: Run tests
+        run: dotnet test BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj --configuration Release --no-restore
+      - name: Publish preview package
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feature/btg-1.0-foundation'
+        shell: pwsh
+        run: |
+          dotnet publish BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/publish
+          if ($LASTEXITCODE -ne 0) { throw "Application publish failed." }
+          dotnet publish BEYOND_THE_GATE_2D_Updater/BEYOND_THE_GATE.Updater.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/updater
+          if ($LASTEXITCODE -ne 0) { throw "Updater publish failed." }
+          Copy-Item artifacts/updater/BeyondTheGate.Updater.exe artifacts/publish/BeyondTheGate.Updater.exe
+          Compress-Archive -Path artifacts/publish/* -DestinationPath artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip
+          $hash = (Get-FileHash artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path artifacts/BeyondTheGate-1.0.0-preview-win-x64.sha256 -Value $hash -NoNewline
+      - name: Validate preview package
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feature/btg-1.0-foundation'
+        shell: pwsh
+        run: |
+          $archive = "artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip"
+          $manifest = "artifacts/BeyondTheGate-1.0.0-preview-win-x64.sha256"
+          if (-not (Test-Path $archive -PathType Leaf)) { throw "Preview ZIP was not created." }
+          if (-not (Test-Path $manifest -PathType Leaf)) { throw "Preview SHA-256 manifest was not created." }
+
+          $actualHash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expectedHash = (Get-Content $manifest -Raw).Trim()
+          if ($actualHash -ne $expectedHash) { throw "Preview ZIP checksum does not match its SHA-256 manifest." }
+
+          $verifyDir = Join-Path $env:RUNNER_TEMP "btg-preview-verify"
+          if (Test-Path $verifyDir) { Remove-Item $verifyDir -Recurse -Force }
+          Expand-Archive -Path $archive -DestinationPath $verifyDir
+
+          foreach ($requiredFile in @("BeyondTheGate.exe", "BeyondTheGate.Updater.exe")) {
+            if (-not (Test-Path (Join-Path $verifyDir $requiredFile) -PathType Leaf)) {
+              throw "Preview ZIP is missing required root file: $requiredFile"
+            }
+          }
+
+          $vocabularyDir = Join-Path $verifyDir "Content/Vocabulary"
+          $packs = @(Get-ChildItem $vocabularyDir -Filter "*.json" -File -ErrorAction Stop)
+          if ($packs.Count -lt 34) { throw "Preview ZIP contains only $($packs.Count) vocabulary packs; expected at least 34." }
+
+          $wordList = [System.Collections.Generic.List[string]]::new()
+          foreach ($pack in $packs) {
+            $entries = @(Get-Content -Raw -LiteralPath $pack.FullName | ConvertFrom-Json)
+            foreach ($entry in $entries) {
+              if ([string]::IsNullOrWhiteSpace([string]$entry.Word)) {
+                throw "Vocabulary pack contains an entry without a word: $($pack.Name)"
+              }
+              $wordList.Add([string]$entry.Word)
+            }
+          }
+          if ($wordList.Count -ne 600) { throw "Preview ZIP contains $($wordList.Count) vocabulary entries; expected exactly 600." }
+          $uniqueWords = @($wordList | Sort-Object -Unique)
+          if ($uniqueWords.Count -ne $wordList.Count) { throw "Vocabulary source packs contain duplicate words." }
+
+          $app = Get-Item (Join-Path $verifyDir "BeyondTheGate.exe")
+          if ($app.Length -lt 1MB) { throw "Preview application executable is unexpectedly small." }
+          Write-Host "Preview ZIP verified. App: $($app.Length) bytes; vocabulary packs: $($packs.Count); unique words: $($wordList.Count); SHA-256: $actualHash"
+
+      - name: Upload preview package
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feature/btg-1.0-foundation'
+        uses: actions/upload-artifact@v4
+        with:
+          name: BEYOND-THE-GATE-1.0.0-preview-win-x64-${{ github.run_id }}
+          path: |
+            artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip
+            artifacts/BeyondTheGate-1.0.0-preview-win-x64.sha256
+          retention-days: 7

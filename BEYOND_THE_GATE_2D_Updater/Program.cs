@@ -1,3 +1,4 @@
+using BeyondTheGate.Updater;
 using System.Diagnostics;
 using System.Security.Cryptography;
 using System.IO.Compression;
@@ -44,6 +45,7 @@ static void CopyWithRetry(string source, string destination, bool overwrite, Act
 }
 
 var logPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeyondTheGate", "update.log");
+string? workDirectory = null;
 void Log(string message) { Directory.CreateDirectory(Path.GetDirectoryName(logPath)!); File.AppendAllText(logPath, $"[{DateTime.Now:O}] {message}{Environment.NewLine}"); }
 try
 {
@@ -57,6 +59,7 @@ try
     if (!Directory.Exists(installDir)) throw new DirectoryNotFoundException(installDir);
 
     var work = Path.Combine(Path.GetTempPath(), "BeyondTheGateUpdate", Guid.NewGuid().ToString("N"));
+    workDirectory = work;
     Directory.CreateDirectory(work);
     var zip = Path.Combine(work, "update.zip");
     using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
@@ -66,26 +69,74 @@ try
     var expectedHash = expectedHashText.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)[0];
     if (expectedHash.Length != 64 || !expectedHash.All(Uri.IsHexDigit)) throw new InvalidDataException("Invalid SHA-256 manifest.");
     Log("Downloading update package.");
-    await using (var stream = await http.GetStreamAsync(packageUrl))
-    await using (var file = File.Create(zip)) await stream.CopyToAsync(file);
+    using (var packageResponse = await http.GetAsync(packageUrl, HttpCompletionOption.ResponseHeadersRead))
+    {
+        packageResponse.EnsureSuccessStatusCode();
+        const long maxPackageBytes = 512L * 1024 * 1024;
+        if (packageResponse.Content.Headers.ContentLength is long packageLength && packageLength > maxPackageBytes)
+            throw new InvalidDataException("Update package exceeds the 512 MB download limit.");
+
+        await using var stream = await packageResponse.Content.ReadAsStreamAsync();
+        await using var file = File.Create(zip);
+        var buffer = new byte[128 * 1024];
+        long downloaded = 0;
+        while (true)
+        {
+            var bytesRead = await stream.ReadAsync(buffer.AsMemory());
+            if (bytesRead == 0) break;
+            downloaded += bytesRead;
+            if (downloaded > maxPackageBytes)
+                throw new InvalidDataException("Update package exceeded the 512 MB download limit.");
+            await file.WriteAsync(buffer.AsMemory(0, bytesRead));
+        }
+    }
+
     await using (var file = File.OpenRead(zip))
     {
         var actual = Convert.ToHexString(await SHA256.HashDataAsync(file));
         if (!actual.Equals(expectedHash, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Update package SHA-256 mismatch. Installation cancelled.");
     }
 
-    try { using var app = Process.GetProcessById(processId); await app.WaitForExitAsync(); } catch (ArgumentException) { }
     Log("Package checksum verified.");
+    using (var archive = ZipFile.OpenRead(zip))
+        UpdateArchiveValidator.Validate(archive);
+
+    try
+    {
+        using var app = Process.GetProcessById(processId);
+        var expectedAppPath = Path.GetFullPath(Path.Combine(installDir, "BeyondTheGate.exe"));
+        var actualProcessPath = app.MainModule?.FileName;
+        if (string.IsNullOrWhiteSpace(actualProcessPath)
+            || !Path.GetFullPath(actualProcessPath).Equals(expectedAppPath, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("The supplied process ID does not belong to the application in the selected install directory. Update cancelled.");
+
+        using var exitTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        try
+        {
+            await app.WaitForExitAsync(exitTimeout.Token);
+            Log("The target application process exited. Installation can proceed.");
+        }
+        catch (OperationCanceledException)
+        {
+            throw new TimeoutException("The application did not close within 30 seconds. Close it manually and retry the update.");
+        }
+    }
+    catch (ArgumentException)
+    {
+        Log("The application process had already exited before installation.");
+    }
+
     var stage = Path.Combine(work, "staged");
     Directory.CreateDirectory(stage);
     ZipFile.ExtractToDirectory(zip, stage, overwriteFiles: false);
-    var stagedFiles = Directory.GetFiles(stage, "*", SearchOption.AllDirectories);
-    if (!stagedFiles.Any(f => Path.GetFileName(f).Equals("BeyondTheGate.exe", StringComparison.OrdinalIgnoreCase)))
+    var stagedApp = Path.Combine(stage, "BeyondTheGate.exe");
+    var stagedUpdater = Path.Combine(stage, "BeyondTheGate.Updater.exe");
+    if (!File.Exists(stagedApp))
         throw new InvalidDataException("The update archive does not contain BeyondTheGate.exe at its root.");
-    if (!stagedFiles.Any(f => Path.GetFileName(f).Equals("BeyondTheGate.Updater.exe", StringComparison.OrdinalIgnoreCase)))
-        throw new InvalidDataException("The update archive does not contain the updater.");
+    if (!File.Exists(stagedUpdater))
+        throw new InvalidDataException("The update archive does not contain BeyondTheGate.Updater.exe at its root.");
 
-    var backup = installDir + ".backup-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+    var backup = installDir + ".backup-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss") + "-" + Guid.NewGuid().ToString("N");
     Log($"Creating file-level backup at '{backup}'.");
     CopyTree(installDir, backup, overwrite: false);
     try
@@ -99,14 +150,68 @@ try
             CopyWithRetry(source, destination, overwrite: true, Log);
         }
         var exe = Path.Combine(installDir, "BeyondTheGate.exe");
-        Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = installDir });
+        var startupMarker = Path.Combine(work, "startup-health.ok");
+        var appStartInfo = new ProcessStartInfo(exe)
+        {
+            UseShellExecute = false,
+            WorkingDirectory = installDir
+        };
+        appStartInfo.Environment["BTG_STARTUP_HEALTH_MARKER"] = startupMarker;
+        var appProcess = Process.Start(appStartInfo)
+            ?? throw new InvalidOperationException("Windows did not return a process handle for the updated application.");
+
+        var startupDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(30);
+        while (!File.Exists(startupMarker) && !appProcess.HasExited && DateTime.UtcNow < startupDeadline)
+            await Task.Delay(250);
+
+        if (!File.Exists(startupMarker))
+        {
+            var failure = appProcess.HasExited
+                ? $"The updated application exited before its window was rendered (exit code {appProcess.ExitCode})."
+                : "The updated application did not render its main window within 30 seconds.";
+            if (!appProcess.HasExited)
+            {
+                appProcess.Kill(entireProcessTree: true);
+                await appProcess.WaitForExitAsync();
+            }
+            throw new InvalidOperationException(failure + " The previous version will be restored.");
+        }
+
+        await Task.Delay(TimeSpan.FromSeconds(1));
+        if (appProcess.HasExited)
+            throw new InvalidOperationException($"The updated application exited after rendering its main window (exit code {appProcess.ExitCode}). The previous version will be restored.");
+
+        Log($"Updated application process {appProcess.Id} rendered its main window and remained running.");
         Log($"Update installed successfully. File-level backup: {backup}");
-        MessageBox.Show("BEYOND THE GATE was updated successfully and has been restarted.", "Update complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        MessageBox.Show("BEYOND THE GATE was updated and its main window opened successfully.", "Update complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
     catch
     {
-        Log("Installation failed. Restoring files from backup.");
-        foreach (var source in Directory.GetFiles(backup, "*", SearchOption.AllDirectories))
+        Log("Installation failed. Removing files that did not exist in the previous installation, then restoring the backup.");
+        var backupFiles = Directory.GetFiles(backup, "*", SearchOption.AllDirectories);
+        var originalRelativePaths = backupFiles
+            .Select(source => Path.GetRelativePath(backup, source))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var destinationFile in Directory.GetFiles(installDir, "*", SearchOption.AllDirectories))
+        {
+            var relative = Path.GetRelativePath(installDir, destinationFile);
+            if (!originalRelativePaths.Contains(relative))
+            {
+                try
+                {
+                    File.Delete(destinationFile);
+                    Log($"Removed newly introduced file during rollback: '{relative}'.");
+                }
+                catch (Exception deleteError)
+                {
+                    Log($"Could not remove newly introduced file '{relative}': {deleteError.Message}");
+                    throw;
+                }
+            }
+        }
+
+        foreach (var source in backupFiles)
         {
             var relative = Path.GetRelativePath(backup, source);
             var destination = Path.Combine(installDir, relative);
@@ -121,4 +226,20 @@ catch (Exception ex)
     try { Log("UPDATE FAILED: " + ex); } catch { }
     MessageBox.Show("The update could not be completed. Your previous installation was kept or restored.\n\n" + ex.Message + "\n\nDiagnostic log: " + logPath, "BEYOND THE GATE updater", MessageBoxButtons.OK, MessageBoxIcon.Error);
     Environment.ExitCode = 1;
+}
+
+finally
+{
+    if (!string.IsNullOrWhiteSpace(workDirectory) && Directory.Exists(workDirectory))
+    {
+        try
+        {
+            Directory.Delete(workDirectory, recursive: true);
+            Log("Temporary update package and staging files were cleaned up.");
+        }
+        catch (Exception cleanupError)
+        {
+            try { Log("Could not clean temporary update files: " + cleanupError.Message); } catch { }
+        }
+    }
 }

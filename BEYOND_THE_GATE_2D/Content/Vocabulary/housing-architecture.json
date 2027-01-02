@@ -1,0 +1,272 @@
+[
+  {
+    "Word": "high-rise building",
+    "Meaning": "многоэтажное здание; высотка",
+    "Example": "High-rise buildings can accommodate many people on limited land.",
+    "Category": "Housing & Architecture",
+    "Level": "B2",
+    "Synonyms": [
+      "tower block",
+      "tall building"
+    ],
+    "Collocations": [
+      "construct high-rise buildings",
+      "high-rise development"
+    ],
+    "AcceptedAnswers": [
+      "многоэтажное здание"
+    ]
+  },
+  {
+    "Word": "property prices",
+    "Meaning": "цены на недвижимость",
+    "Example": "Property prices have risen faster than wages in some major cities.",
+    "Category": "Housing & Architecture",
+    "Level": "B2",
+    "Synonyms": [
+      "house prices",
+      "real-estate costs"
+    ],
+    "Collocations": [
+      "rising property prices",
+      "property prices increase"
+    ],
+    "AcceptedAnswers": [
+      "цены на недвижимость"
+    ]
+  },
+  {
+    "Word": "rental market",
+    "Meaning": "рынок аренды жилья",
+    "Example": "A shortage of homes can put pressure on the rental market.",
+    "Category": "Housing & Architecture",
+    "Level": "B2",
+    "Synonyms": [
+      "housing rental sector",
+      "lettings market"
+    ],
+    "Collocations": [
+      "competitive rental market",
+      "regulate the rental market"
+    ],
+    "AcceptedAnswers": [
+      "рынок аренды жилья"
+    ]
+  },
+  {
+    "Word": "housing estate",
+    "Meaning": "жилой комплекс; жилой район",
+    "Example": "The new housing estate includes a playground and a small park.",
+    "Category": "Housing & Architecture",
+    "Level": "B2",
+    "Synonyms": [
+      "residential development",
+      "housing complex"
+    ],
+    "Collocations": [
+      "build a housing estate",
+      "large housing estate"
+    ],
+    "AcceptedAnswers": [
+      "жилой комплекс"
+    ]
+  },
+  {
+    "Word": "living conditions",
+    "Meaning": "условия проживания",
+    "Example": "Poor living conditions can affect children's health and education.",
+    "Category": "Housing & Architecture",
+    "Level": "B2",
+    "Synonyms": [
+      "housing conditions",
+      "quality of accommodation"
+    ],
+    "Collocations": [
+      "improve living conditions",
+      "overcrowded living conditions"
+    ],
+    "AcceptedAnswers": [
+      "условия проживания"
+    ]
+  },
+  {
+    "Word": "overcrowded",
+    "Meaning": "переполненный; перенаселённый",
+    "Example": "Overcrowded homes can make it difficult for students to study.",
+    "Category": "Housing & Architecture",
+    "Level": "B2",
+    "Synonyms": [
+      "cramped",
+      "overfilled"
+    ],
+    "Collocations": [
+      "overcrowded accommodation",
+      "overcrowded neighbourhoods"
+    ],
+    "AcceptedAnswers": [
+      "переполненный"
+    ]
+  },
+  {
+    "Word": "sustainable design",
+    "Meaning": "устойчивое проектирование",
+    "Example": "Sustainable design reduces a building's environmental impact.",
+    "Category": "Housing & Architecture",
+    "Level": "C1",
+    "Synonyms": [
+      "eco-friendly design",
+      "green design"
+    ],
+    "Collocations": [
+      "principles of sustainable design",
+      "sustainable building design"
+    ],
+    "AcceptedAnswers": [
+      "устойчивое проектирование"
+    ]
+  },
+  {
+    "Word": "energy-efficient",
+    "Meaning": "энергоэффективный",
+    "Example": "Energy-efficient windows can reduce heating costs.",
+    "Category": "Housing & Architecture",
+    "Level": "B2",
+    "Synonyms": [
+      "low-energy",
+      "energy-saving"
+    ],
+    "Collocations": [
+      "energy-efficient appliances",
+      "energy-efficient building"
+    ],
+    "AcceptedAnswers": [
+      "энергоэффективный"
+    ]
+  },
+  {
+    "Word": "insulation",
+    "Meaning": "изоляция; утепление",
+    "Example": "Proper insulation helps buildings retain heat in winter.",
+    "Category": "Housing & Architecture",
+    "Level": "B2",
+    "Synonyms": [
+      "thermal protection",
+      "heat barrier"
+    ],
+    "Collocations": [
+      "wall insulation",
+      "improve insulation"
+    ],
+    "AcceptedAnswers": [
+      "изоляция"
+    ]
+  },
+  {
+    "Word": "renewable materials",
+    "Meaning": "возобновляемые материалы",
+    "Example": "Some architects use renewable materials such as sustainably sourced timber.",
+    "Category": "Housing & Architecture",
+    "Level": "C1",
+    "Synonyms": [
+      "replenishable materials",
+      "sustainable materials"
+    ],
+    "Collocations": [
+      "use renewable materials",
+      "renewable building materials"
+    ],
+    "AcceptedAnswers": [
+      "возобновляемые материалы"
+    ]
+  },
+  {
+    "Word": "mixed-use development",
+    "Meaning": "многофункциональная застройка",
+    "Example": "Mixed-use development combines homes, shops and workplaces.",
+    "Category": "Housing & Architecture",
+    "Level": "C1",
+    "Synonyms": [
+      "multi-purpose development",
+      "integrated development"
+    ],
+    "Collocations": [
+      "mixed-use development project",
+      "encourage mixed-use development"
+    ],
+    "AcceptedAnswers": [
+      "многофункциональная застройка"
+    ]
+  },
+  {
+    "Word": "building density",
+    "Meaning": "плотность застройки",
+    "Example": "Building density affects how much open space remains in a neighbourhood.",
+    "Category": "Housing & Architecture",
+    "Level": "C1",
+    "Synonyms": [
+      "development intensity",
+      "urban density"
+    ],
+    "Collocations": [
+      "increase building density",
+      "high building density"
+    ],
+    "AcceptedAnswers": [
+      "плотность застройки"
+    ]
+  },
+  {
+    "Word": "construction costs",
+    "Meaning": "расходы на строительство",
+    "Example": "Higher construction costs can delay housing projects.",
+    "Category": "Housing & Architecture",
+    "Level": "B2",
+    "Synonyms": [
+      "building expenses",
+      "development costs"
+    ],
+    "Collocations": [
+      "rising construction costs",
+      "reduce construction costs"
+    ],
+    "AcceptedAnswers": [
+      "расходы на строительство"
+    ]
+  },
+  {
+    "Word": "urban renewal",
+    "Meaning": "обновление городской среды; реновация",
+    "Example": "Urban renewal can improve neglected districts when residents are included in planning.",
+    "Category": "Housing & Architecture",
+    "Level": "C1",
+    "Synonyms": [
+      "urban regeneration",
+      "city redevelopment"
+    ],
+    "Collocations": [
+      "urban renewal project",
+      "fund urban renewal"
+    ],
+    "AcceptedAnswers": [
+      "обновление городской среды"
+    ]
+  },
+  {
+    "Word": "land use",
+    "Meaning": "землепользование; использование территории",
+    "Example": "Careful land use planning can protect farmland near expanding cities.",
+    "Category": "Housing & Architecture",
+    "Level": "C1",
+    "Synonyms": [
+      "land management",
+      "use of land"
+    ],
+    "Collocations": [
+      "land use policy",
+      "sustainable land use"
+    ],
+    "AcceptedAnswers": [
+      "землепользование"
+    ]
+  }
+]

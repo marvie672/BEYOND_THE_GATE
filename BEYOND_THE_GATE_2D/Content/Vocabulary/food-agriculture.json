@@ -1,0 +1,272 @@
+[
+  {
+    "Word": "food security",
+    "Meaning": "продовольственная безопасность",
+    "Example": "Food security depends on reliable access to sufficient and nutritious food.",
+    "Category": "Food & Agriculture",
+    "Level": "C1",
+    "Synonyms": [
+      "stable food access",
+      "food availability"
+    ],
+    "Collocations": [
+      "ensure food security",
+      "global food security"
+    ],
+    "AcceptedAnswers": [
+      "продовольственная безопасность"
+    ]
+  },
+  {
+    "Word": "food waste",
+    "Meaning": "пищевые отходы; выбрасывание еды",
+    "Example": "Supermarkets can reduce food waste by donating unsold products.",
+    "Category": "Food & Agriculture",
+    "Level": "B2",
+    "Synonyms": [
+      "discarded food",
+      "food loss"
+    ],
+    "Collocations": [
+      "reduce food waste",
+      "household food waste"
+    ],
+    "AcceptedAnswers": [
+      "пищевые отходы"
+    ]
+  },
+  {
+    "Word": "food supply chain",
+    "Meaning": "цепочка поставок продовольствия",
+    "Example": "Disruptions to the food supply chain can increase prices.",
+    "Category": "Food & Agriculture",
+    "Level": "C1",
+    "Synonyms": [
+      "food distribution network",
+      "supply network"
+    ],
+    "Collocations": [
+      "global food supply chain",
+      "strengthen the food supply chain"
+    ],
+    "AcceptedAnswers": [
+      "цепочка поставок продовольствия"
+    ]
+  },
+  {
+    "Word": "sustainable farming",
+    "Meaning": "устойчивое сельское хозяйство",
+    "Example": "Sustainable farming protects soil while maintaining food production.",
+    "Category": "Food & Agriculture",
+    "Level": "C1",
+    "Synonyms": [
+      "responsible agriculture",
+      "eco-friendly farming"
+    ],
+    "Collocations": [
+      "promote sustainable farming",
+      "sustainable farming methods"
+    ],
+    "AcceptedAnswers": [
+      "устойчивое сельское хозяйство"
+    ]
+  },
+  {
+    "Word": "crop yield",
+    "Meaning": "урожайность сельскохозяйственных культур",
+    "Example": "Improved irrigation can increase crop yields in dry regions.",
+    "Category": "Food & Agriculture",
+    "Level": "C1",
+    "Synonyms": [
+      "harvest output",
+      "agricultural productivity"
+    ],
+    "Collocations": [
+      "increase crop yields",
+      "average crop yield"
+    ],
+    "AcceptedAnswers": [
+      "урожайность сельскохозяйственных культур"
+    ]
+  },
+  {
+    "Word": "pesticide",
+    "Meaning": "пестицид",
+    "Example": "Excessive pesticide use may harm insects and contaminate water.",
+    "Category": "Food & Agriculture",
+    "Level": "B2",
+    "Synonyms": [
+      "crop chemical",
+      "plant protection chemical"
+    ],
+    "Collocations": [
+      "use pesticides",
+      "pesticide residue"
+    ],
+    "AcceptedAnswers": [
+      "пестицид"
+    ]
+  },
+  {
+    "Word": "organic produce",
+    "Meaning": "органические продукты",
+    "Example": "Organic produce is often grown without synthetic pesticides.",
+    "Category": "Food & Agriculture",
+    "Level": "B2",
+    "Synonyms": [
+      "organic food",
+      "naturally grown food"
+    ],
+    "Collocations": [
+      "buy organic produce",
+      "organic produce market"
+    ],
+    "AcceptedAnswers": [
+      "органические продукты"
+    ]
+  },
+  {
+    "Word": "processed food",
+    "Meaning": "обработанные продукты питания",
+    "Example": "A diet based heavily on processed food may contain too much salt.",
+    "Category": "Food & Agriculture",
+    "Level": "B2",
+    "Synonyms": [
+      "manufactured food",
+      "packaged food"
+    ],
+    "Collocations": [
+      "highly processed food",
+      "limit processed food"
+    ],
+    "AcceptedAnswers": [
+      "обработанные продукты питания"
+    ]
+  },
+  {
+    "Word": "nutritional value",
+    "Meaning": "пищевая ценность",
+    "Example": "Food labels help consumers compare the nutritional value of products.",
+    "Category": "Food & Agriculture",
+    "Level": "B2",
+    "Synonyms": [
+      "nutrient content",
+      "food quality"
+    ],
+    "Collocations": [
+      "high nutritional value",
+      "nutritional value of food"
+    ],
+    "AcceptedAnswers": [
+      "пищевая ценность"
+    ]
+  },
+  {
+    "Word": "dietary habits",
+    "Meaning": "пищевые привычки",
+    "Example": "Dietary habits often change when people move to another country.",
+    "Category": "Food & Agriculture",
+    "Level": "B2",
+    "Synonyms": [
+      "eating patterns",
+      "food habits"
+    ],
+    "Collocations": [
+      "healthy dietary habits",
+      "change dietary habits"
+    ],
+    "AcceptedAnswers": [
+      "пищевые привычки"
+    ]
+  },
+  {
+    "Word": "food labelling",
+    "Meaning": "маркировка продуктов питания",
+    "Example": "Clear food labelling allows consumers to make informed choices.",
+    "Category": "Food & Agriculture",
+    "Level": "C1",
+    "Synonyms": [
+      "nutrition labelling",
+      "product information"
+    ],
+    "Collocations": [
+      "clear food labelling",
+      "food labelling regulations"
+    ],
+    "AcceptedAnswers": [
+      "маркировка продуктов питания"
+    ]
+  },
+  {
+    "Word": "agricultural sector",
+    "Meaning": "сельскохозяйственный сектор",
+    "Example": "The agricultural sector provides jobs in both rural and urban areas.",
+    "Category": "Food & Agriculture",
+    "Level": "B2",
+    "Synonyms": [
+      "farming industry",
+      "agriculture"
+    ],
+    "Collocations": [
+      "support the agricultural sector",
+      "agricultural sector growth"
+    ],
+    "AcceptedAnswers": [
+      "сельскохозяйственный сектор"
+    ]
+  },
+  {
+    "Word": "irrigation",
+    "Meaning": "орошение; ирригация",
+    "Example": "Modern irrigation systems can use water more efficiently.",
+    "Category": "Food & Agriculture",
+    "Level": "C1",
+    "Synonyms": [
+      "watering system",
+      "water distribution"
+    ],
+    "Collocations": [
+      "efficient irrigation",
+      "irrigation system"
+    ],
+    "AcceptedAnswers": [
+      "орошение"
+    ]
+  },
+  {
+    "Word": "livestock",
+    "Meaning": "домашний скот; сельскохозяйственные животные",
+    "Example": "Livestock farming can have a significant environmental footprint.",
+    "Category": "Food & Agriculture",
+    "Level": "C1",
+    "Synonyms": [
+      "farm animals",
+      "cattle"
+    ],
+    "Collocations": [
+      "raise livestock",
+      "livestock farming"
+    ],
+    "AcceptedAnswers": [
+      "домашний скот"
+    ]
+  },
+  {
+    "Word": "soil fertility",
+    "Meaning": "плодородие почвы",
+    "Example": "Crop rotation can help maintain soil fertility.",
+    "Category": "Food & Agriculture",
+    "Level": "C1",
+    "Synonyms": [
+      "soil productivity",
+      "soil quality"
+    ],
+    "Collocations": [
+      "maintain soil fertility",
+      "declining soil fertility"
+    ],
+    "AcceptedAnswers": [
+      "плодородие почвы"
+    ]
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "building code",
+    "Meaning": "строительные нормы",
+    "Example": "A building code sets minimum standards for safety and accessibility.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "construction regulation",
+      "building standard"
+    ],
+    "Collocations": [
+      "comply with building codes",
+      "update a building code"
+    ],
+    "AcceptedAnswers": [
+      "строительные нормы"
+    ]
+  },
+  {
+    "Word": "communal housing",
+    "Meaning": "коммунальное жильё",
+    "Example": "Communal housing can provide shared facilities at a lower cost.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "shared accommodation",
+      "collective housing"
+    ],
+    "Collocations": [
+      "communal housing project",
+      "communal housing facilities"
+    ],
+    "AcceptedAnswers": [
+      "коммунальное жильё"
+    ]
+  },
+  {
+    "Word": "housing density",
+    "Meaning": "плотность жилой застройки",
+    "Example": "Higher housing density can support frequent public transport services.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "residential density",
+      "dwelling concentration"
+    ],
+    "Collocations": [
+      "increase housing density",
+      "high-density housing"
+    ],
+    "AcceptedAnswers": [
+      "плотность жилой застройки"
+    ]
+  },
+  {
+    "Word": "housing development",
+    "Meaning": "жилищное строительство; жилой проект",
+    "Example": "The housing development includes affordable homes and public green spaces.",
+    "Category": "Housing & Urban Development",
+    "Level": "B2",
+    "Synonyms": [
+      "residential project",
+      "housing construction"
+    ],
+    "Collocations": [
+      "approve a housing development",
+      "new housing development"
+    ],
+    "AcceptedAnswers": [
+      "жилищное строительство"
+    ]
+  },
+  {
+    "Word": "landlord",
+    "Meaning": "арендодатель",
+    "Example": "A landlord is generally responsible for maintaining the property.",
+    "Category": "Housing & Urban Development",
+    "Level": "B2",
+    "Synonyms": [
+      "property owner",
+      "lessor"
+    ],
+    "Collocations": [
+      "private landlord",
+      "landlord responsibilities"
+    ],
+    "AcceptedAnswers": [
+      "арендодатель"
+    ]
+  },
+  {
+    "Word": "mortgage payment",
+    "Meaning": "ипотечный платёж",
+    "Example": "Rising interest rates can make monthly mortgage payments more expensive.",
+    "Category": "Housing & Urban Development",
+    "Level": "B2",
+    "Synonyms": [
+      "home-loan repayment",
+      "housing loan payment"
+    ],
+    "Collocations": [
+      "monthly mortgage payment",
+      "miss a mortgage payment"
+    ],
+    "AcceptedAnswers": [
+      "ипотечный платёж"
+    ]
+  },
+  {
+    "Word": "property ownership",
+    "Meaning": "право собственности на недвижимость",
+    "Example": "Property ownership remains difficult for many young adults in major cities.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "owning real estate",
+      "home ownership"
+    ],
+    "Collocations": [
+      "private property ownership",
+      "rate of property ownership"
+    ],
+    "AcceptedAnswers": [
+      "право собственности на недвижимость"
+    ]
+  },
+  {
+    "Word": "rental accommodation",
+    "Meaning": "арендное жильё",
+    "Example": "Students often depend on rental accommodation near their university.",
+    "Category": "Housing & Urban Development",
+    "Level": "B2",
+    "Synonyms": [
+      "rented housing",
+      "lettings"
+    ],
+    "Collocations": [
+      "affordable rental accommodation",
+      "search for rental accommodation"
+    ],
+    "AcceptedAnswers": [
+      "арендное жильё"
+    ]
+  },
+  {
+    "Word": "residential segregation",
+    "Meaning": "пространственное разделение жилых групп",
+    "Example": "Residential segregation can reinforce social and economic divisions.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "housing separation",
+      "neighbourhood segregation"
+    ],
+    "Collocations": [
+      "reduce residential segregation",
+      "patterns of segregation"
+    ],
+    "AcceptedAnswers": [
+      "пространственное разделение жилых групп"
+    ]
+  },
+  {
+    "Word": "smart city",
+    "Meaning": "умный город",
+    "Example": "A smart city uses digital systems to manage transport and public services.",
+    "Category": "Housing & Urban Development",
+    "Level": "B2",
+    "Synonyms": [
+      "connected city",
+      "technology-enabled city"
+    ],
+    "Collocations": [
+      "smart-city technology",
+      "develop a smart city"
+    ],
+    "AcceptedAnswers": [
+      "умный город"
+    ]
+  },
+  {
+    "Word": "suburban development",
+    "Meaning": "развитие пригородов",
+    "Example": "Suburban development can increase demand for roads and commuter rail.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "suburban expansion",
+      "outer-city growth"
+    ],
+    "Collocations": [
+      "control suburban development",
+      "rapid suburban development"
+    ],
+    "AcceptedAnswers": [
+      "развитие пригородов"
+    ]
+  },
+  {
+    "Word": "urban amenities",
+    "Meaning": "городские удобства и объекты инфраструктуры",
+    "Example": "Urban amenities such as parks and libraries can attract new residents.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "city facilities",
+      "local amenities"
+    ],
+    "Collocations": [
+      "access to urban amenities",
+      "provide urban amenities"
+    ],
+    "AcceptedAnswers": [
+      "городские удобства и объекты инфраструктуры"
+    ]
+  },
+  {
+    "Word": "urban heat island",
+    "Meaning": "эффект городского острова тепла",
+    "Example": "An urban heat island occurs when built-up areas become warmer than nearby rural areas.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "urban warming effect",
+      "city heat effect"
+    ],
+    "Collocations": [
+      "urban heat-island effect",
+      "reduce urban heat islands"
+    ],
+    "AcceptedAnswers": [
+      "эффект городского острова тепла"
+    ]
+  },
+  {
+    "Word": "zoning laws",
+    "Meaning": "правила зонирования территории",
+    "Example": "Zoning laws determine which activities can take place in different areas.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "land-use regulations",
+      "planning rules"
+    ],
+    "Collocations": [
+      "revise zoning laws",
+      "zoning-law restrictions"
+    ],
+    "AcceptedAnswers": [
+      "правила зонирования территории"
+    ]
+  },
+  {
+    "Word": "city centre",
+    "Meaning": "центр города",
+    "Example": "The city centre has become more accessible by public transport.",
+    "Category": "Housing & Urban Development",
+    "Level": "B2",
+    "Synonyms": [
+      "downtown",
+      "central district"
+    ],
+    "Collocations": [
+      "regenerate the city centre",
+      "city-centre development"
+    ],
+    "AcceptedAnswers": [
+      "центр города"
+    ]
+  },
+  {
+    "Word": "housing policy",
+    "Meaning": "жилищная политика",
+    "Example": "Housing policy can influence affordability and the quality of rental homes.",
+    "Category": "Housing & Urban Development",
+    "Level": "B2",
+    "Synonyms": [
+      "residential policy",
+      "housing strategy"
+    ],
+    "Collocations": [
+      "introduce housing policy",
+      "national housing policy"
+    ],
+    "AcceptedAnswers": [
+      "жилищная политика"
+    ]
+  },
+  {
+    "Word": "property market",
+    "Meaning": "рынок недвижимости",
+    "Example": "The property market is influenced by interest rates and household incomes.",
+    "Category": "Housing & Urban Development",
+    "Level": "B2",
+    "Synonyms": [
+      "real-estate market",
+      "housing market"
+    ],
+    "Collocations": [
+      "property-market trends",
+      "unstable property market"
+    ],
+    "AcceptedAnswers": [
+      "рынок недвижимости"
+    ]
+  },
+  {
+    "Word": "vacant property",
+    "Meaning": "пустующая недвижимость",
+    "Example": "A tax on vacant property may encourage owners to rent out unused homes.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "empty building",
+      "unoccupied property"
+    ],
+    "Collocations": [
+      "reuse vacant property",
+      "vacant-property tax"
+    ],
+    "AcceptedAnswers": [
+      "пустующая недвижимость"
+    ]
+  },
+  {
+    "Word": "mixed-income neighbourhood",
+    "Meaning": "район с жителями разных уровней дохода",
+    "Example": "A mixed-income neighbourhood can include a range of housing types and prices.",
+    "Category": "Housing & Urban Development",
+    "Level": "C1",
+    "Synonyms": [
+      "economically diverse area",
+      "income-diverse community"
+    ],
+    "Collocations": [
+      "create a mixed-income neighbourhood",
+      "mixed-income housing"
+    ],
+    "AcceptedAnswers": [
+      "район с жителями разных уровней дохода"
+    ]
+  },
+  {
+    "Word": "public housing",
+    "Meaning": "государственное социальное жильё",
+    "Example": "Public housing can provide secure accommodation for eligible households.",
+    "Category": "Housing & Urban Development",
+    "Level": "B2",
+    "Synonyms": [
+      "social housing",
+      "government housing"
+    ],
+    "Collocations": [
+      "invest in public housing",
+      "public-housing scheme"
+    ],
+    "AcceptedAnswers": [
+      "государственное социальное жильё"
+    ]
+  }
+]

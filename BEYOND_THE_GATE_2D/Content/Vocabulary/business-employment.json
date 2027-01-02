@@ -1,0 +1,272 @@
+[
+  {
+    "Word": "job satisfaction",
+    "Meaning": "удовлетворённость работой",
+    "Example": "Flexible schedules can improve job satisfaction among employees.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "work satisfaction",
+      "career fulfilment"
+    ],
+    "Collocations": [
+      "high job satisfaction",
+      "improve job satisfaction"
+    ],
+    "AcceptedAnswers": [
+      "удовлетворённость работой"
+    ]
+  },
+  {
+    "Word": "career progression",
+    "Meaning": "карьерный рост",
+    "Example": "Professional training can support career progression.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "career development",
+      "professional advancement"
+    ],
+    "Collocations": [
+      "opportunities for career progression",
+      "career progression prospects"
+    ],
+    "AcceptedAnswers": [
+      "карьерный рост"
+    ]
+  },
+  {
+    "Word": "transferable skills",
+    "Meaning": "универсальные навыки; переносимые навыки",
+    "Example": "Communication and teamwork are transferable skills valued by many employers.",
+    "Category": "Business & Employment",
+    "Level": "C1",
+    "Synonyms": [
+      "adaptable skills",
+      "portable skills"
+    ],
+    "Collocations": [
+      "develop transferable skills",
+      "strong transferable skills"
+    ],
+    "AcceptedAnswers": [
+      "универсальные навыки"
+    ]
+  },
+  {
+    "Word": "employee retention",
+    "Meaning": "удержание сотрудников",
+    "Example": "Good management practices can improve employee retention.",
+    "Category": "Business & Employment",
+    "Level": "C1",
+    "Synonyms": [
+      "staff retention",
+      "keeping employees"
+    ],
+    "Collocations": [
+      "employee retention rate",
+      "improve employee retention"
+    ],
+    "AcceptedAnswers": [
+      "удержание сотрудников"
+    ]
+  },
+  {
+    "Word": "flexible working",
+    "Meaning": "гибкий график работы; гибкие условия труда",
+    "Example": "Flexible working can help employees balance work and family responsibilities.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "flexible arrangements",
+      "adaptable working hours"
+    ],
+    "Collocations": [
+      "flexible working arrangements",
+      "request flexible working"
+    ],
+    "AcceptedAnswers": [
+      "гибкий график работы"
+    ]
+  },
+  {
+    "Word": "remote work",
+    "Meaning": "удалённая работа",
+    "Example": "Remote work can reduce commuting time but may create communication challenges.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "working from home",
+      "teleworking"
+    ],
+    "Collocations": [
+      "remote work policy",
+      "work remotely"
+    ],
+    "AcceptedAnswers": [
+      "удалённая работа"
+    ]
+  },
+  {
+    "Word": "performance review",
+    "Meaning": "оценка эффективности работы",
+    "Example": "A performance review can identify areas for professional development.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "appraisal",
+      "performance assessment"
+    ],
+    "Collocations": [
+      "annual performance review",
+      "conduct a performance review"
+    ],
+    "AcceptedAnswers": [
+      "оценка эффективности работы"
+    ]
+  },
+  {
+    "Word": "professional development",
+    "Meaning": "профессиональное развитие",
+    "Example": "Employers should support professional development throughout a career.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "career development",
+      "skills development"
+    ],
+    "Collocations": [
+      "professional development programme",
+      "invest in professional development"
+    ],
+    "AcceptedAnswers": [
+      "профессиональное развитие"
+    ]
+  },
+  {
+    "Word": "vocational training",
+    "Meaning": "профессионально-техническое обучение",
+    "Example": "Vocational training prepares students for specific occupations.",
+    "Category": "Business & Employment",
+    "Level": "C1",
+    "Synonyms": [
+      "career training",
+      "technical education"
+    ],
+    "Collocations": [
+      "provide vocational training",
+      "vocational training course"
+    ],
+    "AcceptedAnswers": [
+      "профессионально-техническое обучение"
+    ]
+  },
+  {
+    "Word": "entrepreneurship",
+    "Meaning": "предпринимательство",
+    "Example": "Entrepreneurship can create jobs and introduce new services.",
+    "Category": "Business & Employment",
+    "Level": "C1",
+    "Synonyms": [
+      "business creation",
+      "enterprise"
+    ],
+    "Collocations": [
+      "encourage entrepreneurship",
+      "entrepreneurship skills"
+    ],
+    "AcceptedAnswers": [
+      "предпринимательство"
+    ]
+  },
+  {
+    "Word": "start-up",
+    "Meaning": "стартап; начинающая компания",
+    "Example": "The start-up developed an affordable tool for small businesses.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "new venture",
+      "early-stage company"
+    ],
+    "Collocations": [
+      "launch a start-up",
+      "start-up company"
+    ],
+    "AcceptedAnswers": [
+      "стартап"
+    ]
+  },
+  {
+    "Word": "small business",
+    "Meaning": "малый бизнес",
+    "Example": "Small businesses often depend on local customers and suppliers.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "small enterprise",
+      "local business"
+    ],
+    "Collocations": [
+      "support small businesses",
+      "small business owner"
+    ],
+    "AcceptedAnswers": [
+      "малый бизнес"
+    ]
+  },
+  {
+    "Word": "recruitment",
+    "Meaning": "найм; подбор персонала",
+    "Example": "Online platforms have changed recruitment processes.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "hiring",
+      "staff selection"
+    ],
+    "Collocations": [
+      "recruitment process",
+      "recruitment agency"
+    ],
+    "AcceptedAnswers": [
+      "найм"
+    ]
+  },
+  {
+    "Word": "workplace diversity",
+    "Meaning": "разнообразие на рабочем месте",
+    "Example": "Workplace diversity can bring a wider range of experiences into a team.",
+    "Category": "Business & Employment",
+    "Level": "C1",
+    "Synonyms": [
+      "staff diversity",
+      "inclusive workforce"
+    ],
+    "Collocations": [
+      "promote workplace diversity",
+      "workplace diversity policy"
+    ],
+    "AcceptedAnswers": [
+      "разнообразие на рабочем месте"
+    ]
+  },
+  {
+    "Word": "career prospects",
+    "Meaning": "карьерные перспективы",
+    "Example": "Internships can improve career prospects for recent graduates.",
+    "Category": "Business & Employment",
+    "Level": "B2",
+    "Synonyms": [
+      "job opportunities",
+      "future prospects"
+    ],
+    "Collocations": [
+      "improve career prospects",
+      "limited career prospects"
+    ],
+    "AcceptedAnswers": [
+      "карьерные перспективы"
+    ]
+  }
+]

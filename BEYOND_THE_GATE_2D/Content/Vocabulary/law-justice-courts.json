@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "criminal record",
+    "Meaning": "судимость; криминальное прошлое",
+    "Example": "A criminal record can affect a person's access to certain jobs.",
+    "Category": "Law, Justice & Courts",
+    "Level": "B2",
+    "Synonyms": [
+      "record of convictions",
+      "legal history"
+    ],
+    "Collocations": [
+      "have a criminal record",
+      "criminal-record check"
+    ],
+    "AcceptedAnswers": [
+      "судимость"
+    ]
+  },
+  {
+    "Word": "deterrent effect",
+    "Meaning": "сдерживающий эффект",
+    "Example": "The deterrent effect of fines depends partly on how consistently they are enforced.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "preventive effect",
+      "discouraging influence"
+    ],
+    "Collocations": [
+      "strong deterrent effect",
+      "act as a deterrent"
+    ],
+    "AcceptedAnswers": [
+      "сдерживающий эффект"
+    ]
+  },
+  {
+    "Word": "digital evidence",
+    "Meaning": "цифровые доказательства",
+    "Example": "Digital evidence can help investigators establish the timeline of an online offence.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "electronic evidence",
+      "computer-based evidence"
+    ],
+    "Collocations": [
+      "collect digital evidence",
+      "admissible digital evidence"
+    ],
+    "AcceptedAnswers": [
+      "цифровые доказательства"
+    ]
+  },
+  {
+    "Word": "prosecution",
+    "Meaning": "уголовное преследование; обвинение",
+    "Example": "The prosecution presented evidence to the court.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "legal action",
+      "criminal proceedings"
+    ],
+    "Collocations": [
+      "face prosecution",
+      "public prosecution"
+    ],
+    "AcceptedAnswers": [
+      "уголовное преследование"
+    ]
+  },
+  {
+    "Word": "legal proceedings",
+    "Meaning": "судебное разбирательство",
+    "Example": "Legal proceedings can be costly and time-consuming.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "court proceedings",
+      "litigation"
+    ],
+    "Collocations": [
+      "initiate legal proceedings",
+      "ongoing legal proceedings"
+    ],
+    "AcceptedAnswers": [
+      "судебное разбирательство"
+    ]
+  },
+  {
+    "Word": "burden of proof",
+    "Meaning": "бремя доказывания",
+    "Example": "In criminal cases, the burden of proof rests with the prosecution.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "duty to prove",
+      "evidential responsibility"
+    ],
+    "Collocations": [
+      "meet the burden of proof",
+      "shift the burden of proof"
+    ],
+    "AcceptedAnswers": [
+      "бремя доказывания"
+    ]
+  },
+  {
+    "Word": "beyond reasonable doubt",
+    "Meaning": "вне разумных сомнений",
+    "Example": "A criminal conviction should require proof beyond reasonable doubt.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "high standard of proof",
+      "near certainty"
+    ],
+    "Collocations": [
+      "prove beyond reasonable doubt",
+      "establish guilt"
+    ],
+    "AcceptedAnswers": [
+      "вне разумных сомнений"
+    ]
+  },
+  {
+    "Word": "court hearing",
+    "Meaning": "судебное заседание",
+    "Example": "The court hearing was postponed because a key witness was unavailable.",
+    "Category": "Law, Justice & Courts",
+    "Level": "B2",
+    "Synonyms": [
+      "court session",
+      "legal hearing"
+    ],
+    "Collocations": [
+      "attend a court hearing",
+      "public court hearing"
+    ],
+    "AcceptedAnswers": [
+      "судебное заседание"
+    ]
+  },
+  {
+    "Word": "criminal justice",
+    "Meaning": "уголовное правосудие",
+    "Example": "Criminal justice systems aim to balance public safety and individual rights.",
+    "Category": "Law, Justice & Courts",
+    "Level": "B2",
+    "Synonyms": [
+      "justice system",
+      "criminal law system"
+    ],
+    "Collocations": [
+      "criminal justice reform",
+      "criminal justice policy"
+    ],
+    "AcceptedAnswers": [
+      "уголовное правосудие"
+    ]
+  },
+  {
+    "Word": "crime rate",
+    "Meaning": "уровень преступности",
+    "Example": "The crime rate has fallen in the district over the past decade.",
+    "Category": "Law, Justice & Courts",
+    "Level": "B2",
+    "Synonyms": [
+      "level of crime",
+      "crime frequency"
+    ],
+    "Collocations": [
+      "reduce the crime rate",
+      "high crime rate"
+    ],
+    "AcceptedAnswers": [
+      "уровень преступности"
+    ]
+  },
+  {
+    "Word": "cyber fraud",
+    "Meaning": "кибермошенничество",
+    "Example": "Cyber fraud has become a concern as more financial services move online.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "online fraud",
+      "internet scam"
+    ],
+    "Collocations": [
+      "prevent cyber fraud",
+      "cyber-fraud scheme"
+    ],
+    "AcceptedAnswers": [
+      "кибермошенничество"
+    ]
+  },
+  {
+    "Word": "detention centre",
+    "Meaning": "центр содержания под стражей",
+    "Example": "The report examined conditions and access to education in detention centres.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "holding facility",
+      "custody centre"
+    ],
+    "Collocations": [
+      "operate a detention centre",
+      "detention-centre conditions"
+    ],
+    "AcceptedAnswers": [
+      "центр содержания под стражей"
+    ]
+  },
+  {
+    "Word": "due process",
+    "Meaning": "надлежащая правовая процедура",
+    "Example": "Due process ensures that legal decisions follow established rules.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "fair legal procedure",
+      "procedural fairness"
+    ],
+    "Collocations": [
+      "guarantee due process",
+      "right to due process"
+    ],
+    "AcceptedAnswers": [
+      "надлежащая правовая процедура"
+    ]
+  },
+  {
+    "Word": "forensic evidence",
+    "Meaning": "судебно-экспертные доказательства",
+    "Example": "Forensic evidence must be collected and analysed carefully.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "scientific evidence",
+      "expert evidence"
+    ],
+    "Collocations": [
+      "analyse forensic evidence",
+      "forensic evidence laboratory"
+    ],
+    "AcceptedAnswers": [
+      "судебно-экспертные доказательства"
+    ]
+  },
+  {
+    "Word": "life sentence",
+    "Meaning": "пожизненное заключение",
+    "Example": "A life sentence is one of the most severe penalties in some legal systems.",
+    "Category": "Law, Justice & Courts",
+    "Level": "B2",
+    "Synonyms": [
+      "life imprisonment",
+      "permanent prison term"
+    ],
+    "Collocations": [
+      "receive a life sentence",
+      "serve a life sentence"
+    ],
+    "AcceptedAnswers": [
+      "пожизненное заключение"
+    ]
+  },
+  {
+    "Word": "legal aid",
+    "Meaning": "бесплатная юридическая помощь",
+    "Example": "Legal aid can help people who cannot afford a lawyer.",
+    "Category": "Law, Justice & Courts",
+    "Level": "B2",
+    "Synonyms": [
+      "free legal assistance",
+      "public legal support"
+    ],
+    "Collocations": [
+      "provide legal aid",
+      "qualify for legal aid"
+    ],
+    "AcceptedAnswers": [
+      "бесплатная юридическая помощь"
+    ]
+  },
+  {
+    "Word": "parole",
+    "Meaning": "условно-досрочное освобождение",
+    "Example": "Parole may allow a prisoner to serve the remainder of a sentence in the community.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "supervised release",
+      "early release"
+    ],
+    "Collocations": [
+      "grant parole",
+      "parole conditions"
+    ],
+    "AcceptedAnswers": [
+      "условно-досрочное освобождение"
+    ]
+  },
+  {
+    "Word": "petty crime",
+    "Meaning": "мелкое правонарушение",
+    "Example": "Community programmes may help prevent petty crime among young people.",
+    "Category": "Law, Justice & Courts",
+    "Level": "B2",
+    "Synonyms": [
+      "minor offence",
+      "low-level crime"
+    ],
+    "Collocations": [
+      "commit petty crime",
+      "petty-crime prevention"
+    ],
+    "AcceptedAnswers": [
+      "мелкое правонарушение"
+    ]
+  },
+  {
+    "Word": "sentence reduction",
+    "Meaning": "сокращение срока наказания",
+    "Example": "Cooperation with the court may lead to a sentence reduction in some systems.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "reduced sentence",
+      "shorter penalty"
+    ],
+    "Collocations": [
+      "receive a sentence reduction",
+      "apply for a sentence reduction"
+    ],
+    "AcceptedAnswers": [
+      "сокращение срока наказания"
+    ]
+  },
+  {
+    "Word": "witness protection",
+    "Meaning": "защита свидетелей",
+    "Example": "Witness protection can help people give evidence without fear of intimidation.",
+    "Category": "Law, Justice & Courts",
+    "Level": "C1",
+    "Synonyms": [
+      "witness safeguarding",
+      "protective measures"
+    ],
+    "Collocations": [
+      "witness protection programme",
+      "provide witness protection"
+    ],
+    "AcceptedAnswers": [
+      "защита свидетелей"
+    ]
+  }
+]

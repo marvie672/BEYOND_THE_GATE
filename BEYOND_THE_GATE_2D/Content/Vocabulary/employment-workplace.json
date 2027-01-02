@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "blue-collar work",
+    "Meaning": "рабочая профессия; физический труд",
+    "Example": "Blue-collar work remains essential to construction and manufacturing.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "manual labour",
+      "trade work"
+    ],
+    "Collocations": [
+      "blue-collar worker",
+      "blue-collar occupations"
+    ],
+    "AcceptedAnswers": [
+      "рабочая профессия"
+    ]
+  },
+  {
+    "Word": "employment benefits",
+    "Meaning": "социальные льготы и бонусы работодателя",
+    "Example": "Employment benefits can make a job more attractive to applicants.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "workplace benefits",
+      "staff benefits"
+    ],
+    "Collocations": [
+      "offer employment benefits",
+      "employee benefits package"
+    ],
+    "AcceptedAnswers": [
+      "социальные льготы и бонусы работодателя"
+    ]
+  },
+  {
+    "Word": "full-time position",
+    "Meaning": "работа на полную ставку",
+    "Example": "The company advertised a full-time position in its customer service team.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "permanent full-time job",
+      "full-time role"
+    ],
+    "Collocations": [
+      "apply for a full-time position",
+      "secure a full-time position"
+    ],
+    "AcceptedAnswers": [
+      "работа на полную ставку"
+    ]
+  },
+  {
+    "Word": "job applicant",
+    "Meaning": "кандидат на работу",
+    "Example": "Each job applicant was asked to provide two references.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "candidate",
+      "applicant"
+    ],
+    "Collocations": [
+      "shortlist a job applicant",
+      "successful applicant"
+    ],
+    "AcceptedAnswers": [
+      "кандидат на работу"
+    ]
+  },
+  {
+    "Word": "labour shortage",
+    "Meaning": "нехватка рабочей силы",
+    "Example": "A labour shortage can delay construction and public-service projects.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "staff shortage",
+      "worker shortage"
+    ],
+    "Collocations": [
+      "address a labour shortage",
+      "severe labour shortage"
+    ],
+    "AcceptedAnswers": [
+      "нехватка рабочей силы"
+    ]
+  },
+  {
+    "Word": "maternity leave",
+    "Meaning": "декретный отпуск",
+    "Example": "Paid maternity leave can help parents balance employment and childcare.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "parental leave for mothers",
+      "childbirth leave"
+    ],
+    "Collocations": [
+      "take maternity leave",
+      "paid maternity leave"
+    ],
+    "AcceptedAnswers": [
+      "декретный отпуск"
+    ]
+  },
+  {
+    "Word": "occupational hazard",
+    "Meaning": "профессиональный риск",
+    "Example": "Employers are responsible for reducing occupational hazards in the workplace.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "workplace risk",
+      "job-related danger"
+    ],
+    "Collocations": [
+      "identify occupational hazards",
+      "occupational health and safety"
+    ],
+    "AcceptedAnswers": [
+      "профессиональный риск"
+    ]
+  },
+  {
+    "Word": "part-time employment",
+    "Meaning": "занятость на неполную ставку",
+    "Example": "Part-time employment can provide flexibility for students.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "part-time work",
+      "reduced-hours job"
+    ],
+    "Collocations": [
+      "seek part-time employment",
+      "part-time employment opportunities"
+    ],
+    "AcceptedAnswers": [
+      "занятость на неполную ставку"
+    ]
+  },
+  {
+    "Word": "probationary period",
+    "Meaning": "испытательный срок",
+    "Example": "New employees may have to complete a three-month probationary period.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "trial period",
+      "initial employment period"
+    ],
+    "Collocations": [
+      "complete a probationary period",
+      "pass the probationary period"
+    ],
+    "AcceptedAnswers": [
+      "испытательный срок"
+    ]
+  },
+  {
+    "Word": "salary negotiation",
+    "Meaning": "переговоры о заработной плате",
+    "Example": "Salary negotiation is easier when applicants understand market rates.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "pay negotiation",
+      "wage bargaining"
+    ],
+    "Collocations": [
+      "successful salary negotiation",
+      "salary negotiation skills"
+    ],
+    "AcceptedAnswers": [
+      "переговоры о заработной плате"
+    ]
+  },
+  {
+    "Word": "self-employment",
+    "Meaning": "самозанятость",
+    "Example": "Self-employment offers independence but may involve financial uncertainty.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "working for oneself",
+      "independent work"
+    ],
+    "Collocations": [
+      "move into self-employment",
+      "self-employment income"
+    ],
+    "AcceptedAnswers": [
+      "самозанятость"
+    ]
+  },
+  {
+    "Word": "staff turnover",
+    "Meaning": "текучесть кадров",
+    "Example": "High staff turnover can increase recruitment and training costs.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "employee turnover",
+      "staff replacement rate"
+    ],
+    "Collocations": [
+      "reduce staff turnover",
+      "annual staff turnover"
+    ],
+    "AcceptedAnswers": [
+      "текучесть кадров"
+    ]
+  },
+  {
+    "Word": "unpaid internship",
+    "Meaning": "неоплачиваемая стажировка",
+    "Example": "Unpaid internships may prevent some students from gaining work experience.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "voluntary internship",
+      "unremunerated placement"
+    ],
+    "Collocations": [
+      "complete an unpaid internship",
+      "unpaid internship scheme"
+    ],
+    "AcceptedAnswers": [
+      "неоплачиваемая стажировка"
+    ]
+  },
+  {
+    "Word": "work-life balance",
+    "Meaning": "баланс между работой и личной жизнью",
+    "Example": "Flexible schedules can help employees maintain a healthy work-life balance.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "work-personal life balance",
+      "life-work balance"
+    ],
+    "Collocations": [
+      "improve work-life balance",
+      "poor work-life balance"
+    ],
+    "AcceptedAnswers": [
+      "баланс между работой и личной жизнью"
+    ]
+  },
+  {
+    "Word": "working conditions",
+    "Meaning": "условия труда",
+    "Example": "Safe working conditions should be guaranteed in every industry.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "employment conditions",
+      "work environment"
+    ],
+    "Collocations": [
+      "improve working conditions",
+      "poor working conditions"
+    ],
+    "AcceptedAnswers": [
+      "условия труда"
+    ]
+  },
+  {
+    "Word": "career path",
+    "Meaning": "карьерный путь",
+    "Example": "A clear career path can motivate employees to develop new skills.",
+    "Category": "Employment & Workplace",
+    "Level": "B2",
+    "Synonyms": [
+      "career route",
+      "professional trajectory"
+    ],
+    "Collocations": [
+      "choose a career path",
+      "career-path opportunities"
+    ],
+    "AcceptedAnswers": [
+      "карьерный путь"
+    ]
+  },
+  {
+    "Word": "professional qualification",
+    "Meaning": "профессиональная квалификация",
+    "Example": "Some occupations require a recognised professional qualification.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "vocational credential",
+      "formal qualification"
+    ],
+    "Collocations": [
+      "obtain a professional qualification",
+      "recognised qualification"
+    ],
+    "AcceptedAnswers": [
+      "профессиональная квалификация"
+    ]
+  },
+  {
+    "Word": "performance-related pay",
+    "Meaning": "оплата труда в зависимости от результатов",
+    "Example": "Performance-related pay may reward employees for meeting clear targets.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "merit pay",
+      "results-based pay"
+    ],
+    "Collocations": [
+      "introduce performance-related pay",
+      "performance-related pay scheme"
+    ],
+    "AcceptedAnswers": [
+      "оплата труда в зависимости от результатов"
+    ]
+  },
+  {
+    "Word": "redundancy",
+    "Meaning": "увольнение из-за сокращения штата",
+    "Example": "Technological change can sometimes result in job redundancy.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "job loss",
+      "layoff"
+    ],
+    "Collocations": [
+      "face redundancy",
+      "redundancy payment"
+    ],
+    "AcceptedAnswers": [
+      "увольнение из-за сокращения штата"
+    ]
+  },
+  {
+    "Word": "workplace culture",
+    "Meaning": "корпоративная культура",
+    "Example": "A positive workplace culture can improve cooperation and retention.",
+    "Category": "Employment & Workplace",
+    "Level": "C1",
+    "Synonyms": [
+      "organisational culture",
+      "company culture"
+    ],
+    "Collocations": [
+      "build a workplace culture",
+      "healthy workplace culture"
+    ],
+    "AcceptedAnswers": [
+      "корпоративная культура"
+    ]
+  }
+]
