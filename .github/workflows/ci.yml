@@ -33,7 +33,7 @@ jobs:
       - name: Run tests
         run: dotnet test BEYOND_THE_GATE_2D.Tests/BEYOND_THE_GATE_2D.Tests.csproj --configuration Release --no-restore
       - name: Publish preview package
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feature/btg-1.0-foundation'
         shell: pwsh
         run: |
           dotnet publish BEYOND_THE_GATE_2D/BEYOND_THE_GATE.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/publish
@@ -45,7 +45,7 @@ jobs:
           $hash = (Get-FileHash artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
           Set-Content -Path artifacts/BeyondTheGate-1.0.0-preview-win-x64.sha256 -Value $hash -NoNewline
       - name: Validate preview package
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feature/btg-1.0-foundation'
         shell: pwsh
         run: |
           $archive = "artifacts/BeyondTheGate-1.0.0-preview-win-x64.zip"
@@ -76,7 +76,7 @@ jobs:
           Write-Host "Preview ZIP verified. App: $($app.Length) bytes; vocabulary packs: $($packs.Count); SHA-256: $actualHash"
 
       - name: Remove stale preview artifacts
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feature/btg-1.0-foundation'
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -100,7 +100,7 @@ jobs:
           }
 
       - name: Upload preview package
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feature/btg-1.0-foundation'
         uses: actions/upload-artifact@v4
         with:
           name: BEYOND-THE-GATE-1.0.0-preview-win-x64
