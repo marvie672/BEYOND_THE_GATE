@@ -1,6 +1,6 @@
 # BEYOND THE GATE 1.0.0 — release notes
 
-> Release candidate documentation. The stable `v1.0.0` GitHub Release will be published only after the Windows desktop acceptance checklist is completed and the candidate is merged into `main`.
+> Stable release documentation for `v1.0.0`. The release package is built from `main` by the Windows release workflow; downloadable binaries and checksum manifests are attached to the GitHub Release.
 
 ## Overview
 
@@ -78,7 +78,7 @@ The release-candidate CI pipeline runs on Windows and verifies:
 - Exactly 34 valid vocabulary packs and 600 unique entries.
 - ZIP extraction and SHA-256 consistency.
 
-Automated CI cannot verify the behavior of every audio device, Windows voice, display configuration or real update/rollback cycle. Complete `docs/WINDOWS_ACCEPTANCE_1.0.0.md` on the exact candidate build using a disposable Windows profile or VM before declaring the stable release.
+Windows desktop acceptance was completed and recorded as PASS on 2027-01-02 for the `1.0.0-preview` candidate. The checklist records 39 completed checks and no unchecked items. Automated CI also rebuilt and validated the package on the merged `main` commit; the stable release workflow performs an additional test, package, checksum and metadata validation before publishing.
 
 ## Known limitations
 
