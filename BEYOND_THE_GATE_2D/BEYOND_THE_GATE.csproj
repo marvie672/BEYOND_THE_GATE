@@ -6,14 +6,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BeyondTheGate</AssemblyName>
-    <ApplicationIcon>Assets\BTG.ico</ApplicationIcon>
     <Version>1.0.0-preview</Version>
     <FileVersion>1.0.0.0</FileVersion>
     <InformationalVersion>1.0.0-preview</InformationalVersion>
     <RootNamespace>BeyondTheGate</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Assets\BTG.ico" />
     <Content Include="Content\Vocabulary\**\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
