@@ -154,4 +154,34 @@ public sealed class ProgressStoreTests
         CollectionAssert.AreEqual(new[] { "verb-tense", "articles" }, reloaded.Data.IeltsAttempts[0].ErrorTags);
     }
 
+
+    [TestMethod]
+    public void Load_NormalizesNullCollectionsAndInvalidCountersWithoutCrashing()
+    {
+        File.WriteAllText(ProfilePath,
+            """{"Xp":-5,"Tiles":-2,"Words":[null,{"Word":null,"Meaning":null,"Example":null},{"Word":"retained","Meaning":"сохранить","CorrectReviews":-3}],"WordProgress":{"orphan":null,"retained":{"CorrectReviews":-4,"IncorrectReviews":2,"ReviewIntervalDays":-3}},"CompletedGrammar":[null,"present-simple"," "],"DiscoveredCountries":[null,"CH"],"SkillProgress":{"broken":null,"Reading":{"Attempts":-1,"CorrectAnswers":2,"QuestionsAnswered":-2,"BestScore":-3,"TotalScore":4}},"IeltsAttempts":[null,{"Skill":null,"Module":null,"DurationSeconds":-4,"ErrorTags":null}],"IeltsDrafts":{"SpeakingTranscript":null}}""");
+
+        var store = new ProgressStore(ProfilePath);
+        store.Load();
+
+        Assert.AreEqual(0, store.Data.Xp);
+        Assert.AreEqual(0, store.Data.Tiles);
+        Assert.IsTrue(store.Data.Words.Any(word => word.Word == "retained"));
+        Assert.IsFalse(store.Data.Words.Any(word => word is null));
+        Assert.IsFalse(store.Data.WordProgress.ContainsKey("orphan"));
+        Assert.AreEqual(0, store.Data.WordProgress["retained"].CorrectReviews);
+        Assert.AreEqual(1, store.Data.CompletedGrammar.Count);
+        Assert.IsTrue(store.Data.CompletedGrammar.Contains("present-simple"));
+        CollectionAssert.AreEqual(new[] { "CH" }, store.Data.DiscoveredCountries.ToArray());
+        Assert.IsFalse(store.Data.SkillProgress.ContainsKey("broken"));
+        Assert.AreEqual(0, store.Data.SkillProgress["Reading"].Attempts);
+        Assert.AreEqual(0, store.Data.SkillProgress["Reading"].QuestionsAnswered);
+        Assert.AreEqual(1, store.Data.IeltsAttempts.Count);
+        Assert.AreEqual("", store.Data.IeltsAttempts[0].Skill);
+        Assert.AreEqual(0, store.Data.IeltsAttempts[0].DurationSeconds);
+        Assert.AreEqual(0, store.Data.IeltsAttempts[0].ErrorTags.Count);
+        Assert.AreEqual("", store.Data.IeltsDrafts["SpeakingTranscript"]);
+    }
+
+
 }

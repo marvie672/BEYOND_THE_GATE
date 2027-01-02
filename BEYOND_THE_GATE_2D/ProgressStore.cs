@@ -100,14 +100,70 @@ public sealed class ProgressStore
 
     private void NormalizeData()
     {
-        Data.Words ??= [];
+        // Older or partially damaged profiles can contain explicit JSON nulls even
+        // for non-nullable model properties. Normalize collections before using them.
+        Data.Words = (Data.Words ?? []).Where(word => word is not null).ToList();
+        foreach (var word in Data.Words)
+        {
+            word.Word ??= "";
+            word.Meaning ??= "";
+            word.Example ??= "";
+            word.Category = string.IsNullOrWhiteSpace(word.Category) ? "Unsorted" : word.Category.Trim();
+            word.Level = string.IsNullOrWhiteSpace(word.Level) ? "B1" : word.Level.Trim().ToUpperInvariant();
+            word.Synonyms ??= [];
+            word.Collocations ??= [];
+            word.AcceptedAnswers ??= [];
+            word.CorrectReviews = Math.Max(0, word.CorrectReviews);
+            word.IncorrectReviews = Math.Max(0, word.IncorrectReviews);
+            word.ReviewIntervalDays = Math.Max(0, word.ReviewIntervalDays);
+        }
+
         Data.WordProgress ??= new Dictionary<string, WordProgressData>(StringComparer.OrdinalIgnoreCase);
+        foreach (var key in Data.WordProgress.Where(pair => pair.Value is null).Select(pair => pair.Key).ToArray())
+            Data.WordProgress.Remove(key);
+        foreach (var progress in Data.WordProgress.Values)
+        {
+            progress.CorrectReviews = Math.Max(0, progress.CorrectReviews);
+            progress.IncorrectReviews = Math.Max(0, progress.IncorrectReviews);
+            progress.ReviewIntervalDays = Math.Max(0, progress.ReviewIntervalDays);
+        }
+
         Data.CompletedGrammar ??= [];
+        Data.CompletedGrammar.RemoveWhere(topic => string.IsNullOrWhiteSpace(topic));
         Data.ClaimedMilestones ??= [];
         Data.DiscoveredCountries ??= [];
+        Data.DiscoveredCountries.RemoveWhere(country => string.IsNullOrWhiteSpace(country));
+
         Data.SkillProgress ??= new Dictionary<string, SkillProgressData>(StringComparer.OrdinalIgnoreCase);
-        Data.IeltsAttempts ??= [];
+        foreach (var key in Data.SkillProgress.Where(pair => pair.Value is null).Select(pair => pair.Key).ToArray())
+            Data.SkillProgress.Remove(key);
+        foreach (var progress in Data.SkillProgress.Values)
+        {
+            progress.Attempts = Math.Max(0, progress.Attempts);
+            progress.CorrectAnswers = Math.Max(0, progress.CorrectAnswers);
+            progress.QuestionsAnswered = Math.Max(0, progress.QuestionsAnswered);
+            progress.BestScore = Math.Max(0, progress.BestScore);
+            progress.TotalScore = Math.Max(0, progress.TotalScore);
+        }
+
+        Data.IeltsAttempts = (Data.IeltsAttempts ?? []).Where(attempt => attempt is not null).ToList();
+        foreach (var attempt in Data.IeltsAttempts)
+        {
+            attempt.Skill ??= "";
+            attempt.Module ??= "";
+            attempt.ErrorTags ??= [];
+            attempt.ErrorTags = attempt.ErrorTags.Where(tag => !string.IsNullOrWhiteSpace(tag)).ToList();
+            attempt.CorrectAnswers = Math.Max(0, attempt.CorrectAnswers);
+            attempt.TotalQuestions = Math.Max(0, attempt.TotalQuestions);
+            if (attempt.TotalQuestions > 0)
+                attempt.CorrectAnswers = Math.Min(attempt.CorrectAnswers, attempt.TotalQuestions);
+            attempt.DurationSeconds = Math.Max(0, attempt.DurationSeconds);
+        }
+
         Data.IeltsDrafts ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var key in Data.IeltsDrafts.Where(pair => pair.Value is null).Select(pair => pair.Key).ToArray())
+            Data.IeltsDrafts[key] = "";
+
         // Migrate review scheduling fields from legacy WordCard entries into compact keyed state.
         foreach (var word in Data.Words)
         {
@@ -126,6 +182,7 @@ public sealed class ProgressStore
                 };
             }
         }
+
         Data.Xp = Math.Max(0, Data.Xp);
         Data.Tiles = Math.Max(0, Data.Tiles);
     }
