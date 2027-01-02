@@ -1,0 +1,272 @@
+[
+  {
+    "Word": "clinical trial",
+    "Meaning": "клиническое испытание",
+    "Example": "The treatment must undergo a clinical trial before approval.",
+    "Category": "Science & Innovation",
+    "Level": "C1",
+    "Synonyms": [
+      "medical study",
+      "clinical study"
+    ],
+    "Collocations": [
+      "conduct a clinical trial",
+      "clinical trial results"
+    ],
+    "AcceptedAnswers": [
+      "клиническое испытание"
+    ]
+  },
+  {
+    "Word": "research funding",
+    "Meaning": "финансирование исследований",
+    "Example": "Research funding is essential for long-term scientific projects.",
+    "Category": "Science & Innovation",
+    "Level": "B2",
+    "Synonyms": [
+      "research grants",
+      "financial support for research"
+    ],
+    "Collocations": [
+      "secure research funding",
+      "public research funding"
+    ],
+    "AcceptedAnswers": [
+      "финансирование исследований"
+    ]
+  },
+  {
+    "Word": "data analysis",
+    "Meaning": "анализ данных",
+    "Example": "Accurate data analysis is necessary to draw reliable conclusions.",
+    "Category": "Science & Innovation",
+    "Level": "B2",
+    "Synonyms": [
+      "data examination",
+      "statistical analysis"
+    ],
+    "Collocations": [
+      "carry out data analysis",
+      "data analysis techniques"
+    ],
+    "AcceptedAnswers": [
+      "анализ данных"
+    ]
+  },
+  {
+    "Word": "emerging technology",
+    "Meaning": "новая развивающаяся технология",
+    "Example": "Emerging technology can transform the way people work and communicate.",
+    "Category": "Science & Innovation",
+    "Level": "C1",
+    "Synonyms": [
+      "developing technology",
+      "new technology"
+    ],
+    "Collocations": [
+      "emerging technologies",
+      "adopt emerging technology"
+    ],
+    "AcceptedAnswers": [
+      "новая развивающаяся технология"
+    ]
+  },
+  {
+    "Word": "technological advancement",
+    "Meaning": "технологический прогресс; достижение",
+    "Example": "Technological advancements have improved access to medical information.",
+    "Category": "Science & Innovation",
+    "Level": "C1",
+    "Synonyms": [
+      "technical progress",
+      "innovation"
+    ],
+    "Collocations": [
+      "rapid technological advancement",
+      "major technological advancement"
+    ],
+    "AcceptedAnswers": [
+      "технологический прогресс"
+    ]
+  },
+  {
+    "Word": "ethical implications",
+    "Meaning": "этические последствия",
+    "Example": "Researchers must consider the ethical implications of their work.",
+    "Category": "Science & Innovation",
+    "Level": "C1",
+    "Synonyms": [
+      "moral consequences",
+      "ethical concerns"
+    ],
+    "Collocations": [
+      "consider ethical implications",
+      "serious ethical implications"
+    ],
+    "AcceptedAnswers": [
+      "этические последствия"
+    ]
+  },
+  {
+    "Word": "genetic engineering",
+    "Meaning": "генная инженерия",
+    "Example": "Genetic engineering raises questions about safety and long-term effects.",
+    "Category": "Science & Innovation",
+    "Level": "C1",
+    "Synonyms": [
+      "genetic modification",
+      "gene technology"
+    ],
+    "Collocations": [
+      "genetic engineering techniques",
+      "regulate genetic engineering"
+    ],
+    "AcceptedAnswers": [
+      "генная инженерия"
+    ]
+  },
+  {
+    "Word": "space exploration",
+    "Meaning": "исследование космоса",
+    "Example": "Space exploration can lead to advances in materials and communication.",
+    "Category": "Science & Innovation",
+    "Level": "B2",
+    "Synonyms": [
+      "space research",
+      "exploration of space"
+    ],
+    "Collocations": [
+      "fund space exploration",
+      "future of space exploration"
+    ],
+    "AcceptedAnswers": [
+      "исследование космоса"
+    ]
+  },
+  {
+    "Word": "laboratory",
+    "Meaning": "лаборатория",
+    "Example": "The samples were analysed in a specialist laboratory.",
+    "Category": "Science & Innovation",
+    "Level": "B2",
+    "Synonyms": [
+      "research facility",
+      "testing facility"
+    ],
+    "Collocations": [
+      "laboratory equipment",
+      "conduct laboratory tests"
+    ],
+    "AcceptedAnswers": [
+      "лаборатория"
+    ]
+  },
+  {
+    "Word": "peer-reviewed",
+    "Meaning": "прошедший экспертную оценку",
+    "Example": "The findings were published in a peer-reviewed academic journal.",
+    "Category": "Science & Innovation",
+    "Level": "C1",
+    "Synonyms": [
+      "expert-assessed",
+      "reviewed by specialists"
+    ],
+    "Collocations": [
+      "peer-reviewed research",
+      "peer-reviewed journal"
+    ],
+    "AcceptedAnswers": [
+      "прошедший экспертную оценку"
+    ]
+  },
+  {
+    "Word": "scientific method",
+    "Meaning": "научный метод",
+    "Example": "The scientific method requires observations, testing and careful analysis.",
+    "Category": "Science & Innovation",
+    "Level": "B2",
+    "Synonyms": [
+      "research method",
+      "systematic investigation"
+    ],
+    "Collocations": [
+      "apply the scientific method",
+      "scientific method approach"
+    ],
+    "AcceptedAnswers": [
+      "научный метод"
+    ]
+  },
+  {
+    "Word": "energy storage",
+    "Meaning": "накопление энергии; хранение энергии",
+    "Example": "Better energy storage can make renewable electricity more reliable.",
+    "Category": "Science & Innovation",
+    "Level": "C1",
+    "Synonyms": [
+      "power storage",
+      "energy retention"
+    ],
+    "Collocations": [
+      "energy storage system",
+      "large-scale energy storage"
+    ],
+    "AcceptedAnswers": [
+      "накопление энергии"
+    ]
+  },
+  {
+    "Word": "research institution",
+    "Meaning": "научно-исследовательское учреждение",
+    "Example": "The research institution collaborates with universities abroad.",
+    "Category": "Science & Innovation",
+    "Level": "B2",
+    "Synonyms": [
+      "research centre",
+      "academic institute"
+    ],
+    "Collocations": [
+      "leading research institution",
+      "research institution funding"
+    ],
+    "AcceptedAnswers": [
+      "научно-исследовательское учреждение"
+    ]
+  },
+  {
+    "Word": "prototype",
+    "Meaning": "опытный образец; прототип",
+    "Example": "Engineers tested a prototype before starting mass production.",
+    "Category": "Science & Innovation",
+    "Level": "B2",
+    "Synonyms": [
+      "early model",
+      "trial version"
+    ],
+    "Collocations": [
+      "develop a prototype",
+      "prototype testing"
+    ],
+    "AcceptedAnswers": [
+      "опытный образец"
+    ]
+  },
+  {
+    "Word": "long-term impact",
+    "Meaning": "долгосрочное влияние",
+    "Example": "The long-term impact of the technology is not yet fully understood.",
+    "Category": "Science & Innovation",
+    "Level": "B2",
+    "Synonyms": [
+      "lasting effect",
+      "future consequence"
+    ],
+    "Collocations": [
+      "assess the long-term impact",
+      "long-term impact on society"
+    ],
+    "AcceptedAnswers": [
+      "долгосрочное влияние"
+    ]
+  }
+]
