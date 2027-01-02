@@ -69,7 +69,7 @@ jobs:
 
           $vocabularyDir = Join-Path $verifyDir "Content/Vocabulary"
           $packs = @(Get-ChildItem $vocabularyDir -Filter "*.json" -File -ErrorAction Stop)
-          if ($packs.Count -lt 9) { throw "Preview ZIP contains only $($packs.Count) vocabulary packs; expected at least 9." }
+          if ($packs.Count -lt 19) { throw "Preview ZIP contains only $($packs.Count) vocabulary packs; expected at least 19." }
 
           $app = Get-Item (Join-Path $verifyDir "BeyondTheGate.exe")
           if ($app.Length -lt 1MB) { throw "Preview application executable is unexpectedly small." }
