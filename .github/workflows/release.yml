@@ -171,16 +171,6 @@ jobs:
             throw "Published application executable is unexpectedly small."
           }
           Write-Host "Release package validated. App size: $($app.Length) bytes; SHA-256: $actualHash"
- -or $updaterHash -ne $updaterManifestHash.ToLowerInvariant()) {
-            throw "Updater executable checksum does not match its SHA-256 manifest."
-          }
-
-          $app = Get-Item "artifacts/publish/BeyondTheGate.exe"
-          if ($app.Length -lt 1MB) {
-            throw "Published application executable is unexpectedly small."
-          }
-          Write-Host "Release package validated. App size: $($app.Length) bytes; SHA-256: $actualHash"
-
       - name: Create latest release metadata
         shell: pwsh
         env:
@@ -238,3 +228,4 @@ jobs:
             artifacts/BeyondTheGate.Updater.exe
             artifacts/BeyondTheGate.Updater.exe.sha256
             artifacts/latest.json
+
