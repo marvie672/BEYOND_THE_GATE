@@ -1,0 +1,272 @@
+[
+  {
+    "Word": "law enforcement",
+    "Meaning": "правоохранительная деятельность; органы правопорядка",
+    "Example": "Effective law enforcement can help reduce certain types of crime.",
+    "Category": "Law & Crime",
+    "Level": "B2",
+    "Synonyms": [
+      "policing",
+      "crime prevention"
+    ],
+    "Collocations": [
+      "law enforcement agencies",
+      "strengthen law enforcement"
+    ],
+    "AcceptedAnswers": [
+      "правоохранительная деятельность"
+    ]
+  },
+  {
+    "Word": "criminal offence",
+    "Meaning": "уголовное правонарушение",
+    "Example": "The law defines the penalties for each criminal offence.",
+    "Category": "Law & Crime",
+    "Level": "B2",
+    "Synonyms": [
+      "crime",
+      "illegal act"
+    ],
+    "Collocations": [
+      "commit a criminal offence",
+      "serious criminal offence"
+    ],
+    "AcceptedAnswers": [
+      "уголовное правонарушение"
+    ]
+  },
+  {
+    "Word": "deter",
+    "Meaning": "удерживать от; предотвращать",
+    "Example": "Visible security measures may deter people from committing theft.",
+    "Category": "Law & Crime",
+    "Level": "C1",
+    "Synonyms": [
+      "discourage",
+      "prevent"
+    ],
+    "Collocations": [
+      "deter crime",
+      "deter potential offenders"
+    ],
+    "AcceptedAnswers": [
+      "удерживать от"
+    ]
+  },
+  {
+    "Word": "rehabilitate",
+    "Meaning": "реабилитировать; помогать исправиться",
+    "Example": "Education and training can help rehabilitate people after prison.",
+    "Category": "Law & Crime",
+    "Level": "C1",
+    "Synonyms": [
+      "reform",
+      "reintegrate"
+    ],
+    "Collocations": [
+      "rehabilitate offenders",
+      "rehabilitation programme"
+    ],
+    "AcceptedAnswers": [
+      "реабилитировать"
+    ]
+  },
+  {
+    "Word": "recidivism",
+    "Meaning": "повторное совершение преступлений",
+    "Example": "Access to employment may reduce recidivism among former prisoners.",
+    "Category": "Law & Crime",
+    "Level": "C1",
+    "Synonyms": [
+      "repeat offending",
+      "reoffending"
+    ],
+    "Collocations": [
+      "reduce recidivism",
+      "recidivism rate"
+    ],
+    "AcceptedAnswers": [
+      "повторное совершение преступлений"
+    ]
+  },
+  {
+    "Word": "juvenile delinquency",
+    "Meaning": "подростковая преступность",
+    "Example": "Mentoring schemes can help prevent juvenile delinquency.",
+    "Category": "Law & Crime",
+    "Level": "C1",
+    "Synonyms": [
+      "youth crime",
+      "delinquent behaviour"
+    ],
+    "Collocations": [
+      "prevent juvenile delinquency",
+      "juvenile delinquency rates"
+    ],
+    "AcceptedAnswers": [
+      "подростковая преступность"
+    ]
+  },
+  {
+    "Word": "victim support",
+    "Meaning": "поддержка потерпевших",
+    "Example": "Victim support services provide practical and emotional assistance.",
+    "Category": "Law & Crime",
+    "Level": "B2",
+    "Synonyms": [
+      "assistance for victims",
+      "victim services"
+    ],
+    "Collocations": [
+      "victim support services",
+      "access victim support"
+    ],
+    "AcceptedAnswers": [
+      "поддержка потерпевших"
+    ]
+  },
+  {
+    "Word": "surveillance",
+    "Meaning": "наблюдение; слежение",
+    "Example": "The use of public surveillance cameras raises questions about privacy.",
+    "Category": "Law & Crime",
+    "Level": "C1",
+    "Synonyms": [
+      "monitoring",
+      "observation"
+    ],
+    "Collocations": [
+      "video surveillance",
+      "surveillance system"
+    ],
+    "AcceptedAnswers": [
+      "наблюдение"
+    ]
+  },
+  {
+    "Word": "privacy rights",
+    "Meaning": "право на неприкосновенность частной жизни",
+    "Example": "Digital regulations should protect users' privacy rights.",
+    "Category": "Law & Crime",
+    "Level": "C1",
+    "Synonyms": [
+      "right to privacy",
+      "personal privacy"
+    ],
+    "Collocations": [
+      "protect privacy rights",
+      "violate privacy rights"
+    ],
+    "AcceptedAnswers": [
+      "право на неприкосновенность частной жизни"
+    ]
+  },
+  {
+    "Word": "legal framework",
+    "Meaning": "правовая база",
+    "Example": "A clear legal framework is needed to regulate emerging technologies.",
+    "Category": "Law & Crime",
+    "Level": "C1",
+    "Synonyms": [
+      "legal system",
+      "body of law"
+    ],
+    "Collocations": [
+      "establish a legal framework",
+      "within the legal framework"
+    ],
+    "AcceptedAnswers": [
+      "правовая база"
+    ]
+  },
+  {
+    "Word": "impose a fine",
+    "Meaning": "налагать штраф",
+    "Example": "Authorities may impose a fine for dangerous driving.",
+    "Category": "Law & Crime",
+    "Level": "B2",
+    "Synonyms": [
+      "issue a penalty",
+      "levy a fine"
+    ],
+    "Collocations": [
+      "impose a heavy fine",
+      "impose a fine for"
+    ],
+    "AcceptedAnswers": [
+      "налагать штраф"
+    ]
+  },
+  {
+    "Word": "community service",
+    "Meaning": "общественные работы",
+    "Example": "Community service can be an alternative to a short prison sentence.",
+    "Category": "Law & Crime",
+    "Level": "B2",
+    "Synonyms": [
+      "unpaid public work",
+      "community work"
+    ],
+    "Collocations": [
+      "complete community service",
+      "community service order"
+    ],
+    "AcceptedAnswers": [
+      "общественные работы"
+    ]
+  },
+  {
+    "Word": "prison sentence",
+    "Meaning": "тюремный срок",
+    "Example": "The court handed down a prison sentence for the serious offence.",
+    "Category": "Law & Crime",
+    "Level": "B2",
+    "Synonyms": [
+      "custodial sentence",
+      "term of imprisonment"
+    ],
+    "Collocations": [
+      "serve a prison sentence",
+      "lengthy prison sentence"
+    ],
+    "AcceptedAnswers": [
+      "тюремный срок"
+    ]
+  },
+  {
+    "Word": "cybercrime",
+    "Meaning": "киберпреступность",
+    "Example": "Cybercrime has become more complex as more services move online.",
+    "Category": "Law & Crime",
+    "Level": "B2",
+    "Synonyms": [
+      "online crime",
+      "digital crime"
+    ],
+    "Collocations": [
+      "combat cybercrime",
+      "cybercrime investigation"
+    ],
+    "AcceptedAnswers": [
+      "киберпреступность"
+    ]
+  },
+  {
+    "Word": "fraud",
+    "Meaning": "мошенничество",
+    "Example": "Banks use monitoring systems to identify possible cases of fraud.",
+    "Category": "Law & Crime",
+    "Level": "B2",
+    "Synonyms": [
+      "deception",
+      "scam"
+    ],
+    "Collocations": [
+      "commit fraud",
+      "financial fraud"
+    ],
+    "AcceptedAnswers": [
+      "мошенничество"
+    ]
+  }
+]
