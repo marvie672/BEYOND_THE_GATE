@@ -28,7 +28,7 @@ Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log p
 
 ## 2. Vocabulary and Grammar Path
 
-- [ ] Open each of the nine bundled vocabulary packs. Check search, category filters, examples, synonyms and collocations.
+- [ ] Open all nineteen bundled vocabulary packs. Check search, category filters, examples, synonyms and collocations.
 - [ ] Add a personal word, close and reopen the app, and confirm the word and its progress remain available.
 - [ ] Complete a vocabulary answer and confirm XP/progress changes once; repeat the same item and ensure the app follows its intended repeat-reward rule.
 - [ ] Open all twelve Grammar Path topics. Confirm each topic presents three questions with feedback and a final result.
@@ -70,7 +70,7 @@ Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log p
 
 ## 7. Release package and sign-off
 
-- [ ] Confirm the ZIP contains both root executables and all nine vocabulary JSON packs.
+- [ ] Confirm the ZIP contains both root executables and all nineteen vocabulary JSON packs.
 - [ ] Recalculate SHA-256 and compare it with the published .sha256 manifest.
 - [ ] Confirm release metadata points to the matching tag and assets.
 - [ ] Confirm all GitHub Actions build, test, publish and package-validation steps are green.
