@@ -44,6 +44,7 @@ Application data is stored under:
 - `MapData\` — cached geographic data.
 - `update.log` — updater diagnostics.
 
+The updater bootstrap executable is downloaded with a separate SHA-256 manifest and verified before it is launched. The update ZIP is independently verified before extraction.
 The updater does not package or intentionally replace the user's Local AppData data. It creates a separate file-level backup of the installation folder before copying an update.
 
 ## Build and test on Windows
@@ -58,7 +59,7 @@ dotnet build .\BEYOND_THE_GATE_2D_Updater\BEYOND_THE_GATE.Updater.csproj -c Rele
 dotnet test .\BEYOND_THE_GATE_2D.Tests\BEYOND_THE_GATE_2D.Tests.csproj -c Release
 ```
 
-The automated test project covers progress-file migration/recovery, backup retention, vocabulary pack loading and content completeness, AI endpoint validation and updater startup-health marker behavior.
+The automated test project covers progress-file migration/recovery, backup retention, vocabulary pack loading and content completeness, AI endpoint and request policies, release-version comparison, updater bootstrap checksums, archive validation and startup-health signalling.
 
 ## CI, preview packages and releases
 
