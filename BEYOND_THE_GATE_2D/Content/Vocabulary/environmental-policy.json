@@ -1,0 +1,362 @@
+[
+  {
+    "Word": "carbon-neutral",
+    "Meaning": "углеродно-нейтральный",
+    "Example": "Several cities aim to become carbon-neutral by the middle of the century.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "net-zero",
+      "climate-neutral"
+    ],
+    "Collocations": [
+      "carbon-neutral economy",
+      "become carbon-neutral"
+    ],
+    "AcceptedAnswers": [
+      "углеродно-нейтральный"
+    ]
+  },
+  {
+    "Word": "climate adaptation",
+    "Meaning": "адаптация к изменению климата",
+    "Example": "Climate adaptation includes preparing coastal areas for rising sea levels.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "climate adjustment",
+      "resilience planning"
+    ],
+    "Collocations": [
+      "climate adaptation plan",
+      "fund climate adaptation"
+    ],
+    "AcceptedAnswers": [
+      "адаптация к изменению климата"
+    ]
+  },
+  {
+    "Word": "climate mitigation",
+    "Meaning": "смягчение последствий изменения климата",
+    "Example": "Climate mitigation focuses on reducing the causes of global warming.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "emissions reduction",
+      "climate action"
+    ],
+    "Collocations": [
+      "climate mitigation policy",
+      "mitigation measures"
+    ],
+    "AcceptedAnswers": [
+      "смягчение последствий изменения климата"
+    ]
+  },
+  {
+    "Word": "ecological footprint",
+    "Meaning": "экологический след",
+    "Example": "Using public transport can reduce an individual's ecological footprint.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "environmental impact",
+      "resource footprint"
+    ],
+    "Collocations": [
+      "reduce an ecological footprint",
+      "measure ecological footprint"
+    ],
+    "AcceptedAnswers": [
+      "экологический след"
+    ]
+  },
+  {
+    "Word": "environmental degradation",
+    "Meaning": "деградация окружающей среды",
+    "Example": "Deforestation and pollution contribute to environmental degradation.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "environmental damage",
+      "ecosystem decline"
+    ],
+    "Collocations": [
+      "prevent environmental degradation",
+      "severe degradation"
+    ],
+    "AcceptedAnswers": [
+      "деградация окружающей среды"
+    ]
+  },
+  {
+    "Word": "habitat loss",
+    "Meaning": "утрата естественной среды обитания",
+    "Example": "Habitat loss is a major threat to many wild species.",
+    "Category": "Environment & Climate Policy",
+    "Level": "B2",
+    "Synonyms": [
+      "destruction of habitats",
+      "ecosystem loss"
+    ],
+    "Collocations": [
+      "prevent habitat loss",
+      "habitat loss threatens"
+    ],
+    "AcceptedAnswers": [
+      "утрата естественной среды обитания"
+    ]
+  },
+  {
+    "Word": "marine conservation",
+    "Meaning": "охрана морской среды",
+    "Example": "Marine conservation programmes protect vulnerable ocean ecosystems.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "ocean protection",
+      "marine preservation"
+    ],
+    "Collocations": [
+      "marine conservation area",
+      "fund marine conservation"
+    ],
+    "AcceptedAnswers": [
+      "охрана морской среды"
+    ]
+  },
+  {
+    "Word": "ecosystem services",
+    "Meaning": "экосистемные услуги",
+    "Example": "Forests provide ecosystem services such as water regulation and carbon storage.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "natural benefits",
+      "environmental functions"
+    ],
+    "Collocations": [
+      "protect ecosystem services",
+      "value ecosystem services"
+    ],
+    "AcceptedAnswers": [
+      "экосистемные услуги"
+    ]
+  },
+  {
+    "Word": "soil erosion",
+    "Meaning": "эрозия почвы",
+    "Example": "Removing vegetation can accelerate soil erosion on steep slopes.",
+    "Category": "Environment & Climate Policy",
+    "Level": "B2",
+    "Synonyms": [
+      "land erosion",
+      "topsoil loss"
+    ],
+    "Collocations": [
+      "prevent soil erosion",
+      "severe soil erosion"
+    ],
+    "AcceptedAnswers": [
+      "эрозия почвы"
+    ]
+  },
+  {
+    "Word": "water scarcity",
+    "Meaning": "дефицит воды; нехватка воды",
+    "Example": "Water scarcity is becoming a serious challenge in dry regions.",
+    "Category": "Environment & Climate Policy",
+    "Level": "B2",
+    "Synonyms": [
+      "water shortage",
+      "limited water supply"
+    ],
+    "Collocations": [
+      "address water scarcity",
+      "severe water scarcity"
+    ],
+    "AcceptedAnswers": [
+      "дефицит воды"
+    ]
+  },
+  {
+    "Word": "air quality",
+    "Meaning": "качество воздуха",
+    "Example": "Urban trees can contribute to better air quality.",
+    "Category": "Environment & Climate Policy",
+    "Level": "B2",
+    "Synonyms": [
+      "cleanliness of the air",
+      "air condition"
+    ],
+    "Collocations": [
+      "improve air quality",
+      "poor air quality"
+    ],
+    "AcceptedAnswers": [
+      "качество воздуха"
+    ]
+  },
+  {
+    "Word": "net zero",
+    "Meaning": "нулевой баланс выбросов",
+    "Example": "The government has announced a target of net zero emissions.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "carbon neutrality",
+      "zero emissions balance"
+    ],
+    "Collocations": [
+      "net-zero target",
+      "reach net zero"
+    ],
+    "AcceptedAnswers": [
+      "нулевой баланс выбросов"
+    ]
+  },
+  {
+    "Word": "circular economy",
+    "Meaning": "экономика замкнутого цикла",
+    "Example": "A circular economy encourages repairing, reusing and recycling products.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "closed-loop economy",
+      "resource-efficient economy"
+    ],
+    "Collocations": [
+      "move towards a circular economy",
+      "circular economy model"
+    ],
+    "AcceptedAnswers": [
+      "экономика замкнутого цикла"
+    ]
+  },
+  {
+    "Word": "single-use plastic",
+    "Meaning": "одноразовый пластик",
+    "Example": "Many retailers are reducing their use of single-use plastic.",
+    "Category": "Environment & Climate Policy",
+    "Level": "B2",
+    "Synonyms": [
+      "disposable plastic",
+      "throwaway plastic"
+    ],
+    "Collocations": [
+      "ban single-use plastic",
+      "single-use plastic packaging"
+    ],
+    "AcceptedAnswers": [
+      "одноразовый пластик"
+    ]
+  },
+  {
+    "Word": "waste disposal",
+    "Meaning": "утилизация отходов",
+    "Example": "Safe waste disposal is essential for protecting public health.",
+    "Category": "Environment & Climate Policy",
+    "Level": "B2",
+    "Synonyms": [
+      "waste treatment",
+      "rubbish management"
+    ],
+    "Collocations": [
+      "waste disposal site",
+      "proper waste disposal"
+    ],
+    "AcceptedAnswers": [
+      "утилизация отходов"
+    ]
+  },
+  {
+    "Word": "water treatment",
+    "Meaning": "очистка воды",
+    "Example": "Modern water treatment systems remove harmful substances before distribution.",
+    "Category": "Environment & Climate Policy",
+    "Level": "B2",
+    "Synonyms": [
+      "water purification",
+      "water processing"
+    ],
+    "Collocations": [
+      "water treatment plant",
+      "improve water treatment"
+    ],
+    "AcceptedAnswers": [
+      "очистка воды"
+    ]
+  },
+  {
+    "Word": "fossil-fuel dependency",
+    "Meaning": "зависимость от ископаемого топлива",
+    "Example": "Fossil-fuel dependency makes economies vulnerable to energy price changes.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "reliance on fossil fuels",
+      "fuel dependence"
+    ],
+    "Collocations": [
+      "reduce fossil-fuel dependency",
+      "high dependency"
+    ],
+    "AcceptedAnswers": [
+      "зависимость от ископаемого топлива"
+    ]
+  },
+  {
+    "Word": "environmental regulation",
+    "Meaning": "экологическое регулирование",
+    "Example": "Environmental regulation can limit industrial pollution.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "environmental law",
+      "pollution control"
+    ],
+    "Collocations": [
+      "introduce environmental regulation",
+      "comply with regulations"
+    ],
+    "AcceptedAnswers": [
+      "экологическое регулирование"
+    ]
+  },
+  {
+    "Word": "renewable energy capacity",
+    "Meaning": "мощность возобновляемой энергетики",
+    "Example": "The country plans to double its renewable energy capacity.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "clean-energy capacity",
+      "renewable generation capacity"
+    ],
+    "Collocations": [
+      "increase capacity",
+      "installed renewable energy capacity"
+    ],
+    "AcceptedAnswers": [
+      "мощность возобновляемой энергетики"
+    ]
+  },
+  {
+    "Word": "climate readiness",
+    "Meaning": "готовность к последствиям изменения климата",
+    "Example": "Local climate readiness depends on planning, resources and public information.",
+    "Category": "Environment & Climate Policy",
+    "Level": "C1",
+    "Synonyms": [
+      "climate preparedness",
+      "adaptive readiness"
+    ],
+    "Collocations": [
+      "improve climate readiness",
+      "community climate readiness"
+    ],
+    "AcceptedAnswers": [
+      "готовность к последствиям изменения климата"
+    ]
+  }
+]
