@@ -22,16 +22,16 @@ Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log p
 - [ ] Extract the Windows x64 ZIP into a clean test folder. Confirm BeyondTheGate.exe and BeyondTheGate.Updater.exe are present at the package root.
 - [ ] Launch the application. Confirm the main window renders and navigation is responsive.
 - [ ] Confirm startup-health signalling does not delay or prevent a normal launch when the updater marker environment variable is absent.
-- [ ] With internet access, confirm the atlas downloads geographic data and renders countries. Restart and confirm the cached map loads.
+- [ ] With internet access, confirm the atlas downloads geographic data and renders countries. Restart and confirm the cached map loads with crisp 1:50m country boundaries.
 - [ ] With network access disabled after the initial map download, confirm cached map and local learning modules remain usable. A first launch without network may show an atlas data warning; it must not crash the app.
 - [ ] Confirm app data is under %LOCALAPPDATA%\BeyondTheGate\ and is separate from the installation folder.
 
 ## 2. Vocabulary and Grammar Path
 
-- [ ] Open all nineteen bundled vocabulary packs. Check search, category filters, examples, synonyms and collocations.
+- [ ] Open all 34 bundled vocabulary packs. Check search, category filters, examples, synonyms and collocations.
 - [ ] Add a personal word, close and reopen the app, and confirm the word and its progress remain available.
 - [ ] Complete a vocabulary answer and confirm XP/progress changes once; repeat the same item and ensure the app follows its intended repeat-reward rule.
-- [ ] Open all twelve Grammar Path topics. Confirm each topic presents three questions with feedback and a final result.
+- [ ] Open all twelve Grammar Path topics. Confirm each begins with a rule explanation, form, usage notes, translated examples and common mistakes before the three-question check. Use Review rule during a quiz and confirm progress is retained correctly.
 - [ ] Complete a topic for the first time, restart the app and confirm completion is retained. Retake it and confirm progress is not awarded twice.
 
 ## 3. IELTS practice
@@ -70,7 +70,7 @@ Use PASS, FAIL or BLOCKED for each item, and add exact observations or the log p
 
 ## 7. Release package and sign-off
 
-- [ ] Confirm the ZIP contains both root executables and all nineteen vocabulary JSON packs.
+- [ ] Confirm the ZIP contains both root executables and all 34 vocabulary JSON packs.
 - [ ] Recalculate SHA-256 and compare it with the published .sha256 manifest.
 - [ ] Confirm release metadata points to the matching tag and assets.
 - [ ] Confirm all GitHub Actions build, test, publish and package-validation steps are green.
