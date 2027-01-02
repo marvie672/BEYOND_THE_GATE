@@ -69,7 +69,10 @@ public sealed class AiTutorView : UserControl
     private readonly PasswordBox _key = new();
     private readonly TextBox _question = new();
     private readonly TextBlock _status = new();
-    private readonly TextBlock _answer = new();
+    private readonly StackPanel _answerContent = new() { Margin = new Thickness(2) };
+    private readonly ScrollViewer _answerScroll = new();
+    private readonly Button _expandAnswerButton = new();
+    private string _lastAnswer = "";
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(45) };
 
     public AiTutorView()
@@ -118,9 +121,58 @@ public sealed class AiTutorView : UserControl
             ? "API key is required. Configure your provider above."
             : "Could not load saved AI settings: " + _settings.LoadError;
         _status.Foreground = Brush("#AAB8CA"); _status.Margin = new Thickness(0, 13, 0, 8); body.Children.Add(_status);
-        _answer.TextWrapping = TextWrapping.Wrap; _answer.FontSize = 14; _answer.LineHeight = 22; _answer.Foreground = Brush("#F1EEE7");
-        var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, MaxHeight = 190, Content = _answer };
-        body.Children.Add(scroll); promptPanel.Child = body; root.Children.Add(promptPanel);
+        var answerPanel = new Border
+        {
+            Background = Brush("#101D2D"),
+            BorderBrush = Brush("#354B65"),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(12),
+            Padding = new Thickness(14),
+            Margin = new Thickness(0, 8, 0, 0)
+        };
+        var answerLayout = new DockPanel();
+        var answerHeader = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
+        var answerHeading = new TextBlock
+        {
+            Text = "AI RESPONSE",
+            Foreground = Brush("#91A8FF"),
+            FontWeight = FontWeights.Bold,
+            FontSize = 10,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        DockPanel.SetDock(answerHeading, Dock.Left);
+        answerHeader.Children.Add(answerHeading);
+        _expandAnswerButton.Content = "Open full answer  ↗";
+        _expandAnswerButton.Background = Brush("#243B59");
+        _expandAnswerButton.Foreground = Brushes.White;
+        _expandAnswerButton.Padding = new Thickness(12, 7, 12, 7);
+        _expandAnswerButton.Margin = new Thickness(0);
+        _expandAnswerButton.IsEnabled = false;
+        _expandAnswerButton.Click += (_, _) => OpenExpandedAnswer();
+        DockPanel.SetDock(_expandAnswerButton, Dock.Right);
+        answerHeader.Children.Add(_expandAnswerButton);
+        DockPanel.SetDock(answerHeader, Dock.Top);
+        answerLayout.Children.Add(answerHeader);
+
+        _answerContent.Children.Add(new TextBlock
+        {
+            Text = "Your tutor's explanation will appear here.",
+            Foreground = Brush("#AAB8CA"),
+            FontSize = 14,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 4, 0, 4)
+        });
+        _answerScroll.Content = _answerContent;
+        _answerScroll.Height = 470;
+        _answerScroll.MinHeight = 360;
+        _answerScroll.MaxHeight = 560;
+        _answerScroll.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+        _answerScroll.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
+        answerLayout.Children.Add(_answerScroll);
+        answerPanel.Child = answerLayout;
+        body.Children.Add(answerPanel);
+
+        promptPanel.Child = body; root.Children.Add(promptPanel);
         Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = root };
     }
 
@@ -318,11 +370,217 @@ public sealed class AiTutorView : UserControl
             var result = content.GetString();
             if (string.IsNullOrWhiteSpace(result))
                 throw new InvalidOperationException("The model returned an empty response.");
-            _answer.Text = result;
+            RenderAnswer(result);
             _status.Text = connectionTest ? "Connection successful." : "Response received.";
         }
         catch (Exception ex) { _status.Text = "AI request failed: " + ex.Message; }
         finally { _isSending = false; }
+    }
+
+    private void RenderAnswer(string markdown)
+    {
+        _lastAnswer = markdown;
+        _expandAnswerButton.IsEnabled = true;
+        _answerContent.Children.Clear();
+        foreach (var element in BuildMarkdownContent(markdown).Children.Cast<UIElement>().ToArray())
+            _answerContent.Children.Add(element);
+        _answerScroll.ScrollToTop();
+    }
+
+    private void OpenExpandedAnswer()
+    {
+        if (string.IsNullOrWhiteSpace(_lastAnswer)) return;
+        var owner = Window.GetWindow(this);
+        var window = new Window
+        {
+            Title = "BEYOND THE GATE · AI response",
+            Width = 1120,
+            Height = 860,
+            MinWidth = 760,
+            MinHeight = 560,
+            Background = Brush("#0F1B2B"),
+            Foreground = Brush("#F1EEE7"),
+            WindowStartupLocation = owner is null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner
+        };
+        if (owner is not null) window.Owner = owner;
+        var scroll = new ScrollViewer
+        {
+            Padding = new Thickness(30, 24, 30, 30),
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Content = BuildMarkdownContent(_lastAnswer)
+        };
+        window.Content = scroll;
+        window.Show();
+    }
+
+    private static StackPanel BuildMarkdownContent(string markdown)
+    {
+        var result = new StackPanel();
+        var paragraph = new StringBuilder();
+        var codeLines = new List<string>();
+        var inCode = false;
+
+        void AddParagraph()
+        {
+            if (paragraph.Length == 0) return;
+            var text = paragraph.ToString();
+            paragraph.Clear();
+            var block = new TextBlock
+            {
+                FontFamily = new FontFamily("Segoe UI"),
+                FontSize = 14,
+                LineHeight = 22,
+                Foreground = Brush("#E2EAF5"),
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 2, 0, 10)
+            };
+            AddInlineMarkdown(block, text);
+            result.Children.Add(block);
+        }
+
+        void AddCodeBlock()
+        {
+            var border = new Border
+            {
+                Background = Brush("#091421"),
+                BorderBrush = Brush("#2D435D"),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(8),
+                Padding = new Thickness(13),
+                Margin = new Thickness(0, 4, 0, 12),
+                Child = new TextBlock
+                {
+                    Text = string.Join(Environment.NewLine, codeLines),
+                    FontFamily = new FontFamily("Consolas"),
+                    FontSize = 12,
+                    Foreground = Brush("#C8D8EC"),
+                    TextWrapping = TextWrapping.Wrap
+                }
+            };
+            result.Children.Add(border);
+            codeLines.Clear();
+        }
+
+        foreach (var rawLine in markdown.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
+        {
+            var line = rawLine.TrimEnd();
+            if (line.TrimStart().StartsWith("```", StringComparison.Ordinal))
+            {
+                AddParagraph();
+                if (inCode) AddCodeBlock();
+                inCode = !inCode;
+                continue;
+            }
+            if (inCode)
+            {
+                codeLines.Add(line);
+                continue;
+            }
+
+            var trimmed = line.Trim();
+            if (trimmed.Length == 0)
+            {
+                AddParagraph();
+                continue;
+            }
+
+            AddParagraph();
+            if (trimmed is "---" or "***" or "___")
+            {
+                result.Children.Add(new Border
+                {
+                    Height = 1,
+                    Background = Brush("#344B65"),
+                    Margin = new Thickness(0, 5, 0, 13)
+                });
+                continue;
+            }
+
+            var heading = System.Text.RegularExpressions.Regex.Match(trimmed, @"^(#{1,3})\s+(.+)$");
+            if (heading.Success)
+            {
+                var level = heading.Groups[1].Value.Length;
+                var title = new TextBlock
+                {
+                    FontFamily = new FontFamily("Georgia"),
+                    FontSize = level == 1 ? 25 : level == 2 ? 21 : 17,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = Brush("#F4F0E8"),
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(0, 9, 0, 7)
+                };
+                AddInlineMarkdown(title, heading.Groups[2].Value);
+                result.Children.Add(title);
+                continue;
+            }
+
+            var bullet = System.Text.RegularExpressions.Regex.Match(trimmed, @"^[-*+]\s+(.+)$");
+            var numbered = System.Text.RegularExpressions.Regex.Match(trimmed, @"^(\d+[.)])\s+(.+)$");
+            var quote = trimmed.StartsWith("> ", StringComparison.Ordinal);
+            var content = bullet.Success ? "•  " + bullet.Groups[1].Value
+                : numbered.Success ? numbered.Groups[1].Value + "  " + numbered.Groups[2].Value
+                : quote ? trimmed[2..] : trimmed;
+
+            var textBlock = new TextBlock
+            {
+                FontFamily = new FontFamily("Segoe UI"),
+                FontSize = 14,
+                LineHeight = 22,
+                Foreground = quote ? Brush("#B8CAE0") : Brush("#E2EAF5"),
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(bullet.Success || numbered.Success ? 13 : quote ? 16 : 0, 1, 0, 7)
+            };
+            AddInlineMarkdown(textBlock, content);
+            if (quote)
+            {
+                result.Children.Add(new Border
+                {
+                    BorderBrush = Brush("#6485B7"),
+                    BorderThickness = new Thickness(3, 0, 0, 0),
+                    Padding = new Thickness(12, 2, 0, 2),
+                    Margin = new Thickness(0, 2, 0, 8),
+                    Child = textBlock
+                });
+            }
+            else result.Children.Add(textBlock);
+        }
+
+        AddParagraph();
+        if (inCode && codeLines.Count > 0) AddCodeBlock();
+        return result;
+    }
+
+    private static void AddInlineMarkdown(TextBlock block, string text)
+    {
+        var pattern = @"(\*\*.+?\*\*|__.+?__|`[^`]+`|\*[^*]+\*)";
+        var index = 0;
+        foreach (System.Text.RegularExpressions.Match match in System.Text.RegularExpressions.Regex.Matches(text, pattern))
+        {
+            if (match.Index > index)
+                block.Inlines.Add(new Run(text[index..match.Index]));
+            var token = match.Value;
+            if (token.StartsWith("**", StringComparison.Ordinal) || token.StartsWith("__", StringComparison.Ordinal))
+            {
+                var value = token[2..^2];
+                block.Inlines.Add(new Bold(new Run(value) { Foreground = Brush("#FFFFFF") }));
+            }
+            else if (token.StartsWith("`", StringComparison.Ordinal))
+            {
+                block.Inlines.Add(new Run(token[1..^1])
+                {
+                    FontFamily = new FontFamily("Consolas"),
+                    Foreground = Brush("#BBD6F4")
+                });
+            }
+            else
+            {
+                block.Inlines.Add(new Italic(new Run(token[1..^1]) { Foreground = Brush("#E3D8BF") }));
+            }
+            index = match.Index + match.Length;
+        }
+        if (index < text.Length)
+            block.Inlines.Add(new Run(text[index..]));
     }
 
     private static string TrimError(string json) => json.Length > 500 ? json[..500] : json;
