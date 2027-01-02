@@ -20,8 +20,11 @@ public sealed class UpdateArchiveValidatorTests
             archive.CreateEntry("BeyondTheGate.Updater.exe");
             archive.CreateEntry("Content/Vocabulary/academic-core.json");
             archive.CreateEntry("Content/");
-            UpdateArchiveValidator.Validate(archive);
         }
+
+        stream.Position = 0;
+        using var readableArchive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true);
+        UpdateArchiveValidator.Validate(readableArchive);
     }
 
     [DataTestMethod]
